@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+    gtag('event', 'pagina_nao_encontrada', { caminho: location.pathname });
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada | Minha Casa Fit</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#EA580C">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/ui/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind.config.js"></script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .glass { @apply bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-soft; }
+    }
+  </style>
+  <style>
+    body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(255,153,0,.16),transparent 60%),linear-gradient(rgba(15,23,42,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.028) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;background-attachment:fixed}
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-brand-bg font-sans text-ink antialiased">
+  <header class="border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center px-4">
+      <a href="/" class="flex items-center gap-3 transition hover:opacity-90" aria-label="Minha Casa Fit — início">
+        <img src="/assets/ui/logo-simbolo-horizontal.webp" alt="" width="75" height="40" class="h-10 w-auto lg:h-11">
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[15px] font-black uppercase tracking-wide text-ink lg:text-base">Minha Casa</span>
+          <span class="font-display text-[26px] font-black uppercase leading-[0.95] tracking-[0.08em] text-orange-600 lg:text-[28px]">Fit</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex flex-1 items-center px-4 py-16">
+    <div class="mx-auto w-full max-w-3xl text-center">
+      <p class="font-display text-8xl font-black leading-none text-orange-600 md:text-9xl">404</p>
+      <h1 class="mt-4 font-display text-3xl font-black text-ink md:text-4xl">Essa página saiu para treinar</h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-brand-muted">O endereço não existe ou o conteúdo ainda está em produção. Escolha uma categoria para continuar.</p>
+
+      <ul class="mt-10 grid grid-cols-2 gap-3 text-left sm:grid-cols-3">
+        <li><a href="/melhores-esteiras-ergometricas" class="glass flex h-full items-center gap-3 p-4 font-bold text-ink transition hover:-translate-y-1 hover:border-orange-300"><span aria-hidden="true">🏃</span>Esteiras</a></li>
+        <li><a href="/melhores-estacoes-de-musculacao" class="glass flex h-full items-center gap-3 p-4 font-bold text-ink transition hover:-translate-y-1 hover:border-orange-300"><span aria-hidden="true">🏋️</span>Estações</a></li>
+        <li><a href="/melhores-bikes-spinning" class="glass flex h-full items-center gap-3 p-4 font-bold text-ink transition hover:-translate-y-1 hover:border-orange-300"><span aria-hidden="true">🚴</span>Bikes de spinning</a></li>
+        <li><a href="/melhores-elipticos" class="glass flex h-full items-center gap-3 p-4 font-bold text-ink transition hover:-translate-y-1 hover:border-orange-300"><span aria-hidden="true">🌀</span>Elípticos</a></li>
+        <li><a href="/melhores-halteres-e-anilhas" class="glass flex h-full items-center gap-3 p-4 font-bold text-ink transition hover:-translate-y-1 hover:border-orange-300"><span aria-hidden="true">💪</span>Halteres</a></li>
+        <li><a href="/#planejador" class="flex h-full items-center gap-3 rounded-2xl bg-ink p-4 font-bold text-white shadow-lift transition hover:-translate-y-1"><span aria-hidden="true">⚡</span>Planejador</a></li>
+      </ul>
+
+      <a href="/" class="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-brand-gradient px-8 text-base font-extrabold text-ink shadow-cta-lg transition hover:brightness-105">Voltar para o início</a>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-brand-dim">
+    © 2026 minhacasafit.com.br — Conteúdo editorial independente.
+  </footer>
+</body>
+</html>

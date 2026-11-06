@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE DE REVIEW — Minha Casa Fit (equipamentos high ticket)
+
+  Para publicar uma review:
+  1. Copie este arquivo para /<palavra-chave-principal>.html (sem prefixo "lp-" nem "review-"):
+     arquivos lp-* recebem noindex pela Vercel.
+  2. Troque <meta name="robots"> para "index, follow, max-image-preview:large, max-snippet:-1".
+  3. Substitua todos os {{TOKENS}} (inclusive no JSON-LD) e confira que nenhum sobrou: rg "\{\{" arquivo.html
+  4. Ajuste os data-* das ferramentas, que vêm com valores de exemplo: medidas em cm em #espaco,
+     preço em #economia e os pontos verificados em #historico (data-pontos e data-preco-de).
+  5. Imagens em assets/produtos/<categoria>/<slug>/ (WebP, capa 1200px, compradores 600px).
+     og:image precisa ser JPG/PNG/WebP de 1200×630 do produto (SVG não aparece no WhatsApp/Facebook).
+     PRECO_VALIDO_ATE (AAAA-MM-DD) é a data até a qual o preço verificado é considerado válido;
+     ao atualizar o preço, atualize também essa data.
+  6. FAQ visível e FAQPage do JSON-LD precisam ter exatamente o mesmo texto.
+
+  Lista completa de tokens (cerca de 115): rg -o "\{\{[A-Z0-9_]+\}\}" lp-modelo-review.html | sort -u
+-->
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.minhacasafit.com.br/{{SLUG}}">
+  <meta name="theme-color" content="#EA580C">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Minha Casa Fit">
+  <meta property="og:url" content="https://www.minhacasafit.com.br/{{SLUG}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:image" content="https://www.minhacasafit.com.br/assets/ui/og-minha-casa-fit.jpg">
+  <meta property="article:published_time" content="{{DATA_PUBLICACAO_ISO}}">
+  <meta property="article:modified_time" content="{{DATA_ATUALIZACAO_ISO}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/ui/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/produtos/_modelo/placeholder-produto.svg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .glass { @apply bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-soft; }
+      .toc-link { @apply inline-flex min-h-11 shrink-0 snap-start items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-brand-muted transition hover:border-orange-300 hover:text-orange-700; }
+      .field { @apply h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-ink outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200; }
+    }
+  </style>
+  <style>
+    body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 60% 40% at 100% 0%,rgba(255,153,0,.14),transparent 60%),radial-gradient(ellipse 50% 35% at 0% 100%,rgba(234,88,12,.06),transparent 55%),linear-gradient(rgba(15,23,42,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.028) 1px,transparent 1px);background-size:auto,auto,32px 32px,32px 32px;background-attachment:fixed}
+    [hidden]{display:none!important}
+    [role="tab"][aria-selected="true"]{background:#1E293B;color:#fff;border-color:#1E293B}
+    details > summary::-webkit-details-marker{display:none}
+    details[open] .details-chevron{transform:rotate(180deg)}
+    .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    .scrollbar-hide::-webkit-scrollbar{display:none}
+    .calc-range{accent-color:#EA580C}
+    .btn-shine{position:relative;overflow:hidden;isolation:isolate}
+    .btn-shine::after{content:'';position:absolute;top:0;left:-75%;z-index:-1;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+    @keyframes shine{0%{left:-75%}60%,100%{left:130%}}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+    .pulse-dot{animation:pulse-dot 1.6s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){.btn-shine::after{display:none}.pulse-dot{animation:none}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.minhacasafit.com.br/#organization",
+        "name": "Minha Casa Fit",
+        "url": "https://www.minhacasafit.com.br/",
+        "logo": { "@type": "ImageObject", "url": "https://www.minhacasafit.com.br/assets/ui/logo-minha-casa-fit.png", "width": 512, "height": 512 }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.minhacasafit.com.br/#website",
+        "name": "Minha Casa Fit",
+        "url": "https://www.minhacasafit.com.br/",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage",
+        "url": "https://www.minhacasafit.com.br/{{SLUG}}",
+        "name": "{{TITLE}}",
+        "description": "{{META_DESCRIPTION}}",
+        "inLanguage": "pt-BR",
+        "isPartOf": { "@id": "https://www.minhacasafit.com.br/#website" },
+        "breadcrumb": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb" },
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg" },
+        "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+        "dateModified": "{{DATA_ATUALIZACAO_ISO}}"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#article",
+        "headline": "{{H1}}",
+        "description": "{{META_DESCRIPTION}}",
+        "author": { "@type": "Organization", "name": "Equipe Minha Casa Fit", "url": "https://www.minhacasafit.com.br/sobre" },
+        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" },
+        "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+        "dateModified": "{{DATA_ATUALIZACAO_ISO}}",
+        "image": ["https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"],
+        "mainEntityOfPage": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage" },
+        "about": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product" },
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product",
+        "name": "{{PRODUTO_NOME_COMPLETO}}",
+        "alternateName": ["{{PRODUTO_NOME}}"],
+        "brand": { "@type": "Brand", "name": "{{MARCA}}" },
+        "model": "{{MODELO}}",
+        "sku": "{{SKU}}",
+        "category": "{{CATEGORIA_NOME}}",
+        "image": ["https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"],
+        "description": "{{PRODUTO_DESCRICAO}}",
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Motor ou sistema de resistência", "value": "{{SPEC_MOTOR_ML}}" },
+          { "@type": "PropertyValue", "name": "Velocidade ou níveis de carga", "value": "{{SPEC_NIVEIS_ML}}" },
+          { "@type": "PropertyValue", "name": "Área útil (corrida, passada ou banco)", "value": "{{SPEC_AREA_ML}}" },
+          { "@type": "PropertyValue", "name": "Peso máximo suportado", "value": "{{PESO_MAX_KG}}", "unitCode": "KGM" },
+          { "@type": "PropertyValue", "name": "Peso do equipamento", "value": "{{SPEC_PESO_PRODUTO}}" },
+          { "@type": "PropertyValue", "name": "Dimensões montado (C × L × A)", "value": "{{DIMENSOES}}" },
+          { "@type": "PropertyValue", "name": "Voltagem", "value": "{{VOLTAGEM}}" }
+        ],
+        "review": {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "{{NOTA}}", "bestRating": "10", "worstRating": "0" },
+          "author": { "@type": "Organization", "name": "Equipe Minha Casa Fit", "url": "https://www.minhacasafit.com.br/sobre" },
+          "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+          "positiveNotes": {
+            "@type": "ItemList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "{{PRO_1}}" },
+              { "@type": "ListItem", "position": 2, "name": "{{PRO_2}}" },
+              { "@type": "ListItem", "position": 3, "name": "{{PRO_3}}" },
+              { "@type": "ListItem", "position": 4, "name": "{{PRO_4}}" }
+            ]
+          },
+          "negativeNotes": {
+            "@type": "ItemList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "{{CONTRA_1}}" },
+              { "@type": "ListItem", "position": 2, "name": "{{CONTRA_2}}" },
+              { "@type": "ListItem", "position": 3, "name": "{{CONTRA_3}}" }
+            ]
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "BRL",
+          "lowPrice": "{{PRECO_MIN_NUM}}",
+          "highPrice": "{{PRECO_MAX_NUM}}",
+          "offerCount": 2,
+          "availability": "https://schema.org/InStock",
+          "offers": [
+            { "@type": "Offer", "name": "{{PRODUTO_NOME}} no Mercado Livre", "url": "{{LINK_ML}}", "priceCurrency": "BRL", "price": "{{PRECO_ML_NUM}}", "priceValidUntil": "{{PRECO_VALIDO_ATE}}", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": { "@type": "Organization", "name": "Mercado Livre" } },
+            { "@type": "Offer", "name": "{{PRODUTO_NOME}} na Amazon", "url": "{{LINK_AMAZON}}", "priceCurrency": "BRL", "price": "{{PRECO_AMAZON_NUM}}", "priceValidUntil": "{{PRECO_VALIDO_ATE}}", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": { "@type": "Organization", "name": "Amazon" } }
+          ]
+        },
+        "url": "https://www.minhacasafit.com.br/{{SLUG}}"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.minhacasafit.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "{{CATEGORIA_NOME}}", "item": "https://www.minhacasafit.com.br/{{CATEGORIA_URL}}" },
+          { "@type": "ListItem", "position": 3, "name": "{{PRODUTO_NOME}}", "item": "https://www.minhacasafit.com.br/{{SLUG}}" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "A {{PRODUTO_NOME}} vale a pena?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_1}}" } },
+          { "@type": "Question", "name": "Qual o preço da {{PRODUTO_NOME}}?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_2}}" } },
+          { "@type": "Question", "name": "Quanto espaço a {{PRODUTO_NOME}} ocupa?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_3}}" } },
+          { "@type": "Question", "name": "Qual o peso máximo suportado pela {{PRODUTO_NOME}}?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_4}}" } },
+          { "@type": "Question", "name": "A {{PRODUTO_NOME}} vem montada? Qual a voltagem?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_5}}" } },
+          { "@type": "Question", "name": "A {{PRODUTO_NOME}} tem garantia e assistência técnica?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_6}}" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-brand-bg pb-32 font-sans text-ink antialiased" data-produto="{{SLUG}}">
+
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold">Pular para o conteúdo</a>
+
+  <!-- HEADER -->
+  <header id="site-header" class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center gap-4 px-4 lg:gap-8">
+      <a href="/" class="flex shrink-0 items-center gap-3 transition hover:opacity-90" aria-label="Minha Casa Fit — início">
+        <img src="assets/ui/logo-simbolo-horizontal.webp" alt="" width="75" height="40" class="h-10 w-auto lg:h-11">
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[15px] font-black uppercase tracking-wide text-ink lg:text-base">Minha Casa</span>
+          <span class="font-display text-[26px] font-black uppercase leading-[0.95] tracking-[0.08em] text-orange-600 lg:text-[28px]">Fit</span>
+        </span>
+      </a>
+      <nav class="hidden flex-1 items-center justify-center gap-7 text-sm font-semibold text-brand-muted md:flex" aria-label="Principal">
+        <a href="/#categorias" class="transition hover:text-ink">Categorias</a>
+        <a href="/#rankings" class="transition hover:text-ink">Rankings</a>
+        <a href="/#guias" class="transition hover:text-ink">Guias de compra</a>
+        <a href="/#metodologia" class="transition hover:text-ink">Metodologia</a>
+      </nav>
+      <a href="/#planejador" class="ml-auto hidden h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white shadow-lift transition hover:bg-slate-700 md:inline-flex">
+        <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Monte sua academia
+      </a>
+      <button id="nav-toggle" type="button" class="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="flex flex-col gap-1.5" aria-hidden="true">
+          <span class="block h-0.5 w-6 bg-ink"></span>
+          <span class="block h-0.5 w-6 bg-ink"></span>
+          <span class="block h-0.5 w-4 bg-ink"></span>
+        </span>
+      </button>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+      <nav class="flex flex-col gap-1 text-sm" aria-label="Principal (mobile)">
+        <a href="/#categorias" class="rounded-lg px-3 py-3 font-semibold text-brand-muted hover:bg-slate-50 hover:text-ink">Categorias</a>
+        <a href="/#rankings" class="rounded-lg px-3 py-3 font-semibold text-brand-muted hover:bg-slate-50 hover:text-ink">Rankings</a>
+        <a href="/#guias" class="rounded-lg px-3 py-3 font-semibold text-brand-muted hover:bg-slate-50 hover:text-ink">Guias de compra</a>
+        <a href="/#metodologia" class="rounded-lg px-3 py-3 font-semibold text-brand-muted hover:bg-slate-50 hover:text-ink">Metodologia</a>
+      </nav>
+      <a href="/#planejador" class="mt-3 inline-flex h-12 w-full items-center justify-center rounded-xl bg-ink font-bold text-white">Monte sua academia</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="px-4 pt-6 md:pt-8">
+    <div class="mx-auto max-w-6xl">
+      <nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-brand-dim" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-orange-700">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/{{CATEGORIA_URL}}" class="hover:text-orange-700">{{CATEGORIA_NOME}}</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink" aria-current="page">{{PRODUTO_NOME}}</span>
+      </nav>
+
+      <!-- HERO -->
+      <header class="mb-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.12fr_0.88fr]">
+        <div class="glass relative order-2 overflow-hidden p-6 md:p-9 lg:order-1">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-100 blur-3xl" aria-hidden="true"></div>
+          <p class="relative mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">Review independente · {{CATEGORIA_NOME}} · atualizado em {{DATA_ATUALIZACAO}}</p>
+          <h1 class="relative mb-5 font-display text-3xl font-black leading-tight text-ink md:text-[2.6rem]">{{H1}}</h1>
+
+          <div class="relative mb-6 flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white"><svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.3c.3.92-.76 1.68-1.54 1.11l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.11l1.07-3.3a1 1 0 0 0-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69l1.07-3.29z"/></svg>Nota {{NOTA}}</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-muted">★ {{NOTA_ML}} · {{AVALIACOES_ML}} avaliações no ML</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-muted">{{DESTAQUE_TECNICO_1}}</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-muted">{{DESTAQUE_TECNICO_2}}</span>
+          </div>
+
+          <!-- CARD DE PREÇO (ML + Amazon) -->
+          <div class="relative mb-6 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 shadow-emerald" data-sticky-trigger>
+            <div class="mb-3 flex flex-wrap gap-2">
+              <span class="rounded bg-white px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-700 ring-1 ring-emerald-200">💳 {{PARCELAS_ML}}</span>
+              <span class="rounded bg-white px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-700 ring-1 ring-sky-200">🚚 Confira o frete no seu CEP</span>
+            </div>
+            <p class="mb-1 text-xs text-brand-dim">De <span class="line-through decoration-orange-400/80">{{PRECO_DE}}</span> no anúncio</p>
+            <div class="flex flex-wrap items-end gap-x-3 gap-y-1">
+              <span class="font-display text-4xl font-black leading-none text-ink md:text-5xl">{{PRECO_ML}}</span>
+              <span class="pb-1 text-sm font-bold text-emerald-700">no Mercado Livre</span>
+            </div>
+            <div class="mt-2 inline-flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 py-1.5">
+              <span class="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              <span class="text-sm font-black text-ink">{{PARCELAS_ML}}</span>
+            </div>
+
+            <a href="{{LINK_ML}}" data-aff="ml" data-posicao="hero" rel="sponsored noopener" target="_blank" class="btn-shine mt-5 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 text-base font-extrabold text-ink shadow-cta-lg transition hover:scale-[1.02]">
+              Ver preço no Mercado Livre
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="{{LINK_AMAZON}}" data-aff="amazon" data-posicao="hero" rel="sponsored noopener" target="_blank" class="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-ink transition hover:border-orange-400">
+              Ver na Amazon · {{PRECO_AMAZON}}
+            </a>
+            <p class="mt-3 text-center text-[11px] text-brand-dim">Preços verificados em {{DATA_PRECO}} e sujeitos a alteração · venda e entrega feitas pela loja</p>
+          </div>
+
+          <p class="relative mb-6 text-base leading-relaxed text-brand-muted md:text-lg">{{INTRODUCAO}}</p>
+
+          <div class="product-gallery relative" aria-label="Galeria de fotos da {{PRODUTO_NOME}}" data-gallery-images='[{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — foto principal"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — detalhe do painel"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — vista lateral"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — dobrada ou guardada"}]'>
+            <p class="mb-2 text-xs font-bold uppercase tracking-wide text-brand-dim">Fotos da {{PRODUTO_NOME}}</p>
+            <div class="flex flex-wrap gap-2">
+              <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} — foto principal" class="product-gallery-thumb h-16 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white object-cover transition hover:border-orange-300" data-index="0" width="64" height="64" decoding="async">
+              <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} — detalhe do painel" class="product-gallery-thumb h-16 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white object-cover transition hover:border-orange-300" data-index="1" width="64" height="64" loading="lazy" decoding="async">
+              <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} — vista lateral" class="product-gallery-thumb h-16 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white object-cover transition hover:border-orange-300" data-index="2" width="64" height="64" loading="lazy" decoding="async">
+              <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} — dobrada ou guardada" class="product-gallery-thumb h-16 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white object-cover transition hover:border-orange-300" data-index="3" width="64" height="64" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 lg:sticky lg:top-24 lg:order-2">
+          <div class="glass relative overflow-hidden p-4 md:p-5">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-50 via-transparent to-emerald-50/70" aria-hidden="true"></div>
+            <div class="hero-video-wrap relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-xl bg-slate-100">
+              <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} — foto principal" class="absolute inset-0 h-full w-full object-cover" width="720" height="900" fetchpriority="high">
+              <video class="lazy-hero-video absolute inset-0 h-full w-full object-cover transition-opacity duration-500" data-src="{{VIDEO_LOOP_MP4}}" muted loop playsinline preload="none" width="720" height="900" aria-label="Vídeo real da {{PRODUTO_NOME}} em uso"></video>
+              <span class="pointer-events-none absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-extrabold text-white">▶ Vídeo real · {{PRODUTO_NOME}}</span>
+            </div>
+            <dl class="relative mt-4 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Usuário até</dt><dd class="mt-0.5 font-display text-lg font-black text-ink">{{PESO_MAX_KG}} kg</dd></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Montado</dt><dd class="mt-0.5 font-display text-sm font-black leading-tight text-ink">{{DIMENSOES}}</dd></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Voltagem</dt><dd class="mt-0.5 font-display text-lg font-black text-ink">{{VOLTAGEM}}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </header>
+
+      <!-- RESUMO RÁPIDO (TL;DR) -->
+      <section id="resumo" class="mb-8 scroll-mt-28" aria-labelledby="resumo-titulo">
+        <div class="rounded-2xl border-l-4 border-orange-500 bg-white/80 p-6 shadow-soft backdrop-blur-md md:p-7">
+          <h2 id="resumo-titulo" class="mb-4 text-sm font-extrabold uppercase tracking-[0.14em] text-orange-700">Resumo rápido</h2>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span><span><strong class="text-ink">O que é:</strong> {{RESUMO_O_QUE_E}}</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span><span><strong class="text-ink">Principal vantagem:</strong> {{RESUMO_VANTAGEM}}</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span><span><strong class="text-ink">Principal limitação:</strong> {{RESUMO_LIMITACAO}}</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span><span><strong class="text-ink">Espaço:</strong> {{RESUMO_ESPACO}}</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span><span><strong class="text-ink">Veredito:</strong> {{RESUMO_VEREDITO}}</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="glass mb-10 flex snap-x items-center gap-2 overflow-x-auto whitespace-nowrap p-3 scrollbar-hide sm:p-4" aria-label="Índice da review">
+        <p class="shrink-0 snap-start pr-1 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Índice</p>
+        <a href="#veredito" class="toc-link">Veredito</a>
+        <a href="#compradores" class="toc-link">Compradores</a>
+        <a href="#perfil" class="toc-link">Para quem é</a>
+        <a href="#pros-contras" class="toc-link">Prós e contras</a>
+        <a href="#especificacoes" class="toc-link">Ficha técnica</a>
+        <a href="#espaco" class="toc-link">Cabe na sua casa?</a>
+        <a href="#economia" class="toc-link">Academia x casa</a>
+        <a href="#historico" class="toc-link">Histórico de preço</a>
+        <a href="#precos" class="toc-link">Onde comprar</a>
+        <a href="#analise" class="toc-link">Análise</a>
+        <a href="#faq" class="toc-link">FAQ</a>
+      </nav>
+
+      <!-- VEREDITO -->
+      <section id="veredito" class="mb-12 scroll-mt-28" aria-labelledby="veredito-titulo">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+          <article class="glass p-6 md:col-span-7 md:p-8">
+            <h2 id="veredito-titulo" class="mb-4 text-sm font-bold uppercase tracking-wide text-brand-dim">Veredito: a {{PRODUTO_NOME}} vale a pena?</h2>
+            <div class="flex items-end gap-4">
+              <span class="font-display text-6xl font-black leading-none text-orange-600">{{NOTA}}</span>
+              <div class="pb-1">
+                <div class="text-xl text-amber-500" aria-hidden="true">★★★★★</div>
+                <p class="text-sm text-brand-dim">Nota Minha Casa Fit · escala 0–10</p>
+              </div>
+            </div>
+            <p class="mt-5 leading-relaxed text-brand-muted">{{VEREDITO_TEXTO}}</p>
+            <ul class="mt-6 space-y-3.5" aria-label="Nota por critério">
+              <li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">{{NOTA_ESTRUTURA}}</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient transition-all duration-700" data-score="{{NOTA_ESTRUTURA}}"></div></div></li>
+              <li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">{{NOTA_DESEMPENHO}}</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient transition-all duration-700" data-score="{{NOTA_DESEMPENHO}}"></div></div></li>
+              <li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">{{NOTA_ERGONOMIA}}</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient transition-all duration-700" data-score="{{NOTA_ERGONOMIA}}"></div></div></li>
+              <li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">{{NOTA_CUSTO}}</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient transition-all duration-700" data-score="{{NOTA_CUSTO}}"></div></div></li>
+              <li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">{{NOTA_ESPACO}}</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient transition-all duration-700" data-score="{{NOTA_ESPACO}}"></div></div></li>
+            </ul>
+          </article>
+          <div class="grid grid-cols-1 gap-4 md:col-span-5">
+            <article class="glass p-5">
+              <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-brand-dim"><span aria-hidden="true">🎯</span> Para quem é indicado</h3>
+              <p class="text-sm text-brand-muted">{{INDICADO_PARA}}</p>
+            </article>
+            <article class="glass p-5">
+              <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-brand-dim"><span aria-hidden="true">⭐</span> Destaque principal</h3>
+              <p class="text-sm font-bold text-orange-700">{{DESTAQUE_PRINCIPAL}}</p>
+            </article>
+            <article class="glass border-amber-200 p-5">
+              <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-brand-dim"><span aria-hidden="true">⚠️</span> Antes de comprar</h3>
+              <p class="text-sm text-brand-muted">{{ANTES_DE_COMPRAR}}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPINIÕES REAIS (E-E-A-T) -->
+      <section id="compradores" class="mb-12 scroll-mt-28" aria-labelledby="compradores-titulo">
+        <div class="mb-6 flex items-end justify-between gap-3">
+          <h2 id="compradores-titulo" class="font-display text-2xl font-black md:text-3xl">O que dizem os compradores da <span class="text-orange-600">{{PRODUTO_NOME}}</span></h2>
+          <div class="hidden gap-2 md:flex">
+            <button type="button" data-slider-prev="trilho-compradores" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-xl text-ink transition hover:border-orange-300 hover:text-orange-700" aria-label="Fotos anteriores">&#8249;</button>
+            <button type="button" data-slider-next="trilho-compradores" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-xl text-ink transition hover:border-orange-300 hover:text-orange-700" aria-label="Próximas fotos">&#8250;</button>
+          </div>
+        </div>
+        <div class="glass p-5 md:p-6">
+          <p class="mb-4 flex flex-wrap items-center gap-2 text-sm text-brand-muted"><span class="text-amber-500" aria-hidden="true">★★★★★</span> {{NOTA_ML}} de 5 · {{AVALIACOES_ML}} avaliações no anúncio do Mercado Livre</p>
+          <div class="product-gallery" aria-label="Fotos de compradores da {{PRODUTO_NOME}}" data-gallery-images='[{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} na casa de um comprador — foto 1"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} na casa de um comprador — foto 2"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} na casa de um comprador — foto 3"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} na casa de um comprador — foto 4"}]'>
+            <div id="trilho-compradores" class="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-1 pb-1 scrollbar-hide">
+              <figure class="w-[72%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 sm:w-56"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} na casa de um comprador — foto 1" class="product-gallery-thumb aspect-square w-full cursor-zoom-in object-cover" data-index="0" width="224" height="224" loading="lazy" decoding="async"></figure>
+              <figure class="w-[72%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 sm:w-56"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} na casa de um comprador — foto 2" class="product-gallery-thumb aspect-square w-full cursor-zoom-in object-cover" data-index="1" width="224" height="224" loading="lazy" decoding="async"></figure>
+              <figure class="w-[72%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 sm:w-56"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} na casa de um comprador — foto 3" class="product-gallery-thumb aspect-square w-full cursor-zoom-in object-cover" data-index="2" width="224" height="224" loading="lazy" decoding="async"></figure>
+              <figure class="w-[72%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 sm:w-56"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{PRODUTO_NOME}} na casa de um comprador — foto 4" class="product-gallery-thumb aspect-square w-full cursor-zoom-in object-cover" data-index="3" width="224" height="224" loading="lazy" decoding="async"></figure>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-brand-dim md:hidden">Arraste para o lado · toque para ampliar →</p>
+
+          <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <blockquote class="rounded-xl border border-slate-200 bg-white p-4">
+              <div class="text-sm text-amber-500" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="mt-2 text-sm leading-relaxed text-brand-muted">“{{DEPOIMENTO_1}}”</p>
+              <footer class="mt-3 text-xs font-semibold text-brand-dim">Comprador verificado · Mercado Livre · {{DEPOIMENTO_1_DATA}}</footer>
+            </blockquote>
+            <blockquote class="rounded-xl border border-slate-200 bg-white p-4">
+              <div class="text-sm text-amber-500" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="mt-2 text-sm leading-relaxed text-brand-muted">“{{DEPOIMENTO_2}}”</p>
+              <footer class="mt-3 text-xs font-semibold text-brand-dim">Comprador verificado · Amazon · {{DEPOIMENTO_2_DATA}}</footer>
+            </blockquote>
+            <blockquote class="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+              <div class="text-sm text-amber-500" aria-label="3 de 5 estrelas">★★★<span class="text-slate-300">★★</span></div>
+              <p class="mt-2 text-sm leading-relaxed text-brand-muted">“{{DEPOIMENTO_CRITICO}}”</p>
+              <footer class="mt-3 text-xs font-semibold text-brand-dim">Crítica mais comum entre os compradores · {{DEPOIMENTO_CRITICO_DATA}}</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARA QUEM É / NÃO É -->
+      <section id="perfil" class="mb-12 scroll-mt-28" aria-labelledby="perfil-titulo" data-tabs="perfil">
+        <div class="mb-5 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2 id="perfil-titulo" class="font-display text-2xl font-black md:text-3xl">A {{PRODUTO_NOME}} é <span class="text-orange-600">para você?</span></h2>
+          <div role="tablist" aria-label="Perfil de comprador" class="inline-flex rounded-full border border-slate-200 bg-white p-1">
+            <button type="button" role="tab" id="tab-e-para" aria-controls="painel-e-para" aria-selected="true" data-tab="e-para" class="min-h-10 rounded-full px-5 text-sm font-bold text-brand-muted transition">✅ É para você</button>
+            <button type="button" role="tab" id="tab-nao-e" aria-controls="painel-nao-e" aria-selected="false" tabindex="-1" data-tab="nao-e" class="min-h-10 rounded-full px-5 text-sm font-bold text-brand-muted transition">❌ Não é para você</button>
+          </div>
+        </div>
+        <div id="painel-e-para" role="tabpanel" aria-labelledby="tab-e-para" class="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div class="glass border-emerald-200 p-5"><p class="text-2xl" aria-hidden="true">🏠</p><h3 class="mt-2 font-bold text-ink">{{E_PARA_1_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{E_PARA_1_TEXTO}}</p></div>
+          <div class="glass border-emerald-200 p-5"><p class="text-2xl" aria-hidden="true">🎯</p><h3 class="mt-2 font-bold text-ink">{{E_PARA_2_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{E_PARA_2_TEXTO}}</p></div>
+          <div class="glass border-emerald-200 p-5"><p class="text-2xl" aria-hidden="true">💰</p><h3 class="mt-2 font-bold text-ink">{{E_PARA_3_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{E_PARA_3_TEXTO}}</p></div>
+        </div>
+        <div id="painel-nao-e" role="tabpanel" aria-labelledby="tab-nao-e" class="grid grid-cols-1 gap-3 md:grid-cols-3" hidden>
+          <div class="glass border-rose-200 p-5"><p class="text-2xl" aria-hidden="true">🏃</p><h3 class="mt-2 font-bold text-ink">{{NAO_E_1_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{NAO_E_1_TEXTO}}</p></div>
+          <div class="glass border-rose-200 p-5"><p class="text-2xl" aria-hidden="true">📏</p><h3 class="mt-2 font-bold text-ink">{{NAO_E_2_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{NAO_E_2_TEXTO}}</p></div>
+          <div class="glass border-rose-200 p-5"><p class="text-2xl" aria-hidden="true">🔇</p><h3 class="mt-2 font-bold text-ink">{{NAO_E_3_TITULO}}</h3><p class="mt-1 text-sm text-brand-muted">{{NAO_E_3_TEXTO}}</p></div>
+        </div>
+      </section>
+
+      <!-- PRÓS E CONTRAS -->
+      <section id="pros-contras" class="mb-12 scroll-mt-28" aria-labelledby="pros-titulo">
+        <h2 id="pros-titulo" class="mb-6 font-display text-2xl font-black md:text-3xl">Prós e <span class="text-orange-600">contras</span> da {{PRODUTO_NOME}}</h2>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="glass border-emerald-200 p-6 shadow-emerald">
+            <h3 class="mb-4 text-lg font-bold text-emerald-700">Pontos fortes</h3>
+            <ul class="space-y-3 text-sm text-brand-muted">
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{PRO_1}}</li>
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{PRO_2}}</li>
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{PRO_3}}</li>
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{PRO_4}}</li>
+            </ul>
+          </div>
+          <div class="glass border-orange-200 p-6">
+            <h3 class="mb-4 text-lg font-bold text-orange-700">Limitações</h3>
+            <ul class="space-y-3 text-sm text-brand-muted">
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-orange-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>{{CONTRA_1}}</li>
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-orange-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>{{CONTRA_2}}</li>
+              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-orange-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>{{CONTRA_3}}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FICHA TÉCNICA -->
+      <section id="especificacoes" class="mb-12 scroll-mt-28" aria-labelledby="ficha-titulo">
+        <h2 id="ficha-titulo" class="mb-2 font-display text-2xl font-black md:text-3xl">Ficha técnica da <span class="text-orange-600">{{PRODUTO_NOME}}</span></h2>
+        <p class="mb-6 text-sm text-brand-muted">A coluna da esquerda reproduz a ficha do anúncio rastreado no Mercado Livre. A da direita traz o que o fabricante e a Amazon declaram — use-a só para o que a ficha não informa.</p>
+        <div class="glass overflow-x-auto">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <caption class="sr-only">Ficha técnica da {{PRODUTO_NOME}}</caption>
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-brand-dim">
+                <th scope="col" class="px-4 py-3 font-bold">Item</th>
+                <th scope="col" class="px-4 py-3 font-bold text-emerald-700">Anúncio rastreado (ML)</th>
+                <th scope="col" class="px-4 py-3 font-bold text-sky-700">Fabricante / Amazon</th>
+              </tr>
+            </thead>
+            <tbody class="text-brand-muted">
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Marca e modelo</th><td class="px-4 py-3">{{MARCA}} · {{MODELO}}</td><td class="px-4 py-3">—</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Motor / sistema de resistência</th><td class="px-4 py-3">{{SPEC_MOTOR_ML}}</td><td class="px-4 py-3">{{SPEC_MOTOR_FAB}}</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Velocidade / níveis de carga</th><td class="px-4 py-3">{{SPEC_NIVEIS_ML}}</td><td class="px-4 py-3">{{SPEC_NIVEIS_FAB}}</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Inclinação / ajustes</th><td class="px-4 py-3">{{SPEC_AJUSTES_ML}}</td><td class="px-4 py-3">{{SPEC_AJUSTES_FAB}}</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Área útil (corrida / passada / banco)</th><td class="px-4 py-3">{{SPEC_AREA_ML}}</td><td class="px-4 py-3">{{SPEC_AREA_FAB}}</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Peso máximo suportado</th><td class="px-4 py-3"><strong class="text-ink">{{PESO_MAX_KG}} kg</strong></td><td class="px-4 py-3">{{SPEC_PESO_MAX_FAB}}</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Dimensões montado (C × L × A)</th><td class="px-4 py-3">{{DIMENSOES}}</td><td class="px-4 py-3">{{SPEC_DIMENSOES_FAB}}</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Peso do equipamento</th><td class="px-4 py-3">{{SPEC_PESO_PRODUTO}}</td><td class="px-4 py-3">—</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Painel e programas</th><td class="px-4 py-3">{{SPEC_PAINEL_ML}}</td><td class="px-4 py-3">{{SPEC_PAINEL_FAB}}</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Voltagem</th><td class="px-4 py-3">{{VOLTAGEM}}</td><td class="px-4 py-3">—</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 font-semibold text-ink">Dobrável / rodinhas</th><td class="px-4 py-3">{{SPEC_DOBRAVEL}}</td><td class="px-4 py-3">—</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 font-semibold text-ink">Montagem</th><td class="px-4 py-3">{{SPEC_MONTAGEM}}</td><td class="px-4 py-3">—</td></tr>
+              <tr><th scope="row" class="px-4 py-3 font-semibold text-ink">Garantia</th><td class="px-4 py-3">{{SPEC_GARANTIA_ML}}</td><td class="px-4 py-3">{{SPEC_GARANTIA_FAB}}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CABE NA SUA CASA? -->
+      <section id="espaco" class="mb-12 scroll-mt-28" aria-labelledby="espaco-titulo">
+        <div class="glass overflow-hidden p-5 md:p-7" data-space-checker data-produto="{{SLUG}}" data-comprimento="180" data-largura="75" data-altura="135" data-plataforma="20" data-folga-tras="200" data-folga-lados="50" data-folga-frente="0">
+          <div class="mb-5">
+            <h2 id="espaco-titulo" class="font-display text-2xl font-black md:text-3xl">📐 A {{PRODUTO_NOME}} cabe na sua casa?</h2>
+            <p class="mt-1 text-sm text-brand-muted">Informe as medidas do cômodo. A conta soma ao equipamento a área livre de segurança recomendada pela norma ASTM F2115: 2 m atrás e 0,5 m de cada lado.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="grid grid-cols-2 gap-4">
+              <label class="block"><span class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-brand-dim">Comprimento do cômodo (cm)</span><input data-space="comodo-c" type="number" inputmode="numeric" min="100" max="2000" value="350" class="field"></label>
+              <label class="block"><span class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-brand-dim">Largura do cômodo (cm)</span><input data-space="comodo-l" type="number" inputmode="numeric" min="100" max="2000" value="250" class="field"></label>
+              <label class="block"><span class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-brand-dim">Pé-direito (cm)</span><input data-space="pe-direito" type="number" inputmode="numeric" min="200" max="500" value="260" class="field"></label>
+              <label class="block"><span class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-brand-dim">Sua altura (cm)</span><input data-space="usuario" type="number" inputmode="numeric" min="120" max="230" value="175" class="field"></label>
+              <div class="col-span-2" aria-live="polite">
+                <p data-space="status" class="rounded-xl border px-4 py-3 text-center text-sm font-black uppercase tracking-wide"></p>
+                <p data-space="detalhe" class="mt-2 text-center text-xs text-brand-muted"></p>
+              </div>
+            </div>
+            <figure class="rounded-2xl border border-slate-200 bg-white p-3">
+              <div data-space="planta"></div>
+              <figcaption class="mt-2 text-center text-[11px] text-brand-dim">Planta baixa em escala: cômodo (cinza), equipamento (escuro) e área de segurança (tracejado laranja).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACADEMIA X CASA -->
+      <section id="economia" class="mb-12 scroll-mt-28" aria-labelledby="economia-titulo">
+        <div class="glass overflow-hidden p-5 md:p-7" data-gym-calc data-price="3999" data-produto="{{SLUG}}">
+          <div class="mb-5">
+            <h2 id="economia-titulo" class="font-display text-2xl font-black md:text-3xl">🧮 Academia x casa: em quanto tempo a {{PRODUTO_NOME}} se paga?</h2>
+            <p class="mt-1 text-sm text-brand-muted">Compare com o que você gasta hoje com mensalidade e deslocamento até a academia.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-[1.05fr_0.95fr]">
+            <div class="space-y-5">
+              <label class="block"><span class="mb-1.5 block text-sm font-bold text-ink">Mensalidade da academia por pessoa (R$)</span><input data-gym="mensalidade" type="number" inputmode="numeric" min="0" step="10" value="120" class="field"></label>
+              <div>
+                <div class="mb-1.5 flex items-baseline justify-between"><label for="gym-pessoas" class="text-sm font-bold text-ink">Pessoas da casa que vão usar</label><output data-gym="pessoas-out" for="gym-pessoas" class="text-lg font-black text-orange-700">1 pessoa</output></div>
+                <input id="gym-pessoas" data-gym="pessoas" type="range" min="1" max="4" step="1" value="1" class="calc-range w-full">
+              </div>
+              <label class="block"><span class="mb-1.5 block text-sm font-bold text-ink">Gasto mensal com deslocamento até a academia (R$)</span><input data-gym="transporte" type="number" inputmode="numeric" min="0" step="10" value="0" class="field"></label>
+            </div>
+            <div class="rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-5" aria-live="polite">
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Economia por mês</p><p data-gym="eco-mes" class="mt-1 text-lg font-extrabold text-ink">R$ 0</p></div>
+                <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Economia em 12 meses</p><p data-gym="eco-ano" class="mt-1 text-lg font-extrabold text-ink">R$ 0</p></div>
+              </div>
+              <div class="mt-4 text-center">
+                <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">Se paga em</p>
+                <p data-gym="meses" class="mt-1 font-display text-4xl font-black leading-none text-emerald-700 md:text-5xl">—</p>
+                <p class="mt-2 text-sm font-semibold text-brand-muted">Saldo em 2 anos: <span data-gym="eco-2anos" class="text-ink">R$ 0</span></p>
+              </div>
+              <div class="mt-5">
+                <div class="mb-1 flex justify-between text-[11px] font-bold text-brand-dim"><span>Retorno em até 12 meses</span><span>meta</span></div>
+                <div class="h-3 overflow-hidden rounded-full bg-slate-100"><div data-gym="bar" class="h-3 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 transition-all duration-500" style="width:0%"></div></div>
+              </div>
+              <p data-gym="conclusao" class="mt-4 rounded-xl bg-white p-3 text-center text-sm font-bold leading-snug text-ink ring-1 ring-emerald-200"></p>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] leading-relaxed text-brand-dim"><strong class="text-brand-muted">Premissas:</strong> usa o preço de {{PRECO_ML}} verificado em {{DATA_PRECO}} no Mercado Livre. Não inclui consumo de energia, manutenção nem acessórios. A estimativa é ilustrativa e não substitui a orientação de um profissional de educação física.</p>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO DE PREÇO -->
+      <section id="historico" class="mb-12 scroll-mt-28" aria-labelledby="historico-titulo">
+        <div class="glass overflow-hidden p-5 md:p-7" data-price-history data-preco-de="4599" data-pontos='[{"data":"2026-10-23","preco":4299},{"data":"2026-10-30","preco":4199},{"data":"2026-11-06","preco":3999}]'>
+          <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 id="historico-titulo" class="font-display text-2xl font-black md:text-3xl">📉 Histórico de preço da {{PRODUTO_NOME}}</h2>
+              <p class="mt-1 text-sm text-brand-muted">Cada ponto é um preço que verificamos no anúncio rastreado do Mercado Livre. Monitoramento iniciado em <span data-hist="inicio">—</span>.</p>
+            </div>
+            <span data-hist="selo" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-brand-muted"></span>
+          </div>
+          <div class="mb-5 grid grid-cols-3 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center md:p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">De (anúncio)</p><p data-hist="de" class="mt-1 text-lg font-extrabold text-brand-dim line-through decoration-orange-400/80 md:text-2xl">—</p></div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-center md:p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Atual · <span data-hist="atual-data">—</span></p><p data-hist="atual" class="mt-1 text-lg font-extrabold text-emerald-700 md:text-2xl">—</p></div>
+            <div class="rounded-xl border border-sky-200 bg-sky-50 p-3 text-center md:p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-sky-700">Menor registrado</p><p data-hist="minimo" class="mt-1 text-lg font-extrabold text-sky-700 md:text-2xl">—</p></div>
+          </div>
+          <figure>
+            <div data-hist="grafico"></div>
+            <figcaption class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-brand-dim md:text-xs"><strong class="text-brand-muted">Transparência:</strong> o gráfico mostra só os preços que conferimos no anúncio, nas datas indicadas; entre uma verificação e outra o valor pode ter oscilado. Preço, cupom e estoque mudam a qualquer momento: confira o valor final na loja antes de pagar.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ONDE COMPRAR -->
+      <section id="precos" class="mb-12 scroll-mt-28" aria-labelledby="precos-titulo">
+        <h2 id="precos-titulo" class="mb-6 font-display text-2xl font-black md:text-3xl">Onde comprar a {{PRODUTO_NOME}} <span class="text-orange-600">mais barato</span></h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="glass relative flex flex-col border-emerald-300 p-6 shadow-emerald">
+            <span class="absolute -top-3 left-6 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-white">Melhor oferta em {{DATA_PRECO}}</span>
+            <h3 class="mt-2 text-lg font-extrabold text-ink">Mercado Livre</h3>
+            <dl class="mt-4 flex-1 space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Preço</dt><dd class="font-extrabold text-emerald-700">{{PRECO_ML}}</dd></div>
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Parcelamento</dt><dd class="font-bold text-ink">{{PARCELAS_ML}}</dd></div>
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Frete</dt><dd class="font-bold text-ink">{{FRETE_ML}}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-brand-muted">Proteção</dt><dd class="font-bold text-ink">Compra Garantida</dd></div>
+            </dl>
+            <a href="{{LINK_ML}}" data-aff="ml" data-posicao="onde-comprar" rel="sponsored noopener" target="_blank" class="btn-shine mt-5 inline-flex h-12 items-center justify-center rounded-xl bg-brand-gradient px-6 font-extrabold text-ink shadow-cta transition hover:scale-[1.02]">Ver no Mercado Livre</a>
+          </article>
+          <article class="glass flex flex-col p-6">
+            <h3 class="mt-2 text-lg font-extrabold text-ink">Amazon</h3>
+            <dl class="mt-4 flex-1 space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Preço</dt><dd class="font-extrabold text-ink">{{PRECO_AMAZON}}</dd></div>
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Parcelamento</dt><dd class="font-bold text-ink">{{PARCELAS_AMAZON}}</dd></div>
+              <div class="flex justify-between gap-4 border-b border-slate-200 pb-2.5"><dt class="text-brand-muted">Frete</dt><dd class="font-bold text-ink">{{FRETE_AMAZON}}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-brand-muted">Proteção</dt><dd class="font-bold text-ink">Garantia de A a Z</dd></div>
+            </dl>
+            <a href="{{LINK_AMAZON}}" data-aff="amazon" data-posicao="onde-comprar" rel="sponsored noopener" target="_blank" class="mt-5 inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 font-bold text-ink transition hover:border-orange-400">Ver na Amazon</a>
+          </article>
+        </div>
+        <p class="mt-3 text-[11px] text-brand-dim">Preços verificados em {{DATA_PRECO}}. A venda, a entrega e a garantia são feitas pela loja; a Minha Casa Fit não vende o produto. Confira o valor final no anúncio antes de pagar.</p>
+      </section>
+
+      <!-- ALTERNATIVAS -->
+      <section class="mb-12" aria-labelledby="alternativas-titulo">
+        <h2 id="alternativas-titulo" class="mb-6 font-display text-2xl font-black md:text-3xl">Alternativas à <span class="text-orange-600">{{PRODUTO_NOME}}</span></h2>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <article class="glass flex flex-col p-5 transition hover:-translate-y-1 hover:shadow-lift">
+            <div class="flex h-40 items-center justify-center rounded-xl bg-white"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{ALT_1_NOME}}" class="max-h-40 w-full object-contain" width="320" height="320" loading="lazy"></div>
+            <div class="mt-4 flex items-center gap-2"><span class="rounded border border-orange-400 px-2 py-0.5 text-[10px] font-bold tracking-widest text-orange-700">#2</span><h3 class="text-lg font-bold text-ink">{{ALT_1_NOME}}</h3></div>
+            <p class="mt-2 flex-1 text-sm text-brand-muted">{{ALT_1_RESUMO}}</p>
+            <div class="mt-4 flex items-end justify-between border-t border-slate-200 pt-4"><span class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Nota Minha Casa Fit</span><span class="font-display text-2xl font-black text-orange-600">{{ALT_1_NOTA}}</span></div>
+            <a href="/{{ALT_1_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ver análise completa</a>
+          </article>
+          <article class="glass flex flex-col p-5 transition hover:-translate-y-1 hover:shadow-lift">
+            <div class="flex h-40 items-center justify-center rounded-xl bg-white"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{ALT_2_NOME}}" class="max-h-40 w-full object-contain" width="320" height="320" loading="lazy"></div>
+            <div class="mt-4 flex items-center gap-2"><span class="rounded border border-orange-400 px-2 py-0.5 text-[10px] font-bold tracking-widest text-orange-700">#3</span><h3 class="text-lg font-bold text-ink">{{ALT_2_NOME}}</h3></div>
+            <p class="mt-2 flex-1 text-sm text-brand-muted">{{ALT_2_RESUMO}}</p>
+            <div class="mt-4 flex items-end justify-between border-t border-slate-200 pt-4"><span class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Nota Minha Casa Fit</span><span class="font-display text-2xl font-black text-orange-600">{{ALT_2_NOTA}}</span></div>
+            <a href="/{{ALT_2_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ver análise completa</a>
+          </article>
+          <a href="/{{CATEGORIA_URL}}" class="flex flex-col justify-center rounded-2xl bg-ink-gradient p-6 text-white shadow-lift transition hover:-translate-y-1">
+            <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-amber-300">Lista completa</p>
+            <h3 class="mt-2 font-display text-xl font-extrabold">Ranking de {{CATEGORIA_NOME}} 2026</h3>
+            <p class="mt-2 text-sm text-slate-300">Compare a {{PRODUTO_NOME}} lado a lado com os outros modelos avaliados.</p>
+            <span class="mt-4 font-bold text-amber-300">Ver ranking →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ANÁLISE DETALHADA -->
+      <section id="analise" class="mb-12 scroll-mt-28" aria-labelledby="analise-titulo">
+        <article class="glass p-6 leading-relaxed md:p-10">
+          <h2 id="analise-titulo" class="mb-4 font-display text-2xl font-black md:text-3xl">Análise detalhada da <span class="text-orange-600">{{PRODUTO_NOME}}</span></h2>
+          <p class="mb-5 text-brand-muted">{{ANALISE_ABERTURA}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Motor, resistência e desempenho no treino</h3>
+          <p class="mb-5 text-brand-muted">{{ANALISE_DESEMPENHO}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Estrutura, estabilidade e peso suportado</h3>
+          <p class="mb-5 text-brand-muted">{{ANALISE_ESTRUTURA}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Painel, programas e conectividade</h3>
+          <p class="mb-5 text-brand-muted">{{ANALISE_PAINEL}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Ruído, vizinhos e uso em apartamento</h3>
+          <p class="mb-5 text-brand-muted">{{ANALISE_RUIDO}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Montagem, manutenção e assistência técnica</h3>
+          <p class="mb-5 text-brand-muted">{{ANALISE_MONTAGEM}}</p>
+
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">{{PRODUTO_NOME}} ou {{ALT_1_NOME}}?</h3>
+          <p class="text-brand-muted">{{ANALISE_COMPARATIVO}}</p>
+        </article>
+      </section>
+
+      <!-- CONCLUSÃO COM CTA -->
+      <section id="conclusao" class="mb-12 scroll-mt-28" aria-labelledby="conclusao-titulo">
+        <div class="relative overflow-hidden rounded-[2rem] bg-ink-gradient p-6 text-white shadow-lift md:p-10">
+          <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-orange-500/30 blur-3xl" aria-hidden="true"></div>
+          <div class="relative grid grid-cols-1 items-center gap-8 md:grid-cols-[1.3fr_0.7fr]">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-amber-300">Conclusão</p>
+              <h2 id="conclusao-titulo" class="mt-2 font-display text-2xl font-black md:text-3xl">Vale a pena comprar a {{PRODUTO_NOME}}?</h2>
+              <p class="mt-4 leading-relaxed text-slate-300">{{CONCLUSAO_TEXTO}}</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
+              <p class="text-xs font-bold uppercase tracking-wide text-slate-300">Menor preço em {{DATA_PRECO}}</p>
+              <p class="mt-1 font-display text-3xl font-black">{{PRECO_ML}}</p>
+              <p class="text-sm font-semibold text-emerald-300">{{PARCELAS_ML}}</p>
+              <a href="{{LINK_ML}}" data-aff="ml" data-posicao="conclusao" rel="sponsored noopener" target="_blank" class="btn-shine mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand-gradient px-5 font-extrabold text-ink shadow-cta-lg transition hover:scale-[1.02]">Ver no Mercado Livre</a>
+              <a href="{{LINK_AMAZON}}" data-aff="amazon" data-posicao="conclusao" rel="sponsored noopener" target="_blank" class="mt-2 inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-bold text-white transition hover:bg-white/10">Ver na Amazon · {{PRECO_AMAZON}}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mb-12 scroll-mt-28" aria-labelledby="faq-titulo">
+        <h2 id="faq-titulo" class="mb-6 font-display text-2xl font-black md:text-3xl">Perguntas frequentes sobre a <span class="text-orange-600">{{PRODUTO_NOME}}</span></h2>
+        <div class="space-y-3">
+          <details class="glass p-5" data-faq open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">A {{PRODUTO_NOME}} vale a pena?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_1}}</p>
+          </details>
+          <details class="glass p-5" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">Qual o preço da {{PRODUTO_NOME}}?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_2}}</p>
+          </details>
+          <details class="glass p-5" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">Quanto espaço a {{PRODUTO_NOME}} ocupa?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_3}}</p>
+          </details>
+          <details class="glass p-5" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">Qual o peso máximo suportado pela {{PRODUTO_NOME}}?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_4}}</p>
+          </details>
+          <details class="glass p-5" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">A {{PRODUTO_NOME}} vem montada? Qual a voltagem?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_5}}</p>
+          </details>
+          <details class="glass p-5" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">A {{PRODUTO_NOME}} tem garantia e assistência técnica?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{FAQ_RESPOSTA_6}}</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- AUTOR -->
+      <section class="mb-10" aria-label="Autor">
+        <div class="glass flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
+          <img src="assets/ui/logo-simbolo.webp" alt="" width="64" height="64" class="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5" loading="lazy">
+          <div>
+            <h2 class="mb-1 text-lg font-bold text-ink">Equipe Minha Casa Fit</h2>
+            <p class="text-sm text-brand-muted">Review da {{PRODUTO_NOME}} com dados do anúncio rastreado no Mercado Livre e na Amazon ({{DATA_PRECO}}), do manual do fabricante e de avaliações de compradores, sempre identificados como tal. Publicado em {{DATA_ATUALIZACAO}}. Veja a <a href="/#metodologia" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">metodologia</a>. Links de afiliados podem gerar comissão, sem custo extra para você.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELACIONADOS:INICIO -->
+      <section class="mb-10" aria-labelledby="relacionados-titulo">
+        <div class="glass p-6 md:p-8">
+          <h2 id="relacionados-titulo" class="mb-2 font-display text-xl font-extrabold md:text-2xl">Leia também</h2>
+          <p class="mb-5 text-sm text-brand-dim">Reviews e rankings relacionados a esta análise.</p>
+          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <li><a href="/{{ALT_1_SLUG}}" class="group flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-orange-300"><span><span class="block text-[10px] font-bold uppercase tracking-wider text-brand-dim">Review</span><span class="text-sm font-semibold text-ink group-hover:text-orange-700">{{ALT_1_NOME}}</span></span><span class="text-orange-700" aria-hidden="true">→</span></a></li>
+            <li><a href="/{{ALT_2_SLUG}}" class="group flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-orange-300"><span><span class="block text-[10px] font-bold uppercase tracking-wider text-brand-dim">Review</span><span class="text-sm font-semibold text-ink group-hover:text-orange-700">{{ALT_2_NOME}}</span></span><span class="text-orange-700" aria-hidden="true">→</span></a></li>
+            <li><a href="/{{CATEGORIA_URL}}" class="group flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-orange-300"><span><span class="block text-[10px] font-bold uppercase tracking-wider text-brand-dim">Ranking</span><span class="text-sm font-semibold text-ink group-hover:text-orange-700">{{CATEGORIA_NOME}} 2026</span></span><span class="text-orange-700" aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </section>
+      <!-- RELACIONADOS:FIM -->
+    </div>
+  </main>
+
+  <!-- BARRA FIXA DE CTA -->
+  <div data-sticky-bar class="fixed bottom-0 left-0 z-50 w-full translate-y-[120%] border-t border-slate-200 bg-white/85 opacity-0 backdrop-blur-xl transition duration-300 sm:bottom-5 sm:left-1/2 sm:w-auto sm:min-w-[640px] sm:max-w-4xl sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:shadow-2xl" aria-hidden="true">
+    <div class="flex items-center gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 sm:gap-5 sm:py-3 sm:pl-3 sm:pr-3">
+      <img src="assets/produtos/_modelo/placeholder-produto.svg" alt="" width="48" height="48" loading="lazy" decoding="async" class="hidden h-12 w-12 shrink-0 rounded-xl border border-slate-200 bg-white object-cover sm:block">
+      <div class="min-w-0 flex-1">
+        <strong class="block truncate text-sm font-bold text-ink sm:text-base">{{PRODUTO_NOME}}</strong>
+        <div class="mt-0.5 flex items-center gap-2 text-xs"><span class="font-black text-orange-700">★ {{NOTA}}</span><span class="text-slate-300" aria-hidden="true">|</span><span class="truncate font-extrabold text-ink">{{PRECO_ML}}</span></div>
+      </div>
+      <a href="{{LINK_AMAZON}}" data-aff="amazon" data-posicao="sticky" rel="sponsored noopener" target="_blank" class="hidden h-11 shrink-0 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-ink transition hover:border-orange-400 sm:inline-flex">Amazon</a>
+      <a href="{{LINK_ML}}" data-aff="ml" data-posicao="sticky" rel="sponsored noopener" target="_blank" class="btn-shine inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-brand-gradient px-5 text-sm font-extrabold text-ink shadow-cta transition hover:scale-105 sm:text-base">Ver oferta</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white px-4 pb-8 pt-12">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <a href="/" class="flex items-center gap-3">
+          <img src="assets/ui/logo-simbolo-horizontal.webp" alt="" width="75" height="40" class="h-10 w-auto" loading="lazy">
+          <span class="font-display text-base font-black uppercase tracking-wide">Minha Casa <span class="text-orange-700">Fit</span></span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm text-brand-dim">Reviews e rankings independentes de equipamentos para academia em casa. Conteúdo editorial, sem venda direta.</p>
+      </div>
+      <nav class="md:col-span-3" aria-label="Categorias">
+        <h2 class="mb-3 text-sm font-bold text-ink">Categorias</h2>
+        <ul class="space-y-2 text-sm text-brand-dim">
+          <li><a href="/melhores-esteiras-ergometricas" class="hover:text-orange-700">Esteiras ergométricas</a></li>
+          <li><a href="/melhores-estacoes-de-musculacao" class="hover:text-orange-700">Estações de musculação</a></li>
+          <li><a href="/melhores-bikes-spinning" class="hover:text-orange-700">Bikes de spinning</a></li>
+          <li><a href="/melhores-elipticos" class="hover:text-orange-700">Elípticos</a></li>
+          <li><a href="/melhores-halteres-e-anilhas" class="hover:text-orange-700">Halteres e anilhas</a></li>
+        </ul>
+      </nav>
+      <nav class="md:col-span-2" aria-label="Conteúdo">
+        <h2 class="mb-3 text-sm font-bold text-ink">Conteúdo</h2>
+        <ul class="space-y-2 text-sm text-brand-dim">
+          <li><a href="/#rankings" class="hover:text-orange-700">Rankings</a></li>
+          <li><a href="/#guias" class="hover:text-orange-700">Guias de compra</a></li>
+          <li><a href="/#metodologia" class="hover:text-orange-700">Metodologia</a></li>
+          <li><a href="/#planejador" class="hover:text-orange-700">Planejador</a></li>
+        </ul>
+      </nav>
+      <nav class="md:col-span-3" aria-label="Institucional">
+        <h2 class="mb-3 text-sm font-bold text-ink">Institucional</h2>
+        <ul class="space-y-2 text-sm text-brand-dim">
+          <li><a href="/sobre" class="hover:text-orange-700">Sobre</a></li>
+          <li><a href="/privacidade" class="hover:text-orange-700">Privacidade</a></li>
+          <li><a href="/contato" class="hover:text-orange-700">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl space-y-2 border-t border-slate-200 pt-6 text-xs text-brand-dim">
+      <p>Links de afiliados podem gerar comissão, sem custo extra para você. Como Associado da Amazon, a Minha Casa Fit ganha com compras qualificadas.</p>
+      <p>© <span id="y">2026</span> minhacasafit.com.br — Conteúdo editorial independente. As informações não substituem orientação de um profissional de educação física ou de saúde.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/review-tools.js" defer></script>
+  <script src="assets/js/product-gallery-lightbox.js" defer></script>
+  <script src="assets/js/lazy-hero-video.js" defer></script>
+</body>
+</html>

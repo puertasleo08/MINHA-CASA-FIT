@@ -1,3 +1,4 @@
 scripts/
 .cursorrules
 .cursor/
+.env*

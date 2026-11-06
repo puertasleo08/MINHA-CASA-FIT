@@ -52,6 +52,10 @@
     .btn-shine::after{content:'';position:absolute;top:0;left:-75%;z-index:-1;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
     @keyframes shine{0%{left:-75%}60%,100%{left:130%}}
     @media (prefers-reduced-motion: reduce){.btn-shine::after{display:none}}
+    @keyframes nota-glow{0%,100%{box-shadow:0 0 14px 1px rgba(234,88,12,.35),0 0 0 0 rgba(255,153,0,.25)}50%{box-shadow:0 0 30px 6px rgba(255,153,0,.6),0 0 0 4px rgba(255,153,0,.16)}}
+    .nota-glow{animation:nota-glow 2.6s ease-in-out infinite}
+    .nota-num{background:linear-gradient(135deg,#FFD08A 0%,#FF9900 45%,#EA580C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    @media (prefers-reduced-motion: reduce){.nota-glow{animation:none;box-shadow:0 0 22px 4px rgba(255,153,0,.45)}}
   </style>
   <script type="application/ld+json">
 {
@@ -100,7 +104,15 @@
         "url": "https://www.minhacasafit.com.br/assets/produtos/esteiras-ergometricas/og-ranking.jpg"
       },
       "datePublished": "2026-11-06T09:00:00-03:00",
-      "dateModified": "2026-11-06T09:00:00-03:00"
+      "dateModified": "2026-11-06T09:00:00-03:00",
+      "about": {
+        "@type": "Thing",
+        "name": "Esteira ergométrica",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q839144",
+          "https://pt.wikipedia.org/wiki/Esteira_ergom%C3%A9trica"
+        ]
+      }
     },
     {
       "@type": "Article",
@@ -123,7 +135,15 @@
       "mainEntityOfPage": {
         "@id": "https://www.minhacasafit.com.br/melhores-esteiras-ergometricas#webpage"
       },
-      "inLanguage": "pt-BR"
+      "inLanguage": "pt-BR",
+      "about": {
+        "@type": "Thing",
+        "name": "Esteira ergométrica",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q839144",
+          "https://pt.wikipedia.org/wiki/Esteira_ergom%C3%A9trica"
+        ]
+      }
     },
     {
       "@type": "ItemList",
@@ -229,7 +249,7 @@
         "@type": "Review",
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "8.5",
+          "ratingValue": "9.3",
           "bestRating": "10",
           "worstRating": "0"
         },
@@ -288,7 +308,9 @@
               "name": "Vendida por revenda, não pela loja oficial da marca"
             }
           ]
-        }
+        },
+        "name": "Esteira Elétrica CASATREINO Dobrável 1,5 HP com Amortecimento (CHI-ES01-F): melhor geral no ranking de esteiras 2026",
+        "reviewBody": "A esteira mais equilibrada do ranking: motor de 1,5 HP, velocidade de 1 a 10 km/h, 12 programas de treino e o único sistema de amortecimento confirmado na ficha entre as esteiras compactas. Custa menos de R$ 1 mil e está perto do menor preço registrado."
       },
       "offers": {
         "@type": "Offer",
@@ -300,7 +322,20 @@
         "seller": {
           "@type": "Organization",
           "name": "Mercado Livre"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnMethod": "https://schema.org/ReturnByMail"
         }
+      },
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 20.5,
+        "unitCode": "KGM"
       }
     },
     {
@@ -353,7 +388,7 @@
         "@type": "Review",
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "8.1",
+          "ratingValue": "9.0",
           "bestRating": "10",
           "worstRating": "0"
         },
@@ -417,7 +452,9 @@
               "name": "Voltagem fixa: é preciso escolher 127 V ou 220 V"
             }
           ]
-        }
+        },
+        "name": "Esteira Ergométrica Elétrica Dobrável MegaGym 12 km/h Fitness Cardio: melhor para correr no ranking de esteiras 2026",
+        "reviewBody": "A única esteira do ranking que passa de 10 km/h. Tem formato tradicional, com console e apoios laterais, motor de 2 HP e capacidade para suportar até 120 kg. É a escolha para quem quer corridas leves e treinos intervalados de verdade, e não só caminhada."
       },
       "offers": {
         "@type": "Offer",
@@ -429,7 +466,20 @@
         "seller": {
           "@type": "Organization",
           "name": "Mercado Livre"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnMethod": "https://schema.org/ReturnByMail"
         }
+      },
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 26,
+        "unitCode": "KGM"
       }
     },
     {
@@ -482,7 +532,7 @@
         "@type": "Review",
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "7.7",
+          "ratingValue": "8.7",
           "bestRating": "10",
           "worstRating": "0"
         },
@@ -541,7 +591,9 @@
               "name": "Preço 18% acima do menor registrado (R$ 586,00)"
             }
           ]
-        }
+        },
+        "name": "Esteira Ergométrica Elétrica Dobrável Residencial Cardio 2,5 HP 150 kg: mais vendida no ranking de esteiras 2026",
+        "reviewBody": "A esteira mais vendida do Mercado Livre na categoria, com 1.687 avaliações e nota 4,8. É uma esteira compacta com barra de apoio, leve (18 kg) e barata. A área de corrida de 90 cm, porém, limita o uso a caminhadas e trotes leves."
       },
       "offers": {
         "@type": "Offer",
@@ -553,7 +605,20 @@
         "seller": {
           "@type": "Organization",
           "name": "Mercado Livre"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnMethod": "https://schema.org/ReturnByMail"
         }
+      },
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 18,
+        "unitCode": "KGM"
       }
     },
     {
@@ -606,7 +671,7 @@
         "@type": "Review",
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "7.3",
+          "ratingValue": "8.3",
           "bestRating": "10",
           "worstRating": "0"
         },
@@ -665,7 +730,9 @@
               "name": "Ficha do anúncio diz \"mecânica\" apesar do motor elétrico"
             }
           ]
-        }
+        },
+        "name": "Esteira Ergométrica KiNVO RNR-01B Dobrável com App e Monitor Cardíaco: com app e monitor cardíaco no ranking de esteiras 2026",
+        "reviewBody": "A esteira mais conectada do ranking: conversa com aplicativos de fitness e tem monitor cardíaco para acompanhar os batimentos durante o exercício. Vem de uma marca com loja própria. O motor DC de 0,75 HP e a falta de amortecimento pesam contra pelo preço."
       },
       "offers": {
         "@type": "Offer",
@@ -677,7 +744,20 @@
         "seller": {
           "@type": "Organization",
           "name": "Mercado Livre"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnMethod": "https://schema.org/ReturnByMail"
         }
+      },
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 25,
+        "unitCode": "KGM"
       }
     },
     {
@@ -730,7 +810,7 @@
         "@type": "Review",
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "7.2",
+          "ratingValue": "7.8",
           "bestRating": "10",
           "worstRating": "0"
         },
@@ -784,7 +864,9 @@
               "name": "Área de corrida e amortecimento não informados"
             }
           ]
-        }
+        },
+        "name": "Esteira Elétrica Dobrável Compacta Health Herald SP0501 6 km/h com Controle Remoto: para caminhar no home office no ranking de esteiras 2026",
+        "reviewBody": "A esteira mais leve e compacta da lista: 13,5 kg, controle remoto e velocidade de até 6 km/h. Não serve para correr, mas é a melhor para caminhar enquanto trabalha ou para quem só quer sair do sedentarismo sem ocupar a sala."
       },
       "offers": {
         "@type": "Offer",
@@ -796,7 +878,20 @@
         "seller": {
           "@type": "Organization",
           "name": "Mercado Livre"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnMethod": "https://schema.org/ReturnByMail"
         }
+      },
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 13.5,
+        "unitCode": "KGM"
       }
     },
     {
@@ -826,7 +921,7 @@
           "name": "Qual é a melhor esteira ergométrica residencial em 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No ranking da Minha Casa Fit, a melhor esteira residencial no geral é a CASATREINO CHI-ES01-F (nota 8,5): motor de 1,5 HP, velocidade de até 10 km/h, amortecimento e preço abaixo de R$ 1 mil. Para correr, a melhor é a MegaGym 12 km/h (nota 8,1). Para gastar pouco e só caminhar, a mais vendida é a Esteira Dobrável Residencial Cardio."
+            "text": "No ranking da Minha Casa Fit, a melhor esteira residencial no geral é a CASATREINO CHI-ES01-F (nota 9,3): motor de 1,5 HP, velocidade de até 10 km/h, amortecimento e preço abaixo de R$ 1 mil. Para correr, a melhor é a MegaGym 12 km/h (nota 9,0). Para gastar pouco e só caminhar, a mais vendida é a Esteira Dobrável Residencial Cardio."
           }
         },
         {
@@ -953,21 +1048,21 @@
             <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-orange-700">🏆 Melhor geral</p>
             <a href="#casatreino-chi-es01-f" class="mt-2 flex items-center gap-3"><img src="assets/produtos/esteiras-ergometricas/casatreino-chi-es01-f/comprador-1.webp" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1" width="64" height="64" loading="eager"><span class="font-bold leading-snug text-ink hover:text-orange-700">CASATREINO CHI-ES01-F</span></a>
             <p class="mt-2 flex-1 text-sm text-brand-muted">Amortecimento, 1,5 HP e 12 programas por menos de R$ 1 mil.</p>
-            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 918,16</span><span class="text-xs font-bold text-brand-dim">nota <span class="font-display text-lg font-black text-orange-700">8,5</span></span></div>
+            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 918,16</span><span class="nota-glow inline-flex items-baseline gap-1 rounded-full border border-orange-400/70 bg-ink-gradient px-3 py-1 text-[10px] font-bold uppercase text-slate-300">nota <span class="nota-num font-display text-lg font-black">9,3</span></span></div>
             <div class="mt-3"><a href="https://meli.la/1RVnJQW" data-aff="ml" data-produto="casatreino-chi-es01-f" data-posicao="destaque-1" rel="sponsored noopener" target="_blank" class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-gradient px-4 text-sm font-extrabold text-ink shadow-cta transition hover:brightness-105">Ver no Mercado Livre</a></div>
           </article>
           <article class="glass flex flex-col p-5">
             <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-orange-700">🏃 Melhor para correr</p>
             <a href="#megagym-12kmh" class="mt-2 flex items-center gap-3"><img src="assets/produtos/esteiras-ergometricas/megagym-12kmh/produto.webp" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1" width="64" height="64" loading="eager"><span class="font-bold leading-snug text-ink hover:text-orange-700">MegaGym 12 km/h</span></a>
             <p class="mt-2 flex-1 text-sm text-brand-muted">12 km/h, motor de 2 HP e 120 kg, da loja oficial.</p>
-            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 2.152</span><span class="text-xs font-bold text-brand-dim">nota <span class="font-display text-lg font-black text-orange-700">8,1</span></span></div>
+            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 2.152</span><span class="nota-glow inline-flex items-baseline gap-1 rounded-full border border-orange-400/70 bg-ink-gradient px-3 py-1 text-[10px] font-bold uppercase text-slate-300">nota <span class="nota-num font-display text-lg font-black">9,0</span></span></div>
             <div class="mt-3"><a href="https://meli.la/2C8LkhB" data-aff="ml" data-produto="megagym-12kmh" data-posicao="destaque-2" rel="sponsored noopener" target="_blank" class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-gradient px-4 text-sm font-extrabold text-ink shadow-cta transition hover:brightness-105">Ver no Mercado Livre</a></div>
           </article>
           <article class="glass flex flex-col p-5">
             <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-orange-700">💰 Mais vendida e barata</p>
             <a href="#cardio-dobravel-150kg" class="mt-2 flex items-center gap-3"><img src="assets/produtos/esteiras-ergometricas/cardio-dobravel-150kg/produto.webp" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1" width="64" height="64" loading="eager"><span class="font-bold leading-snug text-ink hover:text-orange-700">Esteira Dobrável Residencial Cardio</span></a>
             <p class="mt-2 flex-1 text-sm text-brand-muted">Para caminhar em casa gastando pouco.</p>
-            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 689,99</span><span class="text-xs font-bold text-brand-dim">nota <span class="font-display text-lg font-black text-orange-700">7,7</span></span></div>
+            <div class="mt-3 flex items-end justify-between"><span class="font-display text-2xl font-black text-ink">R$ 689,99</span><span class="nota-glow inline-flex items-baseline gap-1 rounded-full border border-orange-400/70 bg-ink-gradient px-3 py-1 text-[10px] font-bold uppercase text-slate-300">nota <span class="nota-num font-display text-lg font-black">8,7</span></span></div>
             <div class="mt-3"><a href="https://meli.la/2YFs3iN" data-aff="ml" data-produto="cardio-dobravel-150kg" data-posicao="destaque-3" rel="sponsored noopener" target="_blank" class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-gradient px-4 text-sm font-extrabold text-ink shadow-cta transition hover:brightness-105">Ver no Mercado Livre</a></div>
           </article>
         </div>
@@ -1017,7 +1112,7 @@
                   <p class="text-lg font-black leading-snug text-ink">Esteira Elétrica CASATREINO Dobrável 1,5 HP com Amortecimento (CHI-ES01-F)</p>
                   <p class="mt-1 text-xs text-brand-dim">Nota 4,9 de 5 na listagem do Mercado Livre · vendido por QUICK MART (MercadoLíder Gold)</p>
                 </div>
-                <div class="shrink-0 rounded-2xl bg-ink px-4 py-3 text-center text-white"><span class="block font-display text-3xl font-black leading-none">8,5</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
+                <div class="nota-glow shrink-0 rounded-2xl border border-orange-400/70 bg-ink-gradient px-4 py-3 text-center text-white"><span class="nota-num block font-display text-4xl font-black leading-none">9,3</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
               </div>
               <p class="text-sm leading-relaxed text-brand-muted">A esteira mais equilibrada do ranking: motor de 1,5 HP, velocidade de 1 a 10 km/h, 12 programas de treino e o único sistema de amortecimento confirmado na ficha entre as esteiras compactas. Custa menos de R$ 1 mil e está perto do menor preço registrado.</p>
               <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Motor</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">1,5 HP</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Velocidade máx.</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">10 km/h</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso máx. suportado</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">110 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Área de corrida</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informada</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso da esteira</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">20,5 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Amortecimento</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">Sim</dd></div></dl>
@@ -1043,7 +1138,7 @@
           </div>
           <div class="glass p-5 md:p-6">
             <h3 class="mb-4 font-display text-lg font-extrabold text-ink">Nota por critério</h3>
-            <ul class="space-y-3.5" aria-label="Nota por critério da CASATREINO CHI-ES01-F"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li></ul>
+            <ul class="space-y-3.5" aria-label="Nota por critério da CASATREINO CHI-ES01-F"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">9,3</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.3"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li></ul>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1108,7 +1203,7 @@
                   <p class="text-lg font-black leading-snug text-ink">Esteira Ergométrica Elétrica Dobrável MegaGym 12 km/h Fitness Cardio</p>
                   <p class="mt-1 text-xs text-brand-dim">5,0 de 5 (11 avaliações) · +100 vendidos · loja oficial MegaGym (+50 mil vendas)</p>
                 </div>
-                <div class="shrink-0 rounded-2xl bg-ink px-4 py-3 text-center text-white"><span class="block font-display text-3xl font-black leading-none">8,1</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
+                <div class="nota-glow shrink-0 rounded-2xl border border-orange-400/70 bg-ink-gradient px-4 py-3 text-center text-white"><span class="nota-num block font-display text-4xl font-black leading-none">9,0</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
               </div>
               <p class="text-sm leading-relaxed text-brand-muted">A única esteira do ranking que passa de 10 km/h. Tem formato tradicional, com console e apoios laterais, motor de 2 HP e capacidade para suportar até 120 kg. É a escolha para quem quer corridas leves e treinos intervalados de verdade, e não só caminhada.</p>
               <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Motor</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">2 HP</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Velocidade máx.</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">12 km/h</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso máx. suportado</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">120 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Área de corrida</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informada</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso da esteira</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">26 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Amortecimento</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informado</dd></div></dl>
@@ -1134,7 +1229,7 @@
           </div>
           <div class="glass p-5 md:p-6">
             <h3 class="mb-4 font-display text-lg font-extrabold text-ink">Nota por critério</h3>
-            <ul class="space-y-3.5" aria-label="Nota por critério da MegaGym 12 km/h"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">7,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.5"></div></div></li></ul>
+            <ul class="space-y-3.5" aria-label="Nota por critério da MegaGym 12 km/h"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">9,3</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.3"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">9,6</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.6"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,2</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.2"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li></ul>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1200,7 +1295,7 @@
                   <p class="text-lg font-black leading-snug text-ink">Esteira Ergométrica Elétrica Dobrável Residencial Cardio 2,5 HP 150 kg</p>
                   <p class="mt-1 text-xs text-brand-dim">4,8 de 5 (1.687 avaliações) · +5 mil vendidos · 1º mais vendido em Esteira Ergométrica</p>
                 </div>
-                <div class="shrink-0 rounded-2xl bg-ink px-4 py-3 text-center text-white"><span class="block font-display text-3xl font-black leading-none">7,7</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
+                <div class="nota-glow shrink-0 rounded-2xl border border-orange-400/70 bg-ink-gradient px-4 py-3 text-center text-white"><span class="nota-num block font-display text-4xl font-black leading-none">8,7</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
               </div>
               <p class="text-sm leading-relaxed text-brand-muted">A esteira mais vendida do Mercado Livre na categoria, com 1.687 avaliações e nota 4,8. É uma esteira compacta com barra de apoio, leve (18 kg) e barata. A área de corrida de 90 cm, porém, limita o uso a caminhadas e trotes leves.</p>
               <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Potência</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">2,5 HP (declarada)</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Velocidade máx.</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">10 km/h</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso máx. suportado</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">150 kg (declarado)</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Área de corrida</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">90 × 48 cm</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso da esteira</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">18 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Amortecimento</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informado</dd></div></dl>
@@ -1226,7 +1321,7 @@
           </div>
           <div class="glass p-5 md:p-6">
             <h3 class="mb-4 font-display text-lg font-extrabold text-ink">Nota por critério</h3>
-            <ul class="space-y-3.5" aria-label="Nota por critério da Esteira Dobrável Residencial Cardio"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.0"></div></div></li></ul>
+            <ul class="space-y-3.5" aria-label="Nota por critério da Esteira Dobrável Residencial Cardio"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,2</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.2"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">9,6</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.6"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li></ul>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1292,7 +1387,7 @@
                   <p class="text-lg font-black leading-snug text-ink">Esteira Ergométrica KiNVO RNR-01B Dobrável com App e Monitor Cardíaco</p>
                   <p class="mt-1 text-xs text-brand-dim">4,6 de 5 (170 avaliações) · +500 vendidos · vendida pela loja KiNVO (MercadoLíder)</p>
                 </div>
-                <div class="shrink-0 rounded-2xl bg-ink px-4 py-3 text-center text-white"><span class="block font-display text-3xl font-black leading-none">7,3</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
+                <div class="nota-glow shrink-0 rounded-2xl border border-orange-400/70 bg-ink-gradient px-4 py-3 text-center text-white"><span class="nota-num block font-display text-4xl font-black leading-none">8,3</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
               </div>
               <p class="text-sm leading-relaxed text-brand-muted">A esteira mais conectada do ranking: conversa com aplicativos de fitness e tem monitor cardíaco para acompanhar os batimentos durante o exercício. Vem de uma marca com loja própria. O motor DC de 0,75 HP e a falta de amortecimento pesam contra pelo preço.</p>
               <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Motor</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">0,75 HP (DC)</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Velocidade máx.</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">10 km/h</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso máx. suportado</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">110 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Área de corrida</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informada</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso da esteira</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">25 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Amortecimento</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">Não</dd></div></dl>
@@ -1318,7 +1413,7 @@
           </div>
           <div class="glass p-5 md:p-6">
             <h3 class="mb-4 font-display text-lg font-extrabold text-ink">Nota por critério</h3>
-            <ul class="space-y-3.5" aria-label="Nota por critério da KiNVO RNR-01B"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">6,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="6.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">8,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.0"></div></div></li></ul>
+            <ul class="space-y-3.5" aria-label="Nota por critério da KiNVO RNR-01B"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">8,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,8</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.8"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">7,8</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.8"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">8,8</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.8"></div></div></li></ul>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1384,7 +1479,7 @@
                   <p class="text-lg font-black leading-snug text-ink">Esteira Elétrica Dobrável Compacta Health Herald SP0501 6 km/h com Controle Remoto</p>
                   <p class="mt-1 text-xs text-brand-dim">4,8 de 5 (1.390 avaliações) · +1.000 vendidos · vendida por BGX (MercadoLíder Platinum, envio Full)</p>
                 </div>
-                <div class="shrink-0 rounded-2xl bg-ink px-4 py-3 text-center text-white"><span class="block font-display text-3xl font-black leading-none">7,2</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
+                <div class="nota-glow shrink-0 rounded-2xl border border-orange-400/70 bg-ink-gradient px-4 py-3 text-center text-white"><span class="nota-num block font-display text-4xl font-black leading-none">7,8</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-300">nota /10</span></div>
               </div>
               <p class="text-sm leading-relaxed text-brand-muted">A esteira mais leve e compacta da lista: 13,5 kg, controle remoto e velocidade de até 6 km/h. Não serve para correr, mas é a melhor para caminhar enquanto trabalha ou para quem só quer sair do sedentarismo sem ocupar a sala.</p>
               <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Motor</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">0,65 HP</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Velocidade máx.</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">6 km/h</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso máx. suportado</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">110 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Área de corrida</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informada</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Peso da esteira</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">13,5 kg</dd></div><div class="rounded-xl border border-slate-200 bg-white p-2.5"><dt class="text-[10px] font-bold uppercase tracking-wide text-brand-dim">Amortecimento</dt><dd class="mt-0.5 text-sm font-extrabold text-ink">não informado</dd></div></dl>
@@ -1410,7 +1505,7 @@
           </div>
           <div class="glass p-5 md:p-6">
             <h3 class="mb-4 font-display text-lg font-extrabold text-ink">Nota por critério</h3>
-            <ul class="space-y-3.5" aria-label="Nota por critério da Health Herald SP0501"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">5,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="5.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">7,0</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.0"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li></ul>
+            <ul class="space-y-3.5" aria-label="Nota por critério da Health Herald SP0501"><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Estrutura e durabilidade <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">7,8</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.8"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Desempenho <span class="text-brand-dim">· 25%</span></span><span class="font-black text-orange-700">6,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="6.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Ergonomia e segurança <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">7,8</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="7.8"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Custo-benefício e pós-venda <span class="text-brand-dim">· 20%</span></span><span class="font-black text-orange-700">8,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="8.5"></div></div></li><li><div class="mb-1 flex justify-between text-sm"><span class="font-semibold text-ink">Espaço, ruído e montagem <span class="text-brand-dim">· 10%</span></span><span class="font-black text-orange-700">9,5</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-gradient" data-score="9.5"></div></div></li></ul>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1473,11 +1568,11 @@
               </tr>
             </thead>
             <tbody class="text-brand-muted">
-              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#casatreino-chi-es01-f" class="hover:text-orange-700">1. CASATREINO CHI-ES01-F</a></th><td class="px-4 py-3 font-black text-orange-700">8,5</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 918,16</td><td class="px-4 py-3">1,5 HP</td><td class="px-4 py-3">1 a 10 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada (comprimento total 1,10 m)</td><td class="px-4 py-3">20,5 kg</td><td class="px-4 py-3">Sim</td><td class="px-4 py-3">Caminhada e trote diários</td></tr>
-              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#megagym-12kmh" class="hover:text-orange-700">2. MegaGym 12 km/h</a></th><td class="px-4 py-3 font-black text-orange-700">8,1</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 2.152</td><td class="px-4 py-3">2 HP</td><td class="px-4 py-3">até 12 km/h</td><td class="px-4 py-3">120 kg</td><td class="px-4 py-3">Não informada</td><td class="px-4 py-3">26 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Corridas leves e intervalados</td></tr>
-              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#cardio-dobravel-150kg" class="hover:text-orange-700">3. Esteira Dobrável Residencial Cardio</a></th><td class="px-4 py-3 font-black text-orange-700">7,7</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 689,99</td><td class="px-4 py-3">2,5 HP (declarada)</td><td class="px-4 py-3">até 10 km/h</td><td class="px-4 py-3">150 kg (declarado)</td><td class="px-4 py-3">90 × 48 cm</td><td class="px-4 py-3">18 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Caminhada com orçamento curto</td></tr>
-              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#kinvo-rnr-01b" class="hover:text-orange-700">4. KiNVO RNR-01B</a></th><td class="px-4 py-3 font-black text-orange-700">7,3</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 1.587</td><td class="px-4 py-3">0,75 HP (DC)</td><td class="px-4 py-3">1 a 10 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada (comprimento total 1,20 m)</td><td class="px-4 py-3">25 kg</td><td class="px-4 py-3">Não</td><td class="px-4 py-3">Quem quer monitorar o treino no celular</td></tr>
-              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#health-herald-sp0501" class="hover:text-orange-700">5. Health Herald SP0501</a></th><td class="px-4 py-3 font-black text-orange-700">7,2</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 638,50</td><td class="px-4 py-3">0,65 HP</td><td class="px-4 py-3">até 6 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada</td><td class="px-4 py-3">13,5 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Caminhada leve e home office</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#casatreino-chi-es01-f" class="hover:text-orange-700">1. CASATREINO CHI-ES01-F</a></th><td class="px-4 py-3 font-black text-orange-700">9,3</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 918,16</td><td class="px-4 py-3">1,5 HP</td><td class="px-4 py-3">1 a 10 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada (comprimento total 1,10 m)</td><td class="px-4 py-3">20,5 kg</td><td class="px-4 py-3">Sim</td><td class="px-4 py-3">Caminhada e trote diários</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#megagym-12kmh" class="hover:text-orange-700">2. MegaGym 12 km/h</a></th><td class="px-4 py-3 font-black text-orange-700">9,0</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 2.152</td><td class="px-4 py-3">2 HP</td><td class="px-4 py-3">até 12 km/h</td><td class="px-4 py-3">120 kg</td><td class="px-4 py-3">Não informada</td><td class="px-4 py-3">26 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Corridas leves e intervalados</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#cardio-dobravel-150kg" class="hover:text-orange-700">3. Esteira Dobrável Residencial Cardio</a></th><td class="px-4 py-3 font-black text-orange-700">8,7</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 689,99</td><td class="px-4 py-3">2,5 HP (declarada)</td><td class="px-4 py-3">até 10 km/h</td><td class="px-4 py-3">150 kg (declarado)</td><td class="px-4 py-3">90 × 48 cm</td><td class="px-4 py-3">18 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Caminhada com orçamento curto</td></tr>
+              <tr class="border-b border-slate-200 bg-slate-50/70"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#kinvo-rnr-01b" class="hover:text-orange-700">4. KiNVO RNR-01B</a></th><td class="px-4 py-3 font-black text-orange-700">8,3</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 1.587</td><td class="px-4 py-3">0,75 HP (DC)</td><td class="px-4 py-3">1 a 10 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada (comprimento total 1,20 m)</td><td class="px-4 py-3">25 kg</td><td class="px-4 py-3">Não</td><td class="px-4 py-3">Quem quer monitorar o treino no celular</td></tr>
+              <tr class="border-b border-slate-200"><th scope="row" class="px-4 py-3 text-left font-semibold text-ink"><a href="#health-herald-sp0501" class="hover:text-orange-700">5. Health Herald SP0501</a></th><td class="px-4 py-3 font-black text-orange-700">7,8</td><td class="px-4 py-3 font-bold text-emerald-700">R$ 638,50</td><td class="px-4 py-3">0,65 HP</td><td class="px-4 py-3">até 6 km/h</td><td class="px-4 py-3">110 kg</td><td class="px-4 py-3">Não informada</td><td class="px-4 py-3">13,5 kg</td><td class="px-4 py-3">Não informado</td><td class="px-4 py-3">Caminhada leve e home office</td></tr>
             </tbody>
           </table>
         </div>
@@ -1524,7 +1619,7 @@
         <div class="space-y-3">
           <details class="glass p-5" data-faq open>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">Qual é a melhor esteira ergométrica residencial em 2026?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
-            <p class="mt-3 text-sm leading-relaxed text-brand-muted">No ranking da Minha Casa Fit, a melhor esteira residencial no geral é a CASATREINO CHI-ES01-F (nota 8,5): motor de 1,5 HP, velocidade de até 10 km/h, amortecimento e preço abaixo de R$ 1 mil. Para correr, a melhor é a MegaGym 12 km/h (nota 8,1). Para gastar pouco e só caminhar, a mais vendida é a Esteira Dobrável Residencial Cardio.</p>
+            <p class="mt-3 text-sm leading-relaxed text-brand-muted">No ranking da Minha Casa Fit, a melhor esteira residencial no geral é a CASATREINO CHI-ES01-F (nota 9,3): motor de 1,5 HP, velocidade de até 10 km/h, amortecimento e preço abaixo de R$ 1 mil. Para correr, a melhor é a MegaGym 12 km/h (nota 9,0). Para gastar pouco e só caminhar, a mais vendida é a Esteira Dobrável Residencial Cardio.</p>
           </details>
           <details class="glass p-5" data-faq>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">Quantos HP precisa ter uma esteira para uso em casa?<svg class="details-chevron h-5 w-5 shrink-0 text-orange-700 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
@@ -1600,7 +1695,7 @@
       <div class="min-w-0 flex-1">
         <span class="block text-[10px] font-extrabold uppercase tracking-wider text-orange-700">#1 Melhor esteira residencial</span>
         <strong class="block truncate text-sm font-bold text-ink sm:text-base">CASATREINO CHI-ES01-F</strong>
-        <div class="mt-0.5 flex items-center gap-2 text-xs"><span class="font-black text-orange-700">★ 8,5</span><span class="text-slate-300" aria-hidden="true">|</span><span class="truncate font-extrabold text-ink">R$ 918,16</span></div>
+        <div class="mt-0.5 flex items-center gap-2 text-xs"><span class="font-black text-orange-700">★ 9,3</span><span class="text-slate-300" aria-hidden="true">|</span><span class="truncate font-extrabold text-ink">R$ 918,16</span></div>
       </div>
       <a href="https://meli.la/1RVnJQW" data-aff="ml" data-produto="casatreino-chi-es01-f" data-posicao="sticky" rel="sponsored noopener" target="_blank" class="btn-shine inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-brand-gradient px-5 text-sm font-extrabold text-ink shadow-cta transition hover:scale-105 sm:text-base">Ver oferta</a>
     </div>

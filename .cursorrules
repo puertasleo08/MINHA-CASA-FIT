@@ -47,4 +47,5 @@
 - `assets/ui/`: logos, favicons, capa e imagem OG (regerar com `python scripts/gerar-assets-ui.py`). Header e rodapé usam `logo-simbolo-horizontal.webp` (transparente); favicons saem do símbolo do `logo.jpg`.
 - Antes de publicar: `python scripts/validar-paginas.py` (JSON-LD válido e nenhum asset de `assets/ui/` faltando).
 - `assets/produtos/<categoria>/<slug>/`: imagens do produto em WebP (capa 1200px, compradores 600px).
-- `assets/js/`: `site.js` (comum), `review-tools.js`, `product-gallery-lightbox.js`, `lazy-hero-video.js`, `home-planner.js`.
+- `assets/js/`: `site.js` (comum), `review-tools.js`, `product-gallery-lightbox.js`, `lazy-hero-video.js`, `home-planner.js`, `buyer-videos.js` (vídeos HLS de compradores, `<button data-hls="...m3u8">`, carregam só no clique).
+- Mídias de compradores: fotos baixadas para `assets/produtos/<categoria>/<slug>/comprador-N.webp` (600px); vídeos ficam no CDN do Mercado Livre (`.m3u8`).

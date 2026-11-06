@@ -3,7 +3,7 @@
 ## 1. Nicho e público
 - Portal independente de reviews, rankings e comparativos de equipamentos fitness residenciais high ticket: esteiras ergométricas, estações de musculação, bikes de spinning, elípticos, halteres e anilhas.
 - Público: quem está montando academia em casa e pesquisa no Google antes de comprar. Intenção de fundo de funil (pesquisa comercial e comparativos).
-- Monetização: afiliados Mercado Livre e Amazon. Todo link de afiliado usa `rel="sponsored noopener"`, `target="_blank"` e `data-aff="ml|amazon"` + `data-posicao` (o rastreio GA4 é feito por `assets/js/site.js`; não usar `onclick` inline).
+- Monetização: afiliados Mercado Livre e Amazon. Todo link de afiliado usa `rel="sponsored noopener"`, `target="_blank"` e `data-aff="ml|amazon"` + `data-posicao` (o rastreio é feito por `assets/js/site.js` com `dataLayer.push({event})` para o GTM `GTM-MZXKQ2P5`; não usar `onclick` inline nem `gtag()`).
 
 ## 2. Identidade visual (Tailwind CDN + `assets/js/tailwind.config.js`)
 - Light mode. Fundo `#F8FAFC` (`bg-brand-bg`) com grade sutil e brilhos laranja.
@@ -38,7 +38,7 @@
 - JSON-LD em `@graph`: `Organization`, `WebSite`, `WebPage`, `Article` (author `Equipe Minha Casa Fit`), `Product` (`brand`, `sku`, `offers` em `AggregateOffer`, `review` com `positiveNotes`/`negativeNotes`), `BreadcrumbList` e `FAQPage`.
 - Não usar `aggregateRating` com notas do Mercado Livre ou da Amazon: o Google não aceita avaliações agregadas de outros sites.
 - Toda especificação que o anúncio não confirma deve aparecer identificada ("declarado pelo fabricante", "segundo outras lojas"). Todo preço leva a data da verificação.
-- Scripts externos (gtag) com `async`; scripts locais com `defer`.
+- Snippet do Google Tag Manager no início do `<head>` e o `<noscript>` logo após `<body>`; scripts locais com `defer`.
 - **URLs:** o nome do arquivo e o canonical são a palavra-chave principal, sem prefixo `review-` (ex.: `esteira-marca-modelo.html` → `https://www.minhacasafit.com.br/esteira-marca-modelo`). Arquivos `lp-*` recebem `noindex` pela Vercel; usar só para templates e páginas de campanha.
 - **Links internos:** sem `.html` e com barra inicial (ex.: `href="/melhores-esteiras-ergometricas"`).
 - Ao publicar página nova: adicionar ao `sitemap.xml`, ao `llms.txt` (se for ranking) e ao bloco "Leia também" das páginas da mesma categoria.

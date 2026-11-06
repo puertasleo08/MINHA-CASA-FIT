@@ -67,7 +67,7 @@
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
-    if (typeof window.gtag === 'function') window.gtag('event', 'abrir_galeria', { produto: document.body.dataset.produto || '' });
+    (window.dataLayer = window.dataLayer || []).push({ event: 'abrir_galeria', produto: document.body.dataset.produto || '' });
   }
 
   function close() {

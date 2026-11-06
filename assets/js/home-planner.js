@@ -75,9 +75,7 @@
         (segundo.motivos.length ? ' — atenção: ' + segundo.motivos.join(' e ') + '.' : ' — também combina com o seu perfil.') +
       '</div>';
     out.classList.remove('hidden');
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'planejador_resultado', { recomendacao: top.id, segunda_opcao: segundo.id });
-    }
+    (window.dataLayer = window.dataLayer || []).push({ event: 'planejador_resultado', recomendacao: top.id, segunda_opcao: segundo.id });
   }
 
   form.addEventListener('submit', (e) => {

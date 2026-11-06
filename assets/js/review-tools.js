@@ -21,7 +21,7 @@
     return isFinite(v) ? v : fallback;
   };
   const track = (name, params) => {
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params));
   };
   const debounce = (fn, ms) => {
     let t;

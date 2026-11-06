@@ -1,12 +1,12 @@
 /**
  * Minha Casa Fit — interações comuns a todas as páginas.
- * Menu mobile, abas, carrosséis, barra fixa de CTA e eventos do GA4.
+ * Menu mobile, abas, carrosséis, barra fixa de CTA e eventos enviados ao dataLayer do Google Tag Manager.
  */
 (function () {
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const track = (name, params) => {
-    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params));
   };
 
   const year = $('#y');
@@ -70,8 +70,7 @@
       loja: a.dataset.aff,
       produto: a.dataset.produto || document.body.dataset.produto || '',
       posicao: a.dataset.posicao || '',
-      link_url: a.href,
-      transport_type: 'beacon'
+      link_url: a.href
     });
   });
 

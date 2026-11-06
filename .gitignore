@@ -7,3 +7,4 @@ _nw-*
 *.log
 .vercel
 .env*
+scripts/_*

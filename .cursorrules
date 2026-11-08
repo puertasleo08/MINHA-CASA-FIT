@@ -49,3 +49,7 @@
 - `assets/produtos/<categoria>/<slug>/`: imagens do produto em WebP (capa 1200px, compradores 600px).
 - `assets/js/`: `site.js` (comum), `review-tools.js`, `product-gallery-lightbox.js`, `lazy-hero-video.js`, `home-planner.js`, `buyer-videos.js` (vídeos HLS de compradores, `<button data-hls="...m3u8">`, carregam só no clique).
 - Mídias de compradores: fotos baixadas para `assets/produtos/<categoria>/<slug>/comprador-N.webp` (600px); vídeos ficam no CDN do Mercado Livre (`.m3u8`).
+
+## 6. Economia de contexto
+- Ler só os arquivos estritamente necessários para a tarefa; priorizar os citados com `@`. Não varrer pastas inteiras sem necessidade.
+- Em arquivos grandes, buscar o trecho com Grep e ler só a faixa relevante.

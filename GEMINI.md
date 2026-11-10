@@ -41,6 +41,10 @@
 - Snippet do Google Tag Manager no início do `<head>` e o `<noscript>` logo após `<body>`; scripts locais com `defer`.
 - **URLs:** o nome do arquivo e o canonical são a palavra-chave principal, sem prefixo `review-` (ex.: `esteira-marca-modelo.html` → `https://www.minhacasafit.com.br/esteira-marca-modelo`). Arquivos `lp-*` recebem `noindex` pela Vercel; usar só para templates e páginas de campanha.
 - **Links internos:** sem `.html` e com barra inicial (ex.: `href="/melhores-esteiras-ergometricas"`).
+- **Arquitetura de links e textos âncora (obrigatório em novas páginas):**
+  1. *Relevância Contextual (Cluster Puro):* O bloco "Leia também" deve conter estritamente o Hub da categoria e as reviews do mesmo cluster/categoria temática (nunca links de outras categorias ou genéricos).
+  2. *Textos Âncora Descritivos:* Todo link interno deve conter a palavra-chave de destino (ex: `ranking das melhores esteiras ergométricas`, `Ler review da [Modelo]`), nunca termos vagos como "clique aqui", "ranking" solto ou "Ler review completa" sem o nome.
+  3. *Hub e Spoke:* As reviews (Spokes) devem linkar ativamente de volta para o Ranking (Hub) em pelo menos 6 pontos (breadcrumb, comparativo, callout, CTA, relacionados e footer).
 - Ao publicar página nova: adicionar ao `sitemap.xml`, ao `llms.txt` (se for ranking) e ao bloco "Leia também" das páginas da mesma categoria.
 
 ## 5. Assets

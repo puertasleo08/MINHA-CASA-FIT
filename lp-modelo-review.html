@@ -49,16 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind.config.js"></script>
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .glass { @apply bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-soft; }
-      .toc-link { @apply inline-flex min-h-11 shrink-0 snap-start items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-brand-muted transition hover:border-orange-300 hover:text-orange-700; }
-      .field { @apply h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-ink outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200; }
-    }
-  </style>
-  <style>
+  <link rel="stylesheet" href="assets/css/style.css">
+<style>
     body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 60% 40% at 100% 0%,rgba(255,153,0,.14),transparent 60%),radial-gradient(ellipse 50% 35% at 0% 100%,rgba(234,88,12,.06),transparent 55%),linear-gradient(rgba(15,23,42,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.028) 1px,transparent 1px);background-size:auto,auto,32px 32px,32px 32px;background-attachment:fixed}
     [hidden]{display:none!important}
     [role="tab"][aria-selected="true"]{background:#1E293B;color:#fff;border-color:#1E293B}
@@ -111,7 +103,14 @@
         "@id": "https://www.minhacasafit.com.br/{{SLUG}}#article",
         "headline": "{{H1}}",
         "description": "{{META_DESCRIPTION}}",
-        "author": { "@type": "Organization", "name": "Equipe Minha Casa Fit", "url": "https://www.minhacasafit.com.br/sobre" },
+        "author": {
+        "@type": "Person",
+        "name": "Leonardo Puertas",
+        "url": "https://www.minhacasafit.com.br/autor",
+        "sameAs": [
+          "https://www.linkedin.com/in/leonardo-puertas-033545444/"
+        ]
+      },
         "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" },
         "datePublished": "{{DATA_PUBLICACAO_ISO}}",
         "dateModified": "{{DATA_ATUALIZACAO_ISO}}",
@@ -741,12 +740,13 @@
       </section>
 
       <!-- AUTOR -->
+            <!-- AUTOR -->
       <section class="mb-10" aria-label="Autor">
         <div class="glass flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
-          <img src="assets/ui/logo-simbolo.webp" alt="" width="64" height="64" class="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5" loading="lazy">
+          <img src="assets/ui/autor.jpg" alt="Foto de Leonardo Puertas" width="64" height="64" class="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-cover shadow-sm" loading="lazy">
           <div>
-            <h2 class="mb-1 text-lg font-bold text-ink">Equipe Minha Casa Fit</h2>
-            <p class="text-sm text-brand-muted">Review da {{PRODUTO_NOME}} com dados do anúncio rastreado no Mercado Livre e na Amazon ({{DATA_PRECO}}), do manual do fabricante e de avaliações de compradores, sempre identificados como tal. Publicado em {{DATA_ATUALIZACAO}}. Veja a <a href="/#metodologia" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">metodologia</a>. Links de afiliados podem gerar comissão, sem custo extra para você.</p>
+            <h2 class="mb-1 text-lg font-bold text-ink"><a href="/autor" class="hover:text-orange-700">Leonardo Puertas</a> <span class="text-xs font-normal text-brand-dim">· Fundador e Especialista Fitness</span></h2>
+            <p class="text-sm text-brand-muted">Especialista em curadoria e análise de equipamentos fitness residenciais de alto ticket. Cruzo dados de fichas técnicas, manuais e relatos de compradores reais para guiar a montagem da sua academia em casa.</p>
           </div>
         </div>
       </section>

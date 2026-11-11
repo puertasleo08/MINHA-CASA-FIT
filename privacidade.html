@@ -27,21 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind.config.js"></script>
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .glass { @apply bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-soft; }
-      .toc-link { @apply block rounded-lg px-3 py-2 text-sm text-brand-muted transition hover:bg-orange-50 hover:text-orange-700; }
-    }
-    .legal h2 { @apply mt-10 scroll-mt-28 font-display text-xl font-extrabold text-ink first:mt-0 md:text-2xl; }
-    .legal p, .legal li { @apply text-[15px] leading-relaxed text-brand-muted; }
-    .legal p { @apply mt-3; }
-    .legal ul { @apply mt-3 list-disc space-y-2 pl-5 marker:text-orange-500; }
-    .legal a { @apply font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600; }
-    .legal strong { @apply text-ink; }
-  </style>
-  <style>
+  <link rel="stylesheet" href="assets/css/style.css">
+<style>
     body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 50% 35% at 100% 0%,rgba(255,153,0,.11),transparent 60%),linear-gradient(rgba(15,23,42,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.028) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;background-attachment:fixed}
     [hidden]{display:none!important}
   </style>
@@ -253,7 +240,8 @@
       <nav class="md:col-span-3" aria-label="Institucional">
         <h2 class="mb-3 text-sm font-bold text-ink">Institucional</h2>
         <ul class="space-y-2 text-sm text-brand-dim">
-          <li><a href="/sobre" class="hover:text-orange-700">Sobre</a></li>
+          <li><a href="/autor" class="hover:text-orange-700">Leonardo Puertas (Autor)</a></li>
+            <li><a href="/sobre" class="hover:text-orange-700">Sobre</a></li>
           <li><a href="/privacidade" class="hover:text-orange-700" aria-current="page">Privacidade</a></li>
           <li><a href="/contato" class="hover:text-orange-700">Contato</a></li>
         </ul>

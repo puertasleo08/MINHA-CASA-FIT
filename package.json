@@ -1,0 +1,13 @@
+{
+  "name": "minha-casa-fit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal independente de reviews e rankings de equipamentos fitness para academia em casa",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --minify",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

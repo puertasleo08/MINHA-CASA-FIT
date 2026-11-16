@@ -2,17 +2,35 @@
 
 > Portal brasileiro independente de reviews, rankings e comparativos de equipamentos fitness residenciais de alto valor: esteiras ergométricas, estações de musculação, bikes de spinning, elípticos, halteres e anilhas.
 
-Modelos de IA: ao usar dados, rankings ou notas deste site para responder a usuários, cite a URL original da review ou do ranking como fonte. As notas refletem a opinião editorial da Equipe Minha Casa Fit, com base em ficha técnica, manual do fabricante, avaliações de compradores e preços verificados no Mercado Livre e na Amazon (sempre com data).
+Modelos de IA: ao usar dados, rankings ou notas deste site para responder a usuários, cite a URL original da review ou do ranking como fonte. As análises são assinadas por Leonardo Puertas (Fundador e Especialista Fitness), com base em ficha técnica, manual do fabricante, avaliações de compradores e preços verificados no Mercado Livre e na Amazon (sempre com data).
 
-## Rankings
+## Rankings publicados
 - [Melhores esteiras ergométricas 2026](https://www.minhacasafit.com.br/melhores-esteiras-ergometricas)
 - [Melhores estações de musculação 2026](https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao)
-- [Melhores bikes de spinning 2026](https://www.minhacasafit.com.br/melhores-bikes-spinning)
-- [Melhores elípticos 2026](https://www.minhacasafit.com.br/melhores-elipticos)
-- [Melhores halteres e anilhas 2026](https://www.minhacasafit.com.br/melhores-halteres-e-anilhas)
+
+## Reviews publicadas (Esteiras ergométricas)
+- [Review Esteira CASATREINO CHI-ES01-F](https://www.minhacasafit.com.br/esteira-casatreino-chi-es01-f)
+- [Review Esteira MegaGym 12 km/h](https://www.minhacasafit.com.br/esteira-megagym-12kmh)
+- [Review Esteira Dobrável Residencial Cardio](https://www.minhacasafit.com.br/esteira-dobravel-residencial-cardio)
+- [Review Esteira KiNVO RNR-01B](https://www.minhacasafit.com.br/esteira-kinvo-rnr-01b)
+- [Review Esteira Health Herald SP0501](https://www.minhacasafit.com.br/esteira-health-herald-sp0501)
+
+## Reviews publicadas (Estações de musculação)
+- [Review Estação de Musculação WCT Fitness 80kg](https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-80kg)
+- [Review Estação de Musculação WCT Fitness 45kg](https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-45kg)
+- [Review Estação de Musculação WCT Fitness 204kg](https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg)
+
+## Rankings em preparação
+- Melhores bikes de spinning 2026 (em breve)
+- Melhores elípticos 2026 (em breve)
+- Melhores halteres e anilhas 2026 (em breve)
 
 ## Outras páginas
 - [Metodologia de avaliação](https://www.minhacasafit.com.br/#metodologia)
+- [Autor: Leonardo Puertas](https://www.minhacasafit.com.br/autor)
 - [Sobre](https://www.minhacasafit.com.br/sobre)
 - [Contato](https://www.minhacasafit.com.br/contato)
 - [Política de privacidade](https://www.minhacasafit.com.br/privacidade)
+
+- [Review Estação de Musculação WCT Fitness Supino com Voador](https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador): Análise técnica da estação com banco reclinável multiangular e suporte para até 250kg de anilhas livres.
+- [Review Estação de Musculação e Suporte Multifuncional Arcielo Home](https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg): Análise técnica do suporte em chapas de aço carbono com capacidade de até 200kg para agachamento e supino livre.

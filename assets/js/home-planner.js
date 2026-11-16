@@ -13,31 +13,31 @@
   // custo: 1 = econômico, 2 = intermediário, 3 = premium (ponto de entrada da categoria)
   const CATEGORIAS = {
     esteira: {
-      nome: 'Esteira ergométrica', url: '/melhores-esteiras-ergometricas', icone: '🏃',
+      nome: 'Esteira ergométrica', url: '/melhores-esteiras-ergometricas', publicada: true, icone: '🏃',
       objetivos: { emagrecer: 3, condicionamento: 3, forca: 0, baixo_impacto: 0 },
       espaco: 2, custo: 2, impacto: true,
       porque: 'Corrida e caminhada são o cardio mais natural para queimar calorias e ganhar fôlego.'
     },
     eliptico: {
-      nome: 'Elíptico (transport)', url: '/melhores-elipticos', icone: '🌀',
+      nome: 'Elíptico (transport)', url: '/melhores-elipticos', publicada: false, icone: '🌀',
       objetivos: { emagrecer: 3, condicionamento: 2, forca: 1, baixo_impacto: 3 },
       espaco: 2, custo: 2, impacto: false,
       porque: 'Trabalha braços e pernas ao mesmo tempo com o pé sempre apoiado, sem impacto nos joelhos.'
     },
     bike: {
-      nome: 'Bike de spinning', url: '/melhores-bikes-spinning', icone: '🚴',
+      nome: 'Bike de spinning', url: '/melhores-bikes-spinning', publicada: false, icone: '🚴',
       objetivos: { emagrecer: 3, condicionamento: 3, forca: 1, baixo_impacto: 2 },
       espaco: 1, custo: 1, impacto: false,
       porque: 'Cardio intenso em pouco espaço, com baixo impacto e investimento de entrada menor.'
     },
     estacao: {
-      nome: 'Estação de musculação', url: '/melhores-estacoes-de-musculacao', icone: '🏋️',
+      nome: 'Estação de musculação', url: '/melhores-estacoes-de-musculacao', publicada: false, icone: '🏋️',
       objetivos: { emagrecer: 1, condicionamento: 2, forca: 3, baixo_impacto: 1 },
       espaco: 3, custo: 3, impacto: false,
       porque: 'Reúne vários exercícios guiados num só aparelho, com carga controlada e mais segurança para treinar sozinho.'
     },
     halteres: {
-      nome: 'Halteres e anilhas', url: '/melhores-halteres-e-anilhas', icone: '💪',
+      nome: 'Halteres e anilhas', url: '/melhores-halteres-e-anilhas', publicada: false, icone: '💪',
       objetivos: { emagrecer: 1, condicionamento: 2, forca: 3, baixo_impacto: 1 },
       espaco: 1, custo: 1, impacto: false,
       porque: 'O jeito mais versátil e compacto de começar a treinar força em casa e evoluir a carga aos poucos.'
@@ -62,6 +62,12 @@
 
   function render(lista) {
     const [top, segundo] = lista;
+    const ctaPrincipal = top.c.publicada
+      ? '<a href="' + top.c.url + '" class="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 font-extrabold text-ink shadow-cta transition hover:brightness-105">Ver o ranking de ' + top.c.nome.toLowerCase() + ' →</a>'
+      : '<div class="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-6 text-sm font-bold uppercase tracking-wider text-brand-dim">Ranking de ' + top.c.nome.toLowerCase() + ' · Em breve</div>';
+    const ctaSegunda = segundo.c.publicada
+      ? '<a href="' + segundo.c.url + '" class="font-bold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">' + segundo.c.nome + '</a>'
+      : '<strong class="text-ink">' + segundo.c.nome + '</strong> <span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Em breve</span>';
     out.innerHTML =
       '<p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">Nossa recomendação para você</p>' +
       '<div class="mt-3 flex items-start gap-4">' +
@@ -69,9 +75,9 @@
         '<div><h3 class="font-display text-2xl font-extrabold text-ink">' + top.c.nome + '</h3>' +
         '<p class="mt-1 text-sm text-brand-muted">' + top.c.porque + '</p></div>' +
       '</div>' +
-      '<a href="' + top.c.url + '" class="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 font-extrabold text-ink shadow-cta transition hover:brightness-105">Ver o ranking de ' + top.c.nome.toLowerCase() + ' →</a>' +
+      ctaPrincipal +
       '<div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-brand-muted">' +
-        '<strong class="text-ink">Segunda opção:</strong> <a href="' + segundo.c.url + '" class="font-bold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">' + segundo.c.nome + '</a>' +
+        '<strong class="text-ink">Segunda opção:</strong> ' + ctaSegunda +
         (segundo.motivos.length ? ' — atenção: ' + segundo.motivos.join(' e ') + '.' : ' — também combina com o seu perfil.') +
       '</div>';
     out.classList.remove('hidden');

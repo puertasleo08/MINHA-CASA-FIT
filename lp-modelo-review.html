@@ -6,16 +6,15 @@
   1. Copie este arquivo para /<palavra-chave-principal>.html (sem prefixo "lp-" nem "review-"):
      arquivos lp-* recebem noindex pela Vercel.
   2. Troque <meta name="robots"> para "index, follow, max-image-preview:large, max-snippet:-1".
-  3. Substitua todos os {{TOKENS}} (inclusive no JSON-LD) e confira que nenhum sobrou: rg "\{\{" arquivo.html
-  4. Ajuste os data-* das ferramentas, que vêm com valores de exemplo: medidas em cm em #espaco,
-     preço em #economia e os pontos verificados em #historico (data-pontos e data-preco-de).
-  5. Imagens em assets/produtos/<categoria>/<slug>/ (WebP, capa 1200px, compradores 600px).
-     og:image precisa ser JPG/PNG/WebP de 1200×630 do produto (SVG não aparece no WhatsApp/Facebook).
-     PRECO_VALIDO_ATE (AAAA-MM-DD) é a data até a qual o preço verificado é considerado válido;
-     ao atualizar o preço, atualize também essa data.
-  6. FAQ visível e FAQPage do JSON-LD precisam ter exatamente o mesmo texto.
-
-  Lista completa de tokens (cerca de 115): rg -o "\{\{[A-Z0-9_]+\}\}" lp-modelo-review.html | sort -u
+  3. Substitua todos os {{TOKENS}} (inclusive no JSON-LD) e confira que nenhum sobrou.
+  4. Ajuste os data-* das ferramentas: medidas em cm em #espaco, preço em #economia
+     e os pontos verificados em #historico (data-pontos e data-preco-de).
+  5. Mídias e LCP: alinhe o <link rel="preload" as="image"> do <head> com a imagem do Hero (fetchpriority="high"),
+     use fotos oficiais do catálogo na galeria do topo (sem duplicar #compradores) e informe width/height em todas as <img>.
+     og:image precisa ser JPG/PNG/WebP de 1200×630 do produto.
+  6. Consulte o NeuronWriter via MCP (Score 85+), mantenha preço/ficha sincronizados com o Ranking Hub,
+     FAQ visível idêntico ao FAQPage do JSON-LD e nunca deixe <a href="/..."> para páginas inexistentes.
+  7. Se adicionar classes Tailwind novas, rode "npm run build:css" e valide tudo com "python scripts/validar-paginas.py".
 -->
 <html lang="pt-BR" class="scroll-smooth">
 <head>
@@ -142,7 +141,14 @@
         "review": {
           "@type": "Review",
           "reviewRating": { "@type": "Rating", "ratingValue": "{{NOTA}}", "bestRating": "10", "worstRating": "0" },
-          "author": { "@type": "Organization", "name": "Equipe Minha Casa Fit", "url": "https://www.minhacasafit.com.br/sobre" },
+          "author": {
+            "@type": "Person",
+            "name": "Leonardo Puertas",
+            "url": "https://www.minhacasafit.com.br/autor",
+            "sameAs": [
+              "https://www.linkedin.com/in/leonardo-puertas-033545444/"
+            ]
+          },
           "datePublished": "{{DATA_PUBLICACAO_ISO}}",
           "positiveNotes": {
             "@type": "ItemList",
@@ -306,6 +312,7 @@
 
           <p class="relative mb-6 text-base leading-relaxed text-brand-muted md:text-lg">{{INTRODUCAO}}</p>
 
+          <!-- Galeria do topo: usar apenas fotos oficiais do catálogo (sem duplicar as mídias de #compradores) -->
           <div class="product-gallery relative" aria-label="Galeria de fotos da {{PRODUTO_NOME}}" data-gallery-images='[{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — foto principal"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — detalhe do painel"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — vista lateral"},{"url":"assets/produtos/_modelo/placeholder-produto.svg","alt":"{{PRODUTO_NOME}} — dobrada ou guardada"}]'>
             <p class="mb-2 text-xs font-bold uppercase tracking-wide text-brand-dim">Fotos da {{PRODUTO_NOME}}</p>
             <div class="flex flex-wrap gap-2">
@@ -359,7 +366,10 @@
         <a href="#economia" class="toc-link">Academia x casa</a>
         <a href="#historico" class="toc-link">Histórico de preço</a>
         <a href="#precos" class="toc-link">Onde comprar</a>
+        <a href="#outros-modelos" class="toc-link">Outros modelos</a>
         <a href="#analise" class="toc-link">Análise</a>
+        <a href="#conclusao" class="toc-link">Conclusão</a>
+        <a href="#fontes" class="toc-link">Fontes</a>
         <a href="#faq" class="toc-link">FAQ</a>
       </nav>
 
@@ -643,14 +653,14 @@
             <div class="mt-4 flex items-center gap-2"><span class="rounded border border-orange-400 px-2 py-0.5 text-[10px] font-bold tracking-widest text-orange-700">#2</span><h3 class="text-lg font-bold text-ink">{{ALT_1_NOME}}</h3></div>
             <p class="mt-2 flex-1 text-sm text-brand-muted">{{ALT_1_RESUMO}}</p>
             <div class="mt-4 flex items-end justify-between border-t border-slate-200 pt-4"><span class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Nota Minha Casa Fit</span><span class="font-display text-2xl font-black text-orange-600">{{ALT_1_NOTA}}</span></div>
-            <a href="/{{ALT_1_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ver análise completa</a>
+            <a href="/{{ALT_1_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ler review da {{ALT_1_NOME}}</a>
           </article>
           <article class="glass flex flex-col p-5 transition hover:-translate-y-1 hover:shadow-lift">
             <div class="flex h-40 items-center justify-center rounded-xl bg-white"><img src="assets/produtos/_modelo/placeholder-produto.svg" alt="{{ALT_2_NOME}}" class="max-h-40 w-full object-contain" width="320" height="320" loading="lazy"></div>
             <div class="mt-4 flex items-center gap-2"><span class="rounded border border-orange-400 px-2 py-0.5 text-[10px] font-bold tracking-widest text-orange-700">#3</span><h3 class="text-lg font-bold text-ink">{{ALT_2_NOME}}</h3></div>
             <p class="mt-2 flex-1 text-sm text-brand-muted">{{ALT_2_RESUMO}}</p>
             <div class="mt-4 flex items-end justify-between border-t border-slate-200 pt-4"><span class="text-[10px] font-bold uppercase tracking-wider text-brand-dim">Nota Minha Casa Fit</span><span class="font-display text-2xl font-black text-orange-600">{{ALT_2_NOTA}}</span></div>
-            <a href="/{{ALT_2_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ver análise completa</a>
+            <a href="/{{ALT_2_SLUG}}" class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-orange-500 px-4 text-sm font-bold text-orange-700 transition hover:bg-orange-50">Ler review da {{ALT_2_NOME}}</a>
           </article>
           <a href="/{{CATEGORIA_URL}}" class="flex flex-col justify-center rounded-2xl bg-ink-gradient p-6 text-white shadow-lift transition hover:-translate-y-1">
             <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-amber-300">Lista completa</p>
@@ -658,6 +668,19 @@
             <p class="mt-2 text-sm text-slate-300">Compare a {{PRODUTO_NOME}} lado a lado com os outros modelos avaliados.</p>
             <span class="mt-4 font-bold text-amber-300">Ver ranking →</span>
           </a>
+        </div>
+      </section>
+
+      <!-- OUTROS MODELOS -->
+      <section id="outros-modelos" class="mb-12 scroll-mt-28" aria-labelledby="outros-modelos-titulo">
+        <div class="glass p-6 md:p-8">
+          <h2 id="outros-modelos-titulo" class="font-display text-2xl font-black md:text-3xl">Outros modelos da categoria <span class="text-orange-600">para comparar</span></h2>
+          <p class="mt-3 text-sm leading-relaxed text-brand-muted">{{OUTROS_MODELOS_INTRO}}</p>
+          <ul class="mt-5 grid grid-cols-1 gap-3 text-sm text-brand-muted md:grid-cols-2">
+            <li class="rounded-xl border border-slate-200 bg-white p-4"><strong class="block text-ink">{{OUTRO_MODELO_1_NOME}}</strong>{{OUTRO_MODELO_1_RESUMO}}</li>
+            <li class="rounded-xl border border-slate-200 bg-white p-4"><strong class="block text-ink">{{OUTRO_MODELO_2_NOME}}</strong>{{OUTRO_MODELO_2_RESUMO}}</li>
+          </ul>
+          <p class="mt-4 text-sm leading-relaxed text-brand-muted">Veja também as opções já avaliadas pelos nossos critérios no <a href="/{{CATEGORIA_URL}}" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">ranking de {{CATEGORIA_NOME}} 2026</a>.</p>
         </div>
       </section>
 
@@ -679,7 +702,7 @@
           <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Ruído, vizinhos e uso em apartamento</h3>
           <p class="mb-5 text-brand-muted">{{ANALISE_RUIDO}}</p>
 
-          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Montagem, manutenção e assistência técnica</h3>
+          <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">Consumo de energia, manutenção, montagem e assistência técnica</h3>
           <p class="mb-5 text-brand-muted">{{ANALISE_MONTAGEM}}</p>
 
           <h3 class="mb-4 mt-8 border-l-4 border-orange-500 py-1 pl-4 text-lg font-bold text-orange-700">{{PRODUTO_NOME}} ou {{ALT_1_NOME}}?</h3>
@@ -705,6 +728,19 @@
               <a href="{{LINK_AMAZON}}" data-aff="amazon" data-posicao="conclusao" rel="sponsored noopener" target="_blank" class="mt-2 inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-bold text-white transition hover:bg-white/10">Ver na Amazon · {{PRECO_AMAZON}}</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- FONTES E REFERÊNCIAS TÉCNICAS -->
+      <section id="fontes" class="mb-12 scroll-mt-28" aria-labelledby="fontes-titulo">
+        <div class="glass p-6 md:p-8">
+          <h2 id="fontes-titulo" class="font-display text-xl font-extrabold text-ink md:text-2xl">Fontes e referências técnicas</h2>
+          <p class="mt-2 text-sm text-brand-muted">Bases técnicas e normativas utilizadas nos cálculos de área livre, diretrizes de uso e ficha do equipamento:</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-brand-muted">
+            <li class="flex gap-2.5"><span class="font-bold text-orange-700" aria-hidden="true">•</span><span><strong class="text-ink">Área de segurança e requisitos mecânicos:</strong> <a href="https://www.iso.org/standard/80969.html" target="_blank" rel="noopener" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">ISO 20957-6:2021</a> e <a href="https://store.astm.org/f2115-19.html" target="_blank" rel="noopener" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">ASTM F2115 (Motorized Treadmills)</a>, referência para a folga livre de 2 m atrás e 0,5 m nas laterais.</span></li>
+            <li class="flex gap-2.5"><span class="font-bold text-orange-700" aria-hidden="true">•</span><span><strong class="text-ink">Diretrizes de atividade física:</strong> <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener" class="font-semibold text-orange-700 underline decoration-orange-300 hover:decoration-orange-600">Organização Mundial da Saúde (OMS)</a> — recomendação de 150 a 300 minutos semanais de atividade aeróbica moderada para adultos.</span></li>
+            <li class="flex gap-2.5"><span class="font-bold text-orange-700" aria-hidden="true">•</span><span><strong class="text-ink">Documentação do produto:</strong> especificações técnicas oficiais do anúncio rastreado, manual e dados declarados pelo fabricante/importador ({{MARCA}}).</span></li>
+          </ul>
         </div>
       </section>
 
@@ -740,7 +776,6 @@
       </section>
 
       <!-- AUTOR -->
-            <!-- AUTOR -->
       <section class="mb-10" aria-label="Autor">
         <div class="glass flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
           <img src="assets/ui/autor.jpg" alt="Foto de Leonardo Puertas" width="64" height="64" class="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-cover shadow-sm" loading="lazy">
@@ -794,10 +829,10 @@
         <h2 class="mb-3 text-sm font-bold text-ink">Categorias</h2>
         <ul class="space-y-2 text-sm text-brand-dim">
           <li><a href="/melhores-esteiras-ergometricas" class="hover:text-orange-700">Esteiras ergométricas</a></li>
-          <li><a href="/melhores-estacoes-de-musculacao" class="hover:text-orange-700">Estações de musculação</a></li>
-          <li><a href="/melhores-bikes-spinning" class="hover:text-orange-700">Bikes de spinning</a></li>
-          <li><a href="/melhores-elipticos" class="hover:text-orange-700">Elípticos</a></li>
-          <li><a href="/melhores-halteres-e-anilhas" class="hover:text-orange-700">Halteres e anilhas</a></li>
+          <li class="flex items-center gap-2"><span>Estações de musculação</span><span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Em breve</span></li>
+          <li class="flex items-center gap-2"><span>Bikes de spinning</span><span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Em breve</span></li>
+          <li class="flex items-center gap-2"><span>Elípticos</span><span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Em breve</span></li>
+          <li class="flex items-center gap-2"><span>Halteres e anilhas</span><span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-dim">Em breve</span></li>
         </ul>
       </nav>
       <nav class="md:col-span-2" aria-label="Conteúdo">

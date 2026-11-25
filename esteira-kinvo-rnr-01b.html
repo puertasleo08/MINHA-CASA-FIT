@@ -195,9 +195,31 @@
               "url": "https://meli.la/1sjn13L",
               "priceCurrency": "BRL",
               "price": "1599.00",
+              "priceValidUntil": "2026-12-31",
+              "validFrom": "2026-11-08",
               "availability": "https://schema.org/InStock",
               "itemCondition": "https://schema.org/NewCondition",
-              "seller": { "@type": "Organization", "name": "KiNVO (loja oficial no Mercado Livre)" }
+              "seller": { "@type": "Organization", "name": "KiNVO (loja oficial no Mercado Livre)" },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "BR",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 30,
+                "returnMethod": "https://schema.org/ReturnByMail",
+                "returnFees": "https://schema.org/FreeReturn"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "BRL"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "BR"
+                }
+              }
             }
           ]
         },

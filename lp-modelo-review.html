@@ -66,43 +66,57 @@
     @media (prefers-reduced-motion: reduce){.btn-shine::after{display:none}.pulse-dot{animation:none}}
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.minhacasafit.com.br/#organization",
-        "name": "Minha Casa Fit",
-        "url": "https://www.minhacasafit.com.br/",
-        "logo": { "@type": "ImageObject", "url": "https://www.minhacasafit.com.br/assets/ui/logo-minha-casa-fit.png", "width": 512, "height": 512 }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.minhacasafit.com.br/#organization",
+      "name": "Minha Casa Fit",
+      "url": "https://www.minhacasafit.com.br/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.minhacasafit.com.br/assets/ui/logo-minha-casa-fit.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.minhacasafit.com.br/#website",
+      "name": "Minha Casa Fit",
+      "url": "https://www.minhacasafit.com.br/",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage",
+      "url": "https://www.minhacasafit.com.br/{{SLUG}}",
+      "name": "{{TITLE}}",
+      "description": "{{META_DESCRIPTION}}",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/#website"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.minhacasafit.com.br/#website",
-        "name": "Minha Casa Fit",
-        "url": "https://www.minhacasafit.com.br/",
-        "inLanguage": "pt-BR",
-        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" }
+      "breadcrumb": {
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage",
-        "url": "https://www.minhacasafit.com.br/{{SLUG}}",
-        "name": "{{TITLE}}",
-        "description": "{{META_DESCRIPTION}}",
-        "inLanguage": "pt-BR",
-        "isPartOf": { "@id": "https://www.minhacasafit.com.br/#website" },
-        "breadcrumb": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb" },
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg" },
-        "datePublished": "{{DATA_PUBLICACAO_ISO}}",
-        "dateModified": "{{DATA_ATUALIZACAO_ISO}}"
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"
       },
-      {
-        "@type": "Article",
-        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#article",
-        "headline": "{{H1}}",
-        "description": "{{META_DESCRIPTION}}",
-        "author": {
+      "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+      "dateModified": "{{DATA_ATUALIZACAO_ISO}}"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.minhacasafit.com.br/{{SLUG}}#article",
+      "headline": "{{H1}}",
+      "description": "{{META_DESCRIPTION}}",
+      "author": {
         "@type": "Person",
         "name": "Leonardo Puertas",
         "url": "https://www.minhacasafit.com.br/autor",
@@ -110,109 +124,311 @@
           "https://www.linkedin.com/in/leonardo-puertas-033545444/"
         ]
       },
-        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" },
-        "datePublished": "{{DATA_PUBLICACAO_ISO}}",
-        "dateModified": "{{DATA_ATUALIZACAO_ISO}}",
-        "image": ["https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"],
-        "mainEntityOfPage": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage" },
-        "about": { "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product" },
-        "inLanguage": "pt-BR"
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
       },
-      {
-        "@type": "Product",
-        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product",
-        "name": "{{PRODUTO_NOME_COMPLETO}}",
-        "alternateName": ["{{PRODUTO_NOME}}"],
-        "brand": { "@type": "Brand", "name": "{{MARCA}}" },
-        "model": "{{MODELO}}",
-        "sku": "{{SKU}}",
-        "category": "{{CATEGORIA_NOME}}",
-        "image": ["https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"],
-        "description": "{{PRODUTO_DESCRICAO}}",
-        "additionalProperty": [
-          { "@type": "PropertyValue", "name": "Motor ou sistema de resistência", "value": "{{SPEC_MOTOR_ML}}" },
-          { "@type": "PropertyValue", "name": "Velocidade ou níveis de carga", "value": "{{SPEC_NIVEIS_ML}}" },
-          { "@type": "PropertyValue", "name": "Área útil (corrida, passada ou banco)", "value": "{{SPEC_AREA_ML}}" },
-          { "@type": "PropertyValue", "name": "Peso máximo suportado", "value": "{{PESO_MAX_KG}}", "unitCode": "KGM" },
-          { "@type": "PropertyValue", "name": "Peso do equipamento", "value": "{{SPEC_PESO_PRODUTO}}" },
-          { "@type": "PropertyValue", "name": "Dimensões montado (C × L × A)", "value": "{{DIMENSOES}}" },
-          { "@type": "PropertyValue", "name": "Voltagem", "value": "{{VOLTAGEM}}" }
-        ],
-        "review": {
-          "@type": "Review",
-          "reviewRating": { "@type": "Rating", "ratingValue": "{{NOTA}}", "bestRating": "10", "worstRating": "0" },
-          "author": {
-            "@type": "Person",
-            "name": "Leonardo Puertas",
-            "url": "https://www.minhacasafit.com.br/autor",
-            "sameAs": [
-              "https://www.linkedin.com/in/leonardo-puertas-033545444/"
-            ]
-          },
-          "datePublished": "{{DATA_PUBLICACAO_ISO}}",
-          "positiveNotes": {
-            "@type": "ItemList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "{{PRO_1}}" },
-              { "@type": "ListItem", "position": 2, "name": "{{PRO_2}}" },
-              { "@type": "ListItem", "position": 3, "name": "{{PRO_3}}" },
-              { "@type": "ListItem", "position": 4, "name": "{{PRO_4}}" }
-            ]
-          },
-          "negativeNotes": {
-            "@type": "ItemList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "{{CONTRA_1}}" },
-              { "@type": "ListItem", "position": 2, "name": "{{CONTRA_2}}" },
-              { "@type": "ListItem", "position": 3, "name": "{{CONTRA_3}}" }
-            ]
-          }
+      "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+      "dateModified": "{{DATA_ATUALIZACAO_ISO}}",
+      "image": [
+        "https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#webpage"
+      },
+      "about": {
+        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product"
+      },
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.minhacasafit.com.br/{{SLUG}}#product",
+      "name": "{{PRODUTO_NOME_COMPLETO}}",
+      "alternateName": [
+        "{{PRODUTO_NOME}}"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "{{MARCA}}"
+      },
+      "model": "{{MODELO}}",
+      "sku": "{{SKU}}",
+      "category": "{{CATEGORIA_NOME}}",
+      "image": [
+        "https://www.minhacasafit.com.br/assets/produtos/_modelo/placeholder-produto.svg"
+      ],
+      "description": "{{PRODUTO_DESCRICAO}}",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Motor ou sistema de resistência",
+          "value": "{{SPEC_MOTOR_ML}}"
         },
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "BR",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-          "merchantReturnDays": 7,
-          "returnMethod": "https://schema.org/ReturnByMail"
+        {
+          "@type": "PropertyValue",
+          "name": "Velocidade ou níveis de carga",
+          "value": "{{SPEC_NIVEIS_ML}}"
         },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "BRL",
-          "lowPrice": "{{PRECO_MIN_NUM}}",
-          "highPrice": "{{PRECO_MAX_NUM}}",
-          "offerCount": 2,
-          "availability": "https://schema.org/InStock",
-          "offers": [
-            { "@type": "Offer", "name": "{{PRODUTO_NOME}} no Mercado Livre", "url": "{{LINK_ML}}", "priceCurrency": "BRL", "price": "{{PRECO_ML_NUM}}", "priceValidUntil": "{{PRECO_VALIDO_ATE}}", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": { "@type": "Organization", "name": "Mercado Livre" } },
-            { "@type": "Offer", "name": "{{PRODUTO_NOME}} na Amazon", "url": "{{LINK_AMAZON}}", "priceCurrency": "BRL", "price": "{{PRECO_AMAZON_NUM}}", "priceValidUntil": "{{PRECO_VALIDO_ATE}}", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": { "@type": "Organization", "name": "Amazon" } }
+        {
+          "@type": "PropertyValue",
+          "name": "Área útil (corrida, passada ou banco)",
+          "value": "{{SPEC_AREA_ML}}"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Peso máximo suportado",
+          "value": "{{PESO_MAX_KG}}",
+          "unitCode": "KGM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Peso do equipamento",
+          "value": "{{SPEC_PESO_PRODUTO}}"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Dimensões montado (C × L × A)",
+          "value": "{{DIMENSOES}}"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Voltagem",
+          "value": "{{VOLTAGEM}}"
+        }
+      ],
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "{{NOTA}}",
+          "bestRating": "10",
+          "worstRating": "0"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Leonardo Puertas",
+          "url": "https://www.minhacasafit.com.br/autor",
+          "sameAs": [
+            "https://www.linkedin.com/in/leonardo-puertas-033545444/"
           ]
         },
-        "url": "https://www.minhacasafit.com.br/{{SLUG}}"
+        "datePublished": "{{DATA_PUBLICACAO_ISO}}",
+        "positiveNotes": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "{{PRO_1}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "{{PRO_2}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "{{PRO_3}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "{{PRO_4}}"
+            }
+          ]
+        },
+        "negativeNotes": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "{{CONTRA_1}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "{{CONTRA_2}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "{{CONTRA_3}}"
+            }
+          ]
+        }
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.minhacasafit.com.br/" },
-          { "@type": "ListItem", "position": 2, "name": "{{CATEGORIA_NOME}}", "item": "https://www.minhacasafit.com.br/{{CATEGORIA_URL}}" },
-          { "@type": "ListItem", "position": 3, "name": "{{PRODUTO_NOME}}", "item": "https://www.minhacasafit.com.br/{{SLUG}}" }
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "BR",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnByMail"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "BRL",
+        "lowPrice": "{{PRECO_MIN_NUM}}",
+        "highPrice": "{{PRECO_MAX_NUM}}",
+        "offerCount": 2,
+        "availability": "https://schema.org/InStock",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "{{PRODUTO_NOME}} no Mercado Livre",
+            "url": "{{LINK_ML}}",
+            "priceCurrency": "BRL",
+            "price": "{{PRECO_ML_NUM}}",
+            "priceValidUntil": "{{PRECO_VALIDO_ATE}}",
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+              "@type": "Organization",
+              "name": "Mercado Livre"
+            },
+            "validFrom": "{{DATA_PUB}}",
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/FreeReturn"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": "0.00",
+                "currency": "BRL"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "{{PRODUTO_NOME}} na Amazon",
+            "url": "{{LINK_AMAZON}}",
+            "priceCurrency": "BRL",
+            "price": "{{PRECO_AMAZON_NUM}}",
+            "priceValidUntil": "{{PRECO_VALIDO_ATE}}",
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+              "@type": "Organization",
+              "name": "Amazon"
+            },
+            "validFrom": "{{DATA_PUB}}",
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/FreeReturn"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": "0.00",
+                "currency": "BRL"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              }
+            }
+          }
         ]
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.minhacasafit.com.br/{{SLUG}}#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "A {{PRODUTO_NOME}} vale a pena?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_1}}" } },
-          { "@type": "Question", "name": "Qual o preço da {{PRODUTO_NOME}}?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_2}}" } },
-          { "@type": "Question", "name": "Quanto espaço a {{PRODUTO_NOME}} ocupa?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_3}}" } },
-          { "@type": "Question", "name": "Qual o peso máximo suportado pela {{PRODUTO_NOME}}?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_4}}" } },
-          { "@type": "Question", "name": "A {{PRODUTO_NOME}} vem montada? Qual a voltagem?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_5}}" } },
-          { "@type": "Question", "name": "A {{PRODUTO_NOME}} tem garantia e assistência técnica?", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPOSTA_6}}" } }
-        ]
-      }
-    ]
-  }
-  </script>
+      "url": "https://www.minhacasafit.com.br/{{SLUG}}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.minhacasafit.com.br/{{SLUG}}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.minhacasafit.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "{{CATEGORIA_NOME}}",
+          "item": "https://www.minhacasafit.com.br/{{CATEGORIA_URL}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{PRODUTO_NOME}}",
+          "item": "https://www.minhacasafit.com.br/{{SLUG}}"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.minhacasafit.com.br/{{SLUG}}#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A {{PRODUTO_NOME}} vale a pena?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_1}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o preço da {{PRODUTO_NOME}}?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_2}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto espaço a {{PRODUTO_NOME}} ocupa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_3}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o peso máximo suportado pela {{PRODUTO_NOME}}?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_4}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A {{PRODUTO_NOME}} vem montada? Qual a voltagem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_5}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A {{PRODUTO_NOME}} tem garantia e assistência técnica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ_RESPOSTA_6}}"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-brand-bg pb-32 font-sans text-ink antialiased" data-produto="{{SLUG}}">
   <!-- Google Tag Manager (noscript) -->

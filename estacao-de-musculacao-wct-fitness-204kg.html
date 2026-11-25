@@ -52,78 +52,148 @@
 
   <!-- SCHEMA JSON-LD EM GRAPH CONFORME DIRETRIZES E-E-A-T -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.minhacasafit.com.br/#organization",
-        "name": "Minha Casa Fit",
-        "url": "https://www.minhacasafit.com.br",
-        "logo": {
-          "@type": "ImageObject",
-          "@id": "https://www.minhacasafit.com.br/#logo",
-          "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp",
-          "caption": "Minha Casa Fit"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.minhacasafit.com.br/#organization",
+      "name": "Minha Casa Fit",
+      "url": "https://www.minhacasafit.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.minhacasafit.com.br/#logo",
+        "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp",
+        "caption": "Minha Casa Fit"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.minhacasafit.com.br/#website",
+      "url": "https://www.minhacasafit.com.br",
+      "name": "Minha Casa Fit",
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#webpage",
+      "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg",
+      "name": "Estação de Musculação Pro Deluxe 204kg Academia Completa WCT Fitness: Multi Estação | Minha Casa Fit",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/#website"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.minhacasafit.com.br/#website",
-        "url": "https://www.minhacasafit.com.br",
-        "name": "Minha Casa Fit",
-        "publisher": {
-          "@id": "https://www.minhacasafit.com.br/#organization"
-        }
+      "breadcrumb": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#breadcrumb"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#webpage",
-        "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg",
-        "name": "Estação de Musculação Pro Deluxe 204kg Academia Completa WCT Fitness: Multi Estação | Minha Casa Fit",
-        "isPartOf": {
-          "@id": "https://www.minhacasafit.com.br/#website"
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.minhacasafit.com.br"
         },
-        "breadcrumb": {
-          "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#breadcrumb"
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Estações de Musculação",
+          "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
         },
-        "inLanguage": "pt-BR"
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WCT Fitness 204kg",
+          "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#article",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#webpage"
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Início",
-            "item": "https://www.minhacasafit.com.br"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Estações de Musculação",
-            "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "WCT Fitness 204kg",
-            "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg"
-          }
+      "headline": "Estação de Musculação Pro Deluxe 204kg: Multi Estação Premium Musculação 204kg Academia Completa Residencial WCT Fitness com Leg Press, Supino, Voador, Barras e Anilhas WCT Fitness vs 45kg",
+      "description": "Review da estação de musculação Pro Deluxe 204kg WCT Fitness: a musculação Pro Deluxe é o equipamento multifuncional definitivo com voador e dupla torre.",
+      "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/og-review.jpg",
+      "datePublished": "2026-11-15T12:00:00-03:00",
+      "dateModified": "2026-11-15T12:00:00-03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Leonardo Puertas",
+        "url": "https://www.minhacasafit.com.br/autor",
+        "sameAs": [
+          "https://www.linkedin.com/in/leonardo-puertas-033545444/"
         ]
       },
-      {
-        "@type": "Article",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#article",
-        "isPartOf": {
-          "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#webpage"
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      },
+      "mainEntityOfPage": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#produto",
+      "name": "Estação de Musculação Pro Deluxe 204kg WCT Fitness (10010007)",
+      "image": [
+        "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto.webp",
+        "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto-2.webp",
+        "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto-3.webp"
+      ],
+      "description": "Multiestação de musculação semiprofissional com dupla torre de 204 kg de placas guiadas, suporte a múltiplos postos simultâneos, leg press integrado e estrutura pesada com mais de 310 kg montada.",
+      "brand": {
+        "@type": "Brand",
+        "name": "WCT Fitness"
+      },
+      "sku": "wct-fitness-10010007-204kg",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://meli.la/12oLoTh",
+        "priceCurrency": "BRL",
+        "price": "9499.00",
+        "priceValidUntil": "2026-12-31",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "Mercado Livre"
         },
-        "headline": "Estação de Musculação Pro Deluxe 204kg: Multi Estação Premium Musculação 204kg Academia Completa Residencial WCT Fitness com Leg Press, Supino, Voador, Barras e Anilhas WCT Fitness vs 45kg",
-        "description": "Review da estação de musculação Pro Deluxe 204kg WCT Fitness: a musculação Pro Deluxe é o equipamento multifuncional definitivo com voador e dupla torre.",
-        "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/og-review.jpg",
-        "datePublished": "2026-11-15T12:00:00-03:00",
-        "dateModified": "2026-11-15T12:00:00-03:00",
+        "validFrom": "2026-11-15",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "BRL"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BR"
+          }
+        }
+      },
+      "review": {
+        "@type": "Review",
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "9.4",
+          "bestRating": "10",
+          "worstRating": "0"
+        },
         "author": {
           "@type": "Person",
           "name": "Leonardo Puertas",
@@ -132,115 +202,66 @@
             "https://www.linkedin.com/in/leonardo-puertas-033545444/"
           ]
         },
-        "publisher": {
-          "@id": "https://www.minhacasafit.com.br/#organization"
-        },
-        "mainEntityOfPage": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg"
-      },
-      {
-        "@type": "Product",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#produto",
-        "name": "Estação de Musculação Pro Deluxe 204kg WCT Fitness (10010007)",
-        "image": [
-          "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto.webp",
-          "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto-2.webp",
-          "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-10010007-multiestacao-204kg/produto-3.webp"
-        ],
-        "description": "Multiestação de musculação semiprofissional com dupla torre de 204 kg de placas guiadas, suporte a múltiplos postos simultâneos, leg press integrado e estrutura pesada com mais de 310 kg montada.",
-        "brand": {
-          "@type": "Brand",
-          "name": "WCT Fitness"
-        },
-        "sku": "wct-fitness-10010007-204kg",
-        "offers": {
-          "@type": "Offer",
-          "url": "https://meli.la/12oLoTh",
-          "priceCurrency": "BRL",
-          "price": "9499.00",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Mercado Livre"
-          }
-        },
-        "review": {
-          "@type": "Review",
-          "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "9.4",
-            "bestRating": "10",
-            "worstRating": "0"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Leonardo Puertas",
-            "url": "https://www.minhacasafit.com.br/autor",
-            "sameAs": [
-              "https://www.linkedin.com/in/leonardo-puertas-033545444/"
-            ]
-          },
-          "reviewBody": "A multiestação de musculação WCT Fitness 204kg (10010007) Pro Deluxe é a melhor escolha semiprofissional do mercado para quem busca um centro de treinamento completo com dupla torre independente, múltiplos postos simultâneos e leg press integrado."
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "A multiestação WCT Fitness 204kg é boa e vale a pena?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim, a multiestação WCT Fitness 204kg (modelo 10010007) é a melhor opção semiprofissional para condomínios, residências de grande porte e estúdios no Brasil em 2026, com nota 9.4 na Minha Casa Fit. Equipada com duas torres de peso independentes somando 204 kg de placas guiadas e estrutura de mais de 310 kg montada, ela permite o treino simultâneo de 3 a 4 pessoas com total segurança, estabilidade e variedade de mais de 45 exercícios."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quantas pessoas podem treinar ao mesmo tempo na WCT 204kg?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ela foi projetada com postos de exercício independentes acoplados a duas torres de peso separadas (102 kg em cada torre). Isso possibilita que de 3 a 4 usuários executem seus treinos simultaneamente sem disputa de carga: um praticante no supino/voador/pulley, outro no leg press horizontal e cadeira extensora, um terceiro nas paralelas/abdominal suspenso e um quarto na torre de cabos ou acessório auxiliar."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quanto espaço é necessário para instalar a multiestação WCT 204kg?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Montada, a estrutura ocupa 2,50 m de comprimento, 2,22 m de largura e 2,22 m de altura. Para operação confortável com múltiplos praticantes se movimentando ao redor dos postos, recomendamos um cômodo, garagem ou edícula com área mínima de 3,50 m por 3,20 m e pé-direito de pelo menos 2,35 m. O piso deve ser plano e suportar mais de 450 kg de carga combinada (peso da máquina mais os praticantes)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qual o preço da multiestação WCT Fitness 204kg?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Em 15 de novembro de 2026, a multiestação WCT Fitness 204kg custava R$ 9.499,00 no Mercado Livre, com frete especializado por transportadora e parcelamento em até 10x sem juros de R$ 949,90. O preço de tabela original gira em torno de R$ 9.990,00."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A multiestação vem com as placas de peso e cabos incluídos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim, o equipamento é entregue com as duas torres completas de placas guiadas totalizando 204 kg, cabos de aço aeronáutico revestidos em poliuretano, roldanas com rolamentos blindados, corrente extensora, barra pulley superior, barra curta para tríceps e tornozeleira acolchoada para exercícios de pernas e glúteos."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Como funciona a montagem de uma estação de 310 kg?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Devido ao peso e à quantidade de componentes (vigas de metalon, módulos de leg press, polias e 204 kg em placas), a montagem leva de 5 a 8 horas e exige pelo menos duas pessoas munidas de ferramentas manuais (chaves de boca, catraca e chave allen). Para condomínios ou quem não tem familiaridade técnica, recomendamos a contratação de um montador profissional de equipamentos fitness."
-            }
-          }
-        ]
+        "reviewBody": "A multiestação de musculação WCT Fitness 204kg (10010007) Pro Deluxe é a melhor escolha semiprofissional do mercado para quem busca um centro de treinamento completo com dupla torre independente, múltiplos postos simultâneos e leg press integrado."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-204kg#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A multiestação WCT Fitness 204kg é boa e vale a pena?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, a multiestação WCT Fitness 204kg (modelo 10010007) é a melhor opção semiprofissional para condomínios, residências de grande porte e estúdios no Brasil em 2026, com nota 9.4 na Minha Casa Fit. Equipada com duas torres de peso independentes somando 204 kg de placas guiadas e estrutura de mais de 310 kg montada, ela permite o treino simultâneo de 3 a 4 pessoas com total segurança, estabilidade e variedade de mais de 45 exercícios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quantas pessoas podem treinar ao mesmo tempo na WCT 204kg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ela foi projetada com postos de exercício independentes acoplados a duas torres de peso separadas (102 kg em cada torre). Isso possibilita que de 3 a 4 usuários executem seus treinos simultaneamente sem disputa de carga: um praticante no supino/voador/pulley, outro no leg press horizontal e cadeira extensora, um terceiro nas paralelas/abdominal suspenso e um quarto na torre de cabos ou acessório auxiliar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto espaço é necessário para instalar a multiestação WCT 204kg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Montada, a estrutura ocupa 2,50 m de comprimento, 2,22 m de largura e 2,22 m de altura. Para operação confortável com múltiplos praticantes se movimentando ao redor dos postos, recomendamos um cômodo, garagem ou edícula com área mínima de 3,50 m por 3,20 m e pé-direito de pelo menos 2,35 m. O piso deve ser plano e suportar mais de 450 kg de carga combinada (peso da máquina mais os praticantes)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o preço da multiestação WCT Fitness 204kg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em 15 de novembro de 2026, a multiestação WCT Fitness 204kg custava R$ 9.499,00 no Mercado Livre, com frete especializado por transportadora e parcelamento em até 10x sem juros de R$ 949,90. O preço de tabela original gira em torno de R$ 9.990,00."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A multiestação vem com as placas de peso e cabos incluídos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, o equipamento é entregue com as duas torres completas de placas guiadas totalizando 204 kg, cabos de aço aeronáutico revestidos em poliuretano, roldanas com rolamentos blindados, corrente extensora, barra pulley superior, barra curta para tríceps e tornozeleira acolchoada para exercícios de pernas e glúteos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a montagem de uma estação de 310 kg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Devido ao peso e à quantidade de componentes (vigas de metalon, módulos de leg press, polias e 204 kg em placas), a montagem leva de 5 a 8 horas e exige pelo menos duas pessoas munidas de ferramentas manuais (chaves de boca, catraca e chave allen). Para condomínios ou quem não tem familiaridade técnica, recomendamos a contratação de um montador profissional de equipamentos fitness."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body class="font-sans text-ink antialiased">

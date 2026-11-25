@@ -45,70 +45,135 @@
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.minhacasafit.com.br/#organization",
-        "name": "Minha Casa Fit",
-        "url": "https://www.minhacasafit.com.br",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp",
-          "width": 240,
-          "height": 40
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.minhacasafit.com.br/#organization",
+      "name": "Minha Casa Fit",
+      "url": "https://www.minhacasafit.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp",
+        "width": 240,
+        "height": 40
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.minhacasafit.com.br/#website",
+      "url": "https://www.minhacasafit.com.br",
+      "name": "Minha Casa Fit",
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#webpage",
+      "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg",
+      "name": "Estação de Musculação e Suporte Multifuncional Arcielo Home: Vale a Pena? Análise",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.minhacasafit.com.br"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Estações de Musculação",
+          "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arcielo Home Suporte Multifuncional",
+          "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg"
         }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#article",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#webpage"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.minhacasafit.com.br/#website",
-        "url": "https://www.minhacasafit.com.br",
-        "name": "Minha Casa Fit",
-        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#webpage",
-        "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg",
-        "name": "Estação de Musculação e Suporte Multifuncional Arcielo Home: Vale a Pena? Análise",
-        "isPartOf": { "@id": "https://www.minhacasafit.com.br/#website" },
-        "breadcrumb": { "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#breadcrumb" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Início",
-            "item": "https://www.minhacasafit.com.br"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Estações de Musculação",
-            "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Arcielo Home Suporte Multifuncional",
-            "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg"
-          }
+      "headline": "Estação de Musculação e Suporte Multifuncional Arcielo Home: Vale a Pena? Análise Completa",
+      "description": "Review técnica e imparcial da estação de musculação e suporte multifuncional Arcielo Home 200kg. Medidas, capacidade de peso, exercícios compatíveis e melhor preço.",
+      "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/arcielo-home-estacao-suporte-multifuncional/og-review.jpg",
+      "datePublished": "2026-11-15T15:00:00-03:00",
+      "dateModified": "2026-11-15T15:00:00-03:00",
+      "mainEntityOfPage": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg",
+      "author": {
+        "@type": "Person",
+        "name": "Leonardo Puertas",
+        "url": "https://www.minhacasafit.com.br/autor",
+        "sameAs": [
+          "https://www.linkedin.com/in/leonardo-puertas-033545444/"
         ]
       },
-      {
-        "@type": "Article",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#article",
-        "isPartOf": { "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#webpage" },
-        "headline": "Estação de Musculação e Suporte Multifuncional Arcielo Home: Vale a Pena? Análise Completa",
-        "description": "Review técnica e imparcial da estação de musculação e suporte multifuncional Arcielo Home 200kg. Medidas, capacidade de peso, exercícios compatíveis e melhor preço.",
-        "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/arcielo-home-estacao-suporte-multifuncional/og-review.jpg",
-        "datePublished": "2026-11-15T15:00:00-03:00",
-        "dateModified": "2026-11-15T15:00:00-03:00",
-        "mainEntityOfPage": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg",
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#product",
+      "name": "Estação de Musculação e Suporte Multifuncional Arcielo Home 200kg",
+      "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/arcielo-home-estacao-suporte-multifuncional/produto.webp",
+      "description": "Suporte multifuncional para musculação residencial em chapas de aço carbono com capacidade de até 200 kg para agachamento, supino livre e desenvolvimento de ombros.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Arcielo Home"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://meli.la/1RYdCBU",
+        "priceCurrency": "BRL",
+        "price": "900.00",
+        "priceValidUntil": "2026-12-31",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "Mercado Livre"
+        },
+        "validFrom": "2026-11-15",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "BRL"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BR"
+          }
+        }
+      },
+      "review": {
+        "@type": "Review",
         "author": {
           "@type": "Person",
           "name": "Leonardo Puertas",
@@ -117,106 +182,72 @@
             "https://www.linkedin.com/in/leonardo-puertas-033545444/"
           ]
         },
-        "publisher": { "@id": "https://www.minhacasafit.com.br/#organization" }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#product",
-        "name": "Estação de Musculação e Suporte Multifuncional Arcielo Home 200kg",
-        "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/arcielo-home-estacao-suporte-multifuncional/produto.webp",
-        "description": "Suporte multifuncional para musculação residencial em chapas de aço carbono com capacidade de até 200 kg para agachamento, supino livre e desenvolvimento de ombros.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Arcielo Home"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://meli.la/1RYdCBU",
-          "priceCurrency": "BRL",
-          "price": "900.00",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Mercado Livre"
+        "datePublished": "2026-11-15",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "8.3",
+          "bestRating": "10",
+          "worstRating": "0"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que vem incluído na estação e suporte multifuncional Arcielo Home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O conjunto inclui a estrutura de suporte em chapas de aço carbono, os apoios reguláveis de barra tipo J-hook com travas de segurança e a barra metálica transversal estabilizadora. Não inclui banco de supino, anilhas de peso nem a barra longa de levantamento (1,80m ou 2,00m), que devem ser adquiridos separadamente."
           }
         },
-        "review": {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Leonardo Puertas",
-            "url": "https://www.minhacasafit.com.br/autor",
-            "sameAs": [
-              "https://www.linkedin.com/in/leonardo-puertas-033545444/"
-            ]
-          },
-          "datePublished": "2026-11-15",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "8.3",
-            "bestRating": "10",
-            "worstRating": "0"
+        {
+          "@type": "Question",
+          "name": "Qual é a capacidade de peso máxima suportada pela estrutura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A estação de musculação Arcielo Home suporta até 200 kg de carga combinada sobre os suportes de barra, oferecendo segurança robusta para praticantes iniciantes e intermediários executarem agachamento livre, desenvolvimento e supino com peso livre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "É possível fazer supino com este equipamento sem comprar uma multiestação cara?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Você só precisa posicionar um banco de exercícios avulso (reto ou inclinável) entre as duas colunas do suporte e ajustar os ganchos de apoio na altura do peito, transformando a estrutura em um cavalete de supino estável por uma fração do preço de uma estação com torre de placas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são as dimensões montadas do estação de musculação Arcielo Home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O suporte montado mede 1,08 m de comprimento, 1,53 m de largura e 1,07 m de altura, pesando cerca de 30 kg. Suas medidas compactas facilitam a instalação em qualquer quarto, sala ou varanda gourmet sem comprometer a circulação do ambiente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual comprimento de barra de musculação é recomendado para o suporte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recomenda-se utilizar uma barra longa de pelo menos 1,80 m ou preferencialmente 2,00 m (padrão convencional de 30mm ou olímpica). Com a largura do suporte de 1,53 m, uma barra de 1,80 m ou mais garante que os apoios fiquem perfeitamente centralizados entre as anilhas dos dois lados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A estrutura balança durante a execução de agachamentos pesados?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A base retangular larga com travessas horizontais de aço carbono proporciona boa estabilidade estática. Para cargas acima de 120 kg, recomendamos utilizar anilhas de contrapeso nas hastes inferiores ou posicionar o equipamento sobre um piso emborrachado antiderrapante de 10 mm a 15 mm."
           }
         }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-arcielo-home-200kg#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "O que vem incluído na estação e suporte multifuncional Arcielo Home?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O conjunto inclui a estrutura de suporte em chapas de aço carbono, os apoios reguláveis de barra tipo J-hook com travas de segurança e a barra metálica transversal estabilizadora. Não inclui banco de supino, anilhas de peso nem a barra longa de levantamento (1,80m ou 2,00m), que devem ser adquiridos separadamente."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qual é a capacidade de peso máxima suportada pela estrutura?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A estação de musculação Arcielo Home suporta até 200 kg de carga combinada sobre os suportes de barra, oferecendo segurança robusta para praticantes iniciantes e intermediários executarem agachamento livre, desenvolvimento e supino com peso livre."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "É possível fazer supino com este equipamento sem comprar uma multiestação cara?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Você só precisa posicionar um banco de exercícios avulso (reto ou inclinável) entre as duas colunas do suporte e ajustar os ganchos de apoio na altura do peito, transformando a estrutura em um cavalete de supino estável por uma fração do preço de uma estação com torre de placas."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quais são as dimensões montadas do estação de musculação Arcielo Home?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O suporte montado mede 1,08 m de comprimento, 1,53 m de largura e 1,07 m de altura, pesando cerca de 30 kg. Suas medidas compactas facilitam a instalação em qualquer quarto, sala ou varanda gourmet sem comprometer a circulação do ambiente."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qual comprimento de barra de musculação é recomendado para o suporte?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Recomenda-se utilizar uma barra longa de pelo menos 1,80 m ou preferencialmente 2,00 m (padrão convencional de 30mm ou olímpica). Com a largura do suporte de 1,53 m, uma barra de 1,80 m ou mais garante que os apoios fiquem perfeitamente centralizados entre as anilhas dos dois lados."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A estrutura balança durante a execução de agachamentos pesados?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A base retangular larga com travessas horizontais de aço carbono proporciona boa estabilidade estática. Para cargas acima de 120 kg, recomendamos utilizar anilhas de contrapeso nas hastes inferiores ou posicionar o equipamento sobre um piso emborrachado antiderrapante de 10 mm a 15 mm."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-brand-bg text-ink antialiased selection:bg-orange-500 selection:text-white">
   <!-- GTM noscript -->

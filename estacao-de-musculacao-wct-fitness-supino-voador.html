@@ -52,181 +52,206 @@
 
   <!-- SCHEMA JSON-LD EM GRAPH CONFORME DIRETRIZES E-E-A-T -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.minhacasafit.com.br/#organization",
-        "name": "Minha Casa Fit",
-        "url": "https://www.minhacasafit.com.br",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.minhacasafit.com.br/#organization",
+      "name": "Minha Casa Fit",
+      "url": "https://www.minhacasafit.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.minhacasafit.com.br/assets/ui/logo-simbolo-horizontal.webp"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.minhacasafit.com.br/#website",
+      "url": "https://www.minhacasafit.com.br",
+      "name": "Minha Casa Fit",
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#webpage",
+      "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador",
+      "name": "Estação de Musculação WCT Fitness Supino e Voador: Review | Minha Casa Fit",
+      "description": "Review da estação de musculação WCT Fitness com supino e voador: carga livre por anilhas, suporte até 250kg, banco reclinável, torre de polias e análise.",
+      "isPartOf": {
+        "@id": "https://www.minhacasafit.com.br/#website"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.minhacasafit.com.br/#website",
-        "url": "https://www.minhacasafit.com.br",
-        "name": "Minha Casa Fit",
-        "publisher": {
-          "@id": "https://www.minhacasafit.com.br/#organization"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#webpage",
-        "url": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador",
-        "name": "Estação de Musculação WCT Fitness Supino e Voador: Review | Minha Casa Fit",
-        "description": "Review da estação de musculação WCT Fitness com supino e voador: carga livre por anilhas, suporte até 250kg, banco reclinável, torre de polias e análise.",
-        "isPartOf": {
-          "@id": "https://www.minhacasafit.com.br/#website"
+      "breadcrumb": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.minhacasafit.com.br"
         },
-        "breadcrumb": {
-          "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#breadcrumb"
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Estações de Musculação",
+          "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WCT Fitness Supino e Voador",
+          "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador"
         }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#article",
+      "headline": "Estação de Musculação WCT Fitness Supino e Voador: Review | Minha Casa Fit",
+      "description": "Review da estação de musculação WCT Fitness com supino e voador: carga livre por anilhas, suporte até 250kg, banco reclinável, torre de polias e análise.",
+      "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-supino-voador-residencial/og-review.jpg",
+      "datePublished": "2026-11-15T15:30:00-03:00",
+      "dateModified": "2026-11-15T15:30:00-03:00",
+      "mainEntityOfPage": {
+        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#webpage"
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Início",
-            "item": "https://www.minhacasafit.com.br"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Estações de Musculação",
-            "item": "https://www.minhacasafit.com.br/melhores-estacoes-de-musculacao"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "WCT Fitness Supino e Voador",
-            "item": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador"
-          }
+      "publisher": {
+        "@id": "https://www.minhacasafit.com.br/#organization"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Leonardo Puertas",
+        "url": "https://www.minhacasafit.com.br/autor",
+        "sameAs": [
+          "https://www.linkedin.com/in/leonardo-puertas-033545444/"
         ]
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#product",
+      "name": "Estação de Musculação WCT Fitness com Supino e Voador Residencial",
+      "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-supino-voador-residencial/produto.webp",
+      "description": "Estação de musculação residencial WCT Fitness com suporte para supino reto, inclinado e declinado suportando até 250kg, voador peitoral, torre de polias com anilhas livres e banco scott.",
+      "brand": {
+        "@type": "Brand",
+        "name": "WCT Fitness"
       },
-      {
-        "@type": "Article",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#article",
-        "headline": "Estação de Musculação WCT Fitness Supino e Voador: Review | Minha Casa Fit",
-        "description": "Review da estação de musculação WCT Fitness com supino e voador: carga livre por anilhas, suporte até 250kg, banco reclinável, torre de polias e análise.",
-        "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-supino-voador-residencial/og-review.jpg",
-        "datePublished": "2026-11-15T15:30:00-03:00",
-        "dateModified": "2026-11-15T15:30:00-03:00",
-        "mainEntityOfPage": {
-          "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#webpage"
+      "offers": {
+        "@type": "Offer",
+        "url": "https://meli.la/32HbchR",
+        "priceCurrency": "BRL",
+        "price": "3297.00",
+        "priceValidUntil": "2026-12-31",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "Mercado Livre"
         },
-        "publisher": {
-          "@id": "https://www.minhacasafit.com.br/#organization"
+        "validFrom": "2026-11-15",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "BRL"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BR"
+          }
+        }
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "8.8",
+          "bestRating": "10",
+          "worstRating": "1"
         },
         "author": {
           "@type": "Person",
           "name": "Leonardo Puertas",
           "url": "https://www.minhacasafit.com.br/autor",
-          "sameAs": ["https://www.linkedin.com/in/leonardo-puertas-033545444/"]
+          "sameAs": [
+            "https://www.linkedin.com/in/leonardo-puertas-033545444/"
+          ]
         }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#product",
-        "name": "Estação de Musculação WCT Fitness com Supino e Voador Residencial",
-        "image": "https://www.minhacasafit.com.br/assets/produtos/estacoes-musculacao/wct-fitness-supino-voador-residencial/produto.webp",
-        "description": "Estação de musculação residencial WCT Fitness com suporte para supino reto, inclinado e declinado suportando até 250kg, voador peitoral, torre de polias com anilhas livres e banco scott.",
-        "brand": {
-          "@type": "Brand",
-          "name": "WCT Fitness"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://meli.la/32HbchR",
-          "priceCurrency": "BRL",
-          "price": "3297.00",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Mercado Livre"
-          }
-        },
-        "review": {
-          "@type": "Review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "8.8",
-            "bestRating": "10",
-            "worstRating": "1"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Leonardo Puertas",
-            "url": "https://www.minhacasafit.com.br/autor",
-            "sameAs": ["https://www.linkedin.com/in/leonardo-puertas-033545444/"]
-          }
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "As anilhas e a barra de supino acompanham a estação?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Não. O equipamento é fornecido como a estação estrutural completa (banco multiangular, cavalete de suporte, módulos de voador, extensão de pernas, banco scott e torre de polias com suportes de anilhas). As anilhas e a barra de supino devem ser adquiridas separadamente conforme a sua preferência de diâmetro (padrão convencional de 30 mm ou olímpico com presilhas)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qual é a capacidade de peso máxima suportada no suporte de supino?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O cavalete de supino da WCT Fitness suporta até 250 kg de carga combinada (barra mais anilhas). Já o banco de exercícios suporta até 150 kg de peso do usuário somado à carga em movimento, garantindo estabilidade para treinos pesados de força."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quais são as posições de regulagem do encosto do banco?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O banco conta com ajuste multiangular de 5 posições: declinado (-15°), reto (0°), inclinado intermediário (30° e 45°) e posição vertical/militar (85°), permitindo desenvolver todas as porções do peitoral e ombros."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qual é a vantagem de uma estação com anilhas livres em relação a torres com placas guiadas?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A principal vantagem é a progressão de carga ilimitada e micrométrica. Enquanto estações de placas têm limite fixo (como 45kg ou 80kg) e saltos rígidos de 5kg em 5kg, a estação por anilhas permite adicionar frações de 1kg a 2kg e carregar mais de 100kg a 200kg no supino conforme a evolução da força do atleta."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A estação cabe em cômodos com teto baixo ou apartamentos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. A sua altura montada é de apenas 1,97 m, o que a torna compatível com qualquer cômodo de pé-direito padrão (2,40m a 2,60m), inclusive garagens e porões com teto rebaixado. Porém, devido ao comprimento longitudinal de 2,40 m com o banco aberto, exige um cômodo com pelo menos 3,00 m de comprimento livre."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Como funciona o sistema de polias na torre traseira?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A torre traseira possui um trilho vertical com suporte para anilhas convencionais. Ao puxar a barra superior para lat pulldown ou o cabo inferior para remada e bíceps, o suporte com anilhas desliza guiado, transferindo a tensão diretamente para os cabos de aço revestidos."
-            }
-          }
-        ]
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.minhacasafit.com.br/estacao-de-musculacao-wct-fitness-supino-voador#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "As anilhas e a barra de supino acompanham a estação?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O equipamento é fornecido como a estação estrutural completa (banco multiangular, cavalete de suporte, módulos de voador, extensão de pernas, banco scott e torre de polias com suportes de anilhas). As anilhas e a barra de supino devem ser adquiridas separadamente conforme a sua preferência de diâmetro (padrão convencional de 30 mm ou olímpico com presilhas)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a capacidade de peso máxima suportada no suporte de supino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O cavalete de supino da WCT Fitness suporta até 250 kg de carga combinada (barra mais anilhas). Já o banco de exercícios suporta até 150 kg de peso do usuário somado à carga em movimento, garantindo estabilidade para treinos pesados de força."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são as posições de regulagem do encosto do banco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O banco conta com ajuste multiangular de 5 posições: declinado (-15°), reto (0°), inclinado intermediário (30° e 45°) e posição vertical/militar (85°), permitindo desenvolver todas as porções do peitoral e ombros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a vantagem de uma estação com anilhas livres em relação a torres com placas guiadas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A principal vantagem é a progressão de carga ilimitada e micrométrica. Enquanto estações de placas têm limite fixo (como 45kg ou 80kg) e saltos rígidos de 5kg em 5kg, a estação por anilhas permite adicionar frações de 1kg a 2kg e carregar mais de 100kg a 200kg no supino conforme a evolução da força do atleta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A estação cabe em cômodos com teto baixo ou apartamentos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. A sua altura montada é de apenas 1,97 m, o que a torna compatível com qualquer cômodo de pé-direito padrão (2,40m a 2,60m), inclusive garagens e porões com teto rebaixado. Porém, devido ao comprimento longitudinal de 2,40 m com o banco aberto, exige um cômodo com pelo menos 3,00 m de comprimento livre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona o sistema de polias na torre traseira?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A torre traseira possui um trilho vertical com suporte para anilhas convencionais. Ao puxar a barra superior para lat pulldown ou o cabo inferior para remada e bíceps, o suporte com anilhas desliza guiado, transferindo a tensão diretamente para os cabos de aço revestidos."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body class="text-brand-muted font-sans antialiased selection:bg-orange-500 selection:text-white">

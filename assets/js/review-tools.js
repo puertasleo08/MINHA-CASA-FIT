@@ -146,6 +146,59 @@
   const money = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: v % 1 ? 2 : 0 });
   const ddmm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
 
+  function buildMonotonePath(pts) {
+    const n = pts.length;
+    if (n < 2) return '';
+    if (n === 2) {
+      const dx = pts[1].x - pts[0].x;
+      return 'M ' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1) +
+             ' C ' + (pts[0].x + dx / 3).toFixed(1) + ',' + pts[0].y.toFixed(1) +
+             ' ' + (pts[1].x - dx / 3).toFixed(1) + ',' + pts[1].y.toFixed(1) +
+             ' ' + pts[1].x.toFixed(1) + ',' + pts[1].y.toFixed(1);
+    }
+    const deltas = [];
+    const dxs = [];
+    for (let i = 0; i < n - 1; i++) {
+      const dx = pts[i + 1].x - pts[i].x;
+      const dy = pts[i + 1].y - pts[i].y;
+      dxs.push(dx);
+      deltas.push(dx !== 0 ? dy / dx : 0);
+    }
+    const m = new Array(n).fill(0);
+    m[0] = deltas[0];
+    m[n - 1] = deltas[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      m[i] = (deltas[i - 1] + deltas[i]) / 2;
+    }
+    for (let i = 0; i < n - 1; i++) {
+      if (deltas[i] === 0) {
+        m[i] = 0;
+        m[i + 1] = 0;
+      } else {
+        const alpha = m[i] / deltas[i];
+        const beta = m[i + 1] / deltas[i];
+        const dist = alpha * alpha + beta * beta;
+        if (dist > 9) {
+          const tau = 3 / Math.sqrt(dist);
+          m[i] = tau * alpha * deltas[i];
+          m[i + 1] = tau * beta * deltas[i];
+        }
+      }
+    }
+    let d = 'M ' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+    for (let i = 0; i < n - 1; i++) {
+      const dx = dxs[i];
+      const cp1x = pts[i].x + dx / 3;
+      const cp1y = pts[i].y + (m[i] * dx) / 3;
+      const cp2x = pts[i + 1].x - dx / 3;
+      const cp2y = pts[i + 1].y - (m[i + 1] * dx) / 3;
+      d += ' C ' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) +
+           ' ' + cp2x.toFixed(1) + ',' + cp2y.toFixed(1) +
+           ' ' + pts[i + 1].x.toFixed(1) + ',' + pts[i + 1].y.toFixed(1);
+    }
+    return d;
+  }
+
   document.querySelectorAll('[data-price-history]').forEach((root, idx) => {
     const q = (name) => root.querySelector('[data-hist="' + name + '"]');
     const set = (name, text) => { const el = q(name); if (el) el.textContent = text; };
@@ -182,53 +235,168 @@
 
     const grafico = q('grafico');
     if (!grafico) return;
-    const L = 84, R = 584, T = 24, B = 196;
+
+    // Regra de cor: se o preço atual for menor ou igual ao inicial (queda de preço), verde (emerald). Se subiu, vermelho/laranja (rose).
+    const quedaOuEstavel = atual.preco <= primeiro.preco;
+    const color = quedaOuEstavel ? '#10B981' : '#F43F5E';
+    const gid = 'hist-grad-' + idx;
+
+    const L = 16, R = 584, T = 20, B = 145;
     const valores = de ? precos.concat(de) : precos;
     let lo = Math.min(...valores), hi = Math.max(...valores);
-    const folga = Math.max((hi - lo) * 0.15, hi * 0.03);
-    lo -= folga; hi += folga;
-    const bruto = (hi - lo) / 4;
-    const mag = Math.pow(10, Math.floor(Math.log10(bruto)));
-    const passo = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= bruto);
-    lo = Math.floor(lo / passo) * passo;
-    hi = Math.ceil(hi / passo) * passo;
+    if (hi === lo) {
+      lo = lo * 0.9;
+      hi = hi * 1.1;
+    } else {
+      const folga = (hi - lo) * 0.22;
+      lo -= folga;
+      hi += folga;
+    }
+
     const t0 = Date.parse(primeiro.data), t1 = Date.parse(atual.data);
     const y = (v) => B - ((v - lo) / (hi - lo)) * (B - T);
-    const x = (iso) => L + 8 + ((Date.parse(iso) - t0) / (t1 - t0)) * (R - L - 16);
-    const pts = t1 > t0
-      ? pontos.map((p) => [x(p.data), y(p.preco), p.preco])
-      : [[L + 8, y(atual.preco), atual.preco], [R - 8, y(atual.preco), atual.preco]];
-    const fim = pts[pts.length - 1];
-    const linha = pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-    const font = 'font-family="Inter, sans-serif"';
-    const gid = 'hist-area-' + idx;
+    const x = (iso) => (t1 > t0 ? L + ((Date.parse(iso) - t0) / (t1 - t0)) * (R - L) : L + (R - L) / 2);
 
-    let svg = '<svg viewBox="0 0 600 240" class="h-auto w-full" role="img" aria-label="Histórico de preço no Mercado Livre: ' +
-      pontos.length + (pontos.length === 1 ? ' verificação' : ' verificações') + ' de ' + ddmm(primeiro.data) + ' a ' + ddmm(atual.data) +
-      '; preço atual ' + money(atual.preco) + '; menor preço registrado ' + money(minimo) + (de ? '; preço de tabela ' + money(de) : '') + '">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity=".3"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs>';
-    for (let v = lo; v <= hi + passo / 2; v += passo) {
-      const yy = y(v).toFixed(1);
-      svg += '<line x1="' + L + '" y1="' + yy + '" x2="' + R + '" y2="' + yy + '" stroke="rgba(15,23,42,.11)"/>' +
-        '<text x="' + (L - 6) + '" y="' + (+yy + 4) + '" fill="#64748B" font-size="12" ' + font + ' text-anchor="end">R$ ' + Math.round(v).toLocaleString('pt-BR') + '</text>';
+    const pts = pontos.length === 1
+      ? [{ x: (L + R) / 2, y: (T + B) / 2, preco: atual.preco, data: atual.data }]
+      : pontos.map((p) => ({ x: x(p.data), y: y(p.preco), preco: p.preco, data: p.data }));
+
+    const fim = pts[pts.length - 1];
+
+    let curvePath = '';
+    let areaPath = '';
+    if (pts.length === 1) {
+      curvePath = 'M ' + L + ',' + pts[0].y.toFixed(1) + ' L ' + R + ',' + pts[0].y.toFixed(1);
+      areaPath = curvePath + ' L ' + R + ',' + B + ' L ' + L + ',' + B + ' Z';
+    } else {
+      curvePath = buildMonotonePath(pts);
+      areaPath = curvePath + ' L ' + fim.x.toFixed(1) + ',' + B + ' L ' + pts[0].x.toFixed(1) + ',' + B + ' Z';
     }
+
+    let dotsHtml = '';
+    if (pts.length > 1) {
+      pts.slice(0, -1).forEach((p) => {
+        dotsHtml += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.5" fill="#ffffff" stroke="' + color + '" stroke-width="2"/>';
+      });
+    }
+
+    let deLineHtml = '';
     if (de) {
       const yd = y(de).toFixed(1);
-      svg += '<line x1="' + (L + 8) + '" y1="' + yd + '" x2="' + (R - 8) + '" y2="' + yd + '" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 6"/>' +
-        '<text x="' + (L + 14) + '" y="' + (+yd - 7) + '" fill="#64748B" font-size="13" font-weight="700" ' + font + '>De ' + money(de) + ' no anúncio</text>';
+      deLineHtml = '<line x1="' + L + '" y1="' + yd + '" x2="' + R + '" y2="' + yd + '" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.6"/>' +
+        '<text x="' + (R - 4) + '" y="' + (+yd - 6) + '" fill="#94A3B8" font-size="11" font-weight="700" font-family="Inter, sans-serif" text-anchor="end">Tabela: ' + money(de) + '</text>';
     }
-    svg += '<polygon fill="url(#' + gid + ')" points="' + linha + ' ' + fim[0].toFixed(1) + ',' + B + ' ' + pts[0][0].toFixed(1) + ',' + B + '"/>' +
-      '<polyline fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + linha + '"/>';
-    pts.slice(0, -1).forEach((p) => {
-      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="' + (p[2] === minimo ? '#0284C7' : '#10B981') + '"/>';
-    });
-    svg += '<circle cx="' + fim[0].toFixed(1) + '" cy="' + fim[1].toFixed(1) + '" r="11" fill="#10B981" fill-opacity=".25"/>' +
-      '<circle cx="' + fim[0].toFixed(1) + '" cy="' + fim[1].toFixed(1) + '" r="6" fill="#10B981" stroke="#fff" stroke-width="2"/>' +
-      '<text x="' + (fim[0] - 14).toFixed(1) + '" y="' + (fim[1] - 14).toFixed(1) + '" fill="#047857" font-size="18" font-weight="800" ' + font + ' text-anchor="end">' + money(atual.preco) + '</text>' +
-      '<text x="' + (L + 8) + '" y="222" fill="#64748B" font-size="13" ' + font + '>' + ddmm(primeiro.data) + ' · início</text>' +
-      '<text x="' + (R - 8) + '" y="222" fill="#047857" font-size="13" font-weight="700" ' + font + ' text-anchor="end">' + ddmm(atual.data) + ' · última verificação</text>' +
-      '</svg>';
-    grafico.innerHTML = svg;
+
+    grafico.innerHTML =
+      '<div class="relative w-full overflow-hidden select-none" data-chart-wrap>' +
+        '<div class="pointer-events-none absolute z-30 hidden -translate-x-1/2 -translate-y-full rounded-xl border border-slate-200/90 bg-white/95 px-3 py-1.5 shadow-lift backdrop-blur-md transition-all duration-75 text-center whitespace-nowrap" data-tt>' +
+          '<div class="text-[10px] font-bold uppercase tracking-wider text-brand-dim" data-tt-date></div>' +
+          '<div class="font-display text-sm font-black text-ink" data-tt-price></div>' +
+          '<div class="mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold" data-tt-diff></div>' +
+        '</div>' +
+        '<svg viewBox="0 0 600 160" class="h-auto w-full cursor-crosshair overflow-visible" role="img" aria-label="Histórico de preço">' +
+          '<defs>' +
+            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.32"/>' +
+              '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          deLineHtml +
+          '<path d="' + areaPath + '" fill="url(#' + gid + ')"/>' +
+          '<path d="' + curvePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          dotsHtml +
+          '<line x1="0" y1="' + T + '" x2="0" y2="' + B + '" stroke="' + color + '" stroke-width="1.5" stroke-dasharray="3 3" opacity="0" class="pointer-events-none transition-opacity" data-tt-line/>' +
+          '<g opacity="0" class="pointer-events-none transition-opacity" data-tt-dot>' +
+            '<circle cx="0" cy="0" r="10" fill="' + color + '" fill-opacity="0.25"/>' +
+            '<circle cx="0" cy="0" r="5" fill="' + color + '" stroke="#ffffff" stroke-width="2"/>' +
+          '</g>' +
+          '<g data-latest-beacon>' +
+            '<circle cx="' + fim.x.toFixed(1) + '" cy="' + fim.y.toFixed(1) + '" r="10" fill="' + color + '" fill-opacity="0.25"/>' +
+            '<circle cx="' + fim.x.toFixed(1) + '" cy="' + fim.y.toFixed(1) + '" r="5" fill="' + color + '" stroke="#ffffff" stroke-width="2"/>' +
+          '</g>' +
+        '</svg>' +
+        '<div class="mt-2 flex items-center justify-between border-t border-slate-100 pt-2 text-[11px] text-brand-dim">' +
+          '<span>Início: <strong>' + ddmm(primeiro.data) + '/' + primeiro.data.slice(0, 4) + '</strong> · ' + money(primeiro.preco) + '</span>' +
+          '<span class="font-bold" style="color: ' + color + '">Última checagem: <strong>' + ddmm(atual.data) + '/' + atual.data.slice(0, 4) + '</strong> · ' + money(atual.preco) + '</span>' +
+        '</div>' +
+      '</div>';
+
+    const wrap = grafico.querySelector('[data-chart-wrap]');
+    if (!wrap) return;
+    const svgEl = wrap.querySelector('svg');
+    const ttEl = wrap.querySelector('[data-tt]');
+    const ttDate = wrap.querySelector('[data-tt-date]');
+    const ttPrice = wrap.querySelector('[data-tt-price]');
+    const ttDiff = wrap.querySelector('[data-tt-diff]');
+    const ttLine = wrap.querySelector('[data-tt-line]');
+    const ttDot = wrap.querySelector('[data-tt-dot]');
+    const latestBeacon = wrap.querySelector('[data-latest-beacon]');
+
+    function onPointerMove(e) {
+      if (!pts.length) return;
+      const rect = svgEl.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const relX = clientX - rect.left;
+      if (relX < -10 || relX > rect.width + 10) {
+        onPointerLeave();
+        return;
+      }
+      const svgX = Math.max(L, Math.min(R, (relX / rect.width) * 600));
+
+      let closest = pts[0];
+      let minDist = Math.abs(pts[0].x - svgX);
+      for (let i = 1; i < pts.length; i++) {
+        const d = Math.abs(pts[i].x - svgX);
+        if (d < minDist) {
+          minDist = d;
+          closest = pts[i];
+        }
+      }
+
+      ttLine.setAttribute('x1', closest.x.toFixed(1));
+      ttLine.setAttribute('x2', closest.x.toFixed(1));
+      ttLine.setAttribute('opacity', '0.7');
+
+      const circles = ttDot.querySelectorAll('circle');
+      circles[0].setAttribute('cx', closest.x.toFixed(1));
+      circles[0].setAttribute('cy', closest.y.toFixed(1));
+      circles[1].setAttribute('cx', closest.x.toFixed(1));
+      circles[1].setAttribute('cy', closest.y.toFixed(1));
+      ttDot.setAttribute('opacity', '1');
+      if (latestBeacon) latestBeacon.setAttribute('opacity', '0.3');
+
+      const diffVal = closest.preco - primeiro.preco;
+      const diffPct = ((diffVal / primeiro.preco) * 100).toFixed(1).replace('.', ',');
+      const diffPrefix = diffVal > 0 ? '+' : '';
+      const diffText = diffVal === 0 ? 'Preço de referência' : diffPrefix + money(diffVal) + ' (' + diffPrefix + diffPct + '%)';
+      const isGood = diffVal <= 0;
+
+      ttDate.textContent = ddmm(closest.data) + '/' + closest.data.slice(0, 4);
+      ttPrice.textContent = money(closest.preco);
+      ttDiff.textContent = diffText;
+      ttDiff.className = 'mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold ' +
+        (isGood ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800');
+
+      const pixelX = (closest.x / 600) * rect.width;
+      const pixelY = (closest.y / 160) * rect.height;
+      ttEl.style.left = pixelX + 'px';
+      ttEl.style.top = Math.max(0, pixelY - 8) + 'px';
+      ttEl.classList.remove('hidden');
+    }
+
+    function onPointerLeave() {
+      ttEl.classList.add('hidden');
+      ttLine.setAttribute('opacity', '0');
+      ttDot.setAttribute('opacity', '0');
+      if (latestBeacon) latestBeacon.setAttribute('opacity', '1');
+    }
+
+    wrap.addEventListener('pointermove', onPointerMove);
+    wrap.addEventListener('pointerleave', onPointerLeave);
+    wrap.addEventListener('touchstart', onPointerMove, { passive: true });
+    wrap.addEventListener('touchmove', onPointerMove, { passive: true });
+    wrap.addEventListener('touchend', onPointerLeave);
   });
 
   // Barras de nota por critério: <div data-score="8.7"> recebe largura proporcional (0–10)

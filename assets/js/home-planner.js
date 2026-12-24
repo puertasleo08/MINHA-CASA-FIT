@@ -25,7 +25,7 @@
       porque: 'Trabalha braços e pernas ao mesmo tempo com o pé sempre apoiado, sem impacto nos joelhos.'
     },
     bike: {
-      nome: 'Bike de spinning', url: '/melhores-bikes-spinning', publicada: false, icone: '🚴',
+      nome: 'Bike de spinning', url: '/melhores-bikes-spinning', publicada: true, icone: '🚴',
       objetivos: { emagrecer: 3, condicionamento: 3, forca: 1, baixo_impacto: 2 },
       espaco: 1, custo: 1, impacto: false,
       porque: 'Cardio intenso em pouco espaço, com baixo impacto e investimento de entrada menor.'

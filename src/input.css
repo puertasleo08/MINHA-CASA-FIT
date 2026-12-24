@@ -60,3 +60,67 @@ details[open] .details-chevron { transform: rotate(180deg); }
   .pulse-dot { animation: none; }
   .nota-glow { animation: none; box-shadow: 0 0 22px 4px rgba(255, 153, 0, .45); }
 }
+
+/* Cards de comparação de bicicletas */
+.bike-offer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem;
+}
+.bike-offer > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: .875rem;
+  padding: .75rem 1rem;
+  box-shadow: 0 5px 12px rgb(15 23 42 / .1);
+}
+.bike-offer > div > span {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.bike-offer strong {
+  font: 800 1.125rem/1.3 Montserrat, sans-serif;
+  margin-top: .25rem;
+}
+.bike-offer .bike-price { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.bike-price strong { font-size: 1.5rem; font-weight: 900; }
+.bike-offer .bike-sales { background: #172337; border-color: #f97316; color: white; }
+.bike-sales > span { color: #fed7aa; }
+.bike-offer .bike-pending strong { font-size: 1rem; }
+.bike-rating {
+  border: 1px solid #f59e0b;
+  border-radius: .5rem;
+  padding: .375rem .625rem;
+  background: #fef3c7;
+  color: #713f12;
+  font-weight: 800;
+  font-size: .875rem;
+}
+.bike-unrated { color: #334155; border-color: #94a3b8; background: #f1f5f9; }
+.bike-specs > div {
+  background: #f1f5f9;
+  border: 1px solid #94a3b8;
+  border-radius: .75rem;
+  padding: .625rem;
+}
+.bike-specs dt { font-size: .75rem; font-weight: 600; color: #475569; }
+.bike-specs dd { font-size: .875rem; font-weight: 800; margin-top: .2rem; }
+.bike-specs .bike-alert { color: #9a3412; background: #fff7ed; border-color: #ea580c; }
+@media (hover: hover) {
+  .bike-specs > div:hover { border-color: #c2410c; background: #fff7ed; }
+}
+@keyframes bike-attention {
+  0%,100% { box-shadow: 0 4px 12px rgb(15 23 42 / .1), 0 0 0 0 rgb(249 115 22 / 0); }
+  50% { box-shadow: 0 4px 14px rgb(15 23 42 / .12), 0 0 0 4px rgb(249 115 22 / .19); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bike-pulse { animation: bike-attention 3.6s ease-in-out infinite; }
+  .bike-specs > div { transition: background-color .18s, border-color .18s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bike-pulse { animation: none; }
+}

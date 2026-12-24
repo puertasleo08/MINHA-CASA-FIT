@@ -2,3 +2,6 @@ scripts/
 .cursorrules
 .cursor/
 .env*
+
+# Local media cache and browser fixtures
+.fit6/

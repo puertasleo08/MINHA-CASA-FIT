@@ -10,3 +10,6 @@ _nw-*
 scripts/_*
 
 .agents/
+
+# Local media cache and browser fixtures
+.fit6/

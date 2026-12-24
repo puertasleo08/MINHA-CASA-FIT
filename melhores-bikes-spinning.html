@@ -36,7 +36,65 @@
     details > summary::-webkit-details-marker{display:none}
     details[open] .details-chevron{transform:rotate(180deg)}
 
-  </style>
+
+.hub{color:#334155;line-height:1.6}
+.hub section{margin-bottom:2.6rem;scroll-margin-top:94px}
+.hub :focus-visible{outline:3px solid #0369a1;outline-offset:3px}
+.hub :is(h1,h2,h3){font-family:Montserrat,Inter,sans-serif;color:#0f172a;line-height:1.16;font-weight:800;letter-spacing:-.025em}
+.hub h1{font-size:clamp(2rem,4vw,3.15rem)}
+.hub h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:12px}
+.hub h3{font-size:1.22rem}
+.hub small{display:block;color:#9a3412;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800;margin-bottom:6px}
+.cover,.tile,.tools,.profile,.scene{background:white;border:1px solid #cbd5e1;border-radius:20px;padding:20px}
+.cover{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;padding:clamp(18px,3vw,40px);box-shadow:0 12px 35px #0f172a09}
+.cover p{margin:18px 0}
+.cover figure{border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 8px;text-align:center;font-weight:800;color:#0f172a}
+.samples img{width:100%;height:clamp(104px,14vw,180px);object-fit:contain;margin-bottom:10px}
+.cover figcaption{background:#0f172a;color:white;padding:14px;text-align:center;font-size:.9rem}
+.flexline,.profile form,.jumps,.pills{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hub .action,.pills button,.jumps a{display:inline-flex;justify-content:center;align-items:center;font-weight:800;font-size:.88rem;min-height:44px;padding:9px 15px;border-radius:12px;border:1px solid #94a3b8;color:#0f172a;background:white}
+.hub .primary{background:#c2410c;border-color:#c2410c;color:white}
+.hub .primary:hover{background:#9a3412}
+.hub .buy:hover,.jumps a:hover,.pills button:hover{background:#ffedd5;color:#7c2d12;border-color:#ea580c}
+.profile{margin:18px 0 12px;background:#fff7ed;border-color:#fed7aa;font-size:.92rem}
+.profile form{gap:12px 22px;font-weight:700}
+.profile input{accent-color:#c2410c;vertical-align:middle}
+.profile input[type=number]{background:white;width:6rem;padding:7px;border-radius:8px;border:1px solid #64748b}
+.profile input[type=checkbox]{width:18px;height:18px}
+.profile p:not(:empty){margin-top:12px}
+.tools{position:sticky;top:77px;z-index:20;box-shadow:0 6px 18px #0f172a0c;padding:12px;margin-bottom:18px}
+.pills,.jumps{overflow:auto;flex-wrap:nowrap;padding:5px;gap:7px;white-space:nowrap}
+.pills button{border-radius:99px;min-height:38px;padding:7px 13px}
+.pills button[aria-pressed=true]{background:#0f172a;color:white;border-color:#0f172a}
+.jumps a{border-color:#e2e8f0;min-height:34px;padding:4px 11px;font-size:.84rem}
+.jumps a:last-child{color:#9a3412}
+.tiles,.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:12px;font-size:.93rem;scroll-margin-top:230px;transition:box-shadow .2s}
+.tile:hover{box-shadow:0 10px 26px #0f172a15;border-color:#94a3b8}
+.tile.pick{box-shadow:0 0 0 3px #c2410c}
+.tiles:not(:has(.pick)) .tile:target{box-shadow:0 0 0 3px #c2410c}
+.tile.pick:before{content:"Sugestão para seu perfil";color:#9a3412;font-weight:800}
+.tile-top{display:flex;align-items:center;justify-content:space-between}
+.tile-top img{width:32%;height:100px;object-fit:contain}
+.tile-top h3{font-size:1.4rem}
+.tile dl{margin:auto 0 6px}
+.tile dl div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-bottom:1px solid #e2e8f0;padding:9px 0}
+.tile dt{font-size:.75rem;font-weight:800;border-radius:8px;padding:4px 7px;background:#fef3c7;color:#451a03;border:1px solid #fcd34d}
+.tile div:nth-child(2) dt{background:#ffedd5;color:#431407;border-color:#fdba74}
+.tile div:nth-child(3) dt{background:#e0f2fe;color:#082f49;border-color:#7dd3fc}
+.tile dd{font-weight:700;font-size:.85rem;color:#0f172a}
+.caption{font-size:.8rem;text-align:center}
+.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scene p,.hub #matriz p{margin:10px 0}
+.hub :is(.scene,.profile,td,th,.directory) a{color:#9a3412;text-decoration:underline;font-weight:700}
+.hub tr.active{background:#ffedd5;color:#431407;box-shadow:inset 4px 0 #c2410c}
+#matriz select{padding:9px;border:1px solid #64748b;border-radius:8px;background:white}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{grid-template-columns:1fr}.samples img{height:125px}}
+@media(max-width:680px){.tiles,.scenes{grid-template-columns:1fr}.tools{padding:4px;margin-inline:-6px}.cover{gap:18px}.profile,.tile{padding:16px}.jumps{gap:4px}.tools .jumps a{padding:5px 7px}.samples img{height:105px}.pills button,.jumps a{font-size:.79rem;padding:6px 10px}.tile{scroll-margin-top:210px}}
+@media(max-height:520px){.tools{position:static}.tile{scroll-margin-top:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,7 +125,33 @@
       "@type": "WebPage",
       "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning",
       "name": "Melhores bikes de spinning por perfil e roda de inércia",
-      "description": "Compare rodas de 6 a 20 kg, resistência magnética e por atrito, ruído e ajustes. Escolha a bike para sua rotina e veja o ranking de 6 kg."
+      "description": "Compare rodas de 6 a 20 kg, resistência magnética e por atrito, ruído e ajustes. Escolha a bike para sua rotina e veja o ranking de 6 kg.",
+      "@id": "https://www.minhacasafit.com.br/melhores-bikes-spinning#pagina",
+      "mainEntity": {
+        "@id": "https://www.minhacasafit.com.br/melhores-bikes-spinning#rankings"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Matriz de rodas",
+          "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning#matriz"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Decisão por cenário",
+          "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning#cenarios"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Fontes e Referências Técnicas",
+          "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning#fontes"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Perguntas frequentes",
+          "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning#faq"
+        }
+      ]
     },
     {
       "@type": "Article",
@@ -80,10 +164,14 @@
           "https://www.linkedin.com/in/leonardo-puertas-033545444/"
         ]
       },
-      "image": "https://www.minhacasafit.com.br/assets/produtos/bikes-spinning/gallant-start/capa.webp",
+      "image": [
+        "https://www.minhacasafit.com.br/assets/produtos/bikes-spinning/gallant-start/capa.webp",
+        "https://www.minhacasafit.com.br/assets/produtos/bikes-spinning/winnek-smart-ride/capa.webp",
+        "https://www.minhacasafit.com.br/assets/produtos/bikes-spinning/odin-fit-sprint/capa.webp"
+      ],
       "datePublished": "2026-12-22",
       "mainEntityOfPage": "https://www.minhacasafit.com.br/melhores-bikes-spinning",
-      "dateModified": "2026-12-23"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -144,8 +232,33 @@
             "@type": "Answer",
             "text": "Não necessariamente. Procure a massa física do volante na ficha técnica. Se o anúncio informar apenas a sensação de inércia, peça a confirmação ao vendedor antes de comparar os pesos."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a diferença entre este hub e um ranking por roda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aqui você compara cinco faixas e escolhe onde começar. Cada ranking detalha os modelos daquela faixa, com preços de referência, limites de uso e opiniões de compradores. O primeiro lugar vale dentro do grupo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quando preciso trocar a pastilha do freio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não há um prazo único. Consulte o limite de desgaste no manual. Se o ajuste perder efeito ou aparecer um ruído diferente, interrompa o uso e peça uma avaliação à assistência da marca. O freio magnético dispensa a pastilha para regular a carga."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se o peso anunciado da roda for diferente da ficha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confira o código da versão e peça ao vendedor a massa do volante por escrito. No comparativo de 13 kg, por exemplo, a Romantic Crown trazia 13 kg no título e 10 kg na ficha. A massa ficou pendente de confirmação."
+          }
         }
-      ]
+      ],
+      "@id": "https://www.minhacasafit.com.br/melhores-bikes-spinning#faq"
     },
     {
       "@type": "ItemList",
@@ -219,12 +332,13 @@
             "@type": "WebPage",
             "name": "Bikes de spinning magnéticas",
             "url": "https://www.minhacasafit.com.br/melhores-bikes-spinning-magneticas",
-            "creativeWorkStatus": "Planejado"
+            "creativeWorkStatus": "Publicado"
           }
         }
       ],
-      "name": "Rankings de bikes de spinning disponíveis e planejados",
-      "numberOfItems": 6
+      "name": "Rankings de bikes de spinning por roda e resistência",
+      "numberOfItems": 6,
+      "@id": "https://www.minhacasafit.com.br/melhores-bikes-spinning#rankings"
     }
   ]
 }
@@ -284,74 +398,156 @@
         <span class="text-ink" aria-current="page">Bikes de spinning</span>
       </nav>
 
-<section class="glass grid items-center gap-6 p-6 md:grid-cols-3 md:p-10">
-  <div class="space-y-5 md:col-span-2">
-    <p class="text-xs font-extrabold uppercase tracking-wider text-orange-700">Guia de compra · Leonardo Puertas · 22/12/2026</p>
-    <h1 class="font-display text-3xl font-black tracking-tight md:text-5xl">Melhores bikes de spinning por perfil e roda de inércia</h1>
-    <p class="text-lg leading-relaxed text-brand-muted">Vai pedalar enquanto a casa dorme? Comece pelo tipo de freio. Quer manter o giro entre uma pedalada e outra? Compare a roda de inércia. Em ambos os casos, confira primeiro se o banco e o guidão se ajustam a você.</p>
-    <div class="flex flex-wrap items-center gap-5">
-      <a href="#rankings" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gradient px-5 py-3 font-extrabold text-ink shadow-cta">Escolher meu ranking ↓</a>
-      <a href="#matriz" class="font-bold text-orange-700 underline">Comparar rodas de 6 a 20 kg</a>
-    </div>
-  </div>
-  <figure>
-    <img src="assets/produtos/bikes-spinning/gallant-start/capa.webp" alt="Gallant Start com a roda de inércia na parte dianteira" width="718" height="893" fetchpriority="high" class="mx-auto h-56 w-full object-contain md:h-72">
-    <figcaption class="mt-3 text-center text-sm text-brand-muted">Gallant Start · Roda de 6 kg e freio magnético</figcaption>
-  </figure>
-</section>
 
-<section id="rankings" class="my-10 scroll-mt-24">
-  <h2 class="font-display text-2xl font-black text-ink md:text-3xl">Escolha o ranking certo para o seu perfil</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-2">
-    <div class="glass grid items-center gap-6 border-orange-300 p-6 md:col-span-2 md:grid-cols-2">
-      <div>
-        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Disponível · 6 modelos</span>
-        <h3 class="mt-4 font-display text-2xl font-black">Bikes de spinning de 6 kg</h3>
-        <p class="my-4 leading-relaxed text-brand-muted">Para começar a pedalar em casa, veja quanto custa trocar o atrito pelo freio magnético e compare os ajustes com fotos e vídeos de compradores.</p>
-        <a href="/melhores-bikes-spinning-6kg" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gradient px-5 py-3 font-extrabold text-ink shadow-cta">Ver ranking de 6 kg →</a>
+<div class="hub">
+  <section class="cover">
+    <div>
+      <small>Guia de compra · Leonardo Puertas · 24/12/2026</small>
+      <h1>Melhores bikes de spinning por perfil e roda de inércia</h1>
+      <p>Vai pedalar cedo? Compare os freios. Divide a bike com alguém? Comece pelos ajustes do selim e do guidão. Depois, escolha entre cinco faixas de roda de acordo com o ritmo que você prefere.</p>
+      <div class="flexline">
+        <a class="action primary" href="#rankings">Escolher meu ranking ↓</a>
+        <a class="action" href="#matriz">Comparar rodas de 6 a 20 kg</a>
       </div>
-      <ul class="space-y-4 rounded-xl bg-slate-50 p-5 text-sm leading-relaxed">
-        <li><strong>Melhor no geral · Gallant Start</strong><br>Freio magnético e capacidade de 120 kg para quem mede de 1,50 a 1,80 m.</li>
-        <li><strong>Custo-benefício · Vollo SF1</strong><br>Suporta 120 kg e atende até 1,90 m. Custava R$ 180,89 a menos que a Start em 22/12/2026.</li>
-        <li><strong>Ergonomia · Odin Fit Pace 2500</strong><br>O selim permite ajustar a altura e a distância até o guidão separadamente.</li>
-      </ul>
     </div>
-    <a href="/melhores-bikes-spinning-8kg" class="glass block border-orange-300 p-6 hover:border-orange-500">
-      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Disponível · 5 modelos</span>
-      <h3 class="mt-4 font-display text-xl font-extrabold">Bikes de spinning de 8 kg</h3>
-      <p class="mt-2 leading-relaxed text-brand-muted">A Odin Fit lidera com 50 níveis de resistência. A ITS tem o menor preço com roda confirmada e a Exercit suporta 130 kg.</p>
-      <span class="mt-3 block font-bold text-orange-700">Ver ranking de 8 kg →</span>
-    </a>
-    <a href="/melhores-bikes-spinning-10kg" class="glass block border-orange-300 p-6 hover:border-orange-500">
-      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Disponível · 5 modelos</span>
-      <h3 class="mt-4 font-display text-xl font-extrabold">Bikes de spinning de 10 kg</h3>
-      <p class="mt-2 leading-relaxed text-brand-muted">Compare a Winnek com Bluetooth e a Acte magnética. Veja também as duas Sevenfit, a MegaGym e 15 comentários de compradores.</p>
-      <span class="mt-3 block font-bold text-orange-700">Ver ranking de 10 kg →</span>
-    </a>
-    <a href="/melhores-bikes-spinning-13kg" class="glass block border-orange-300 p-6 hover:border-orange-500">
-      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Disponível · 6 modelos</span>
-      <h3 class="mt-4 font-display text-xl font-extrabold">Bikes de spinning de 13 kg</h3>
-      <p class="mt-2 leading-relaxed text-brand-muted">Compare a Sprint, a WCT e a Winnek SYNC magnética. Veja 19 comentários e confira a divergência na roda da Romantic Crown.</p>
-      <span class="mt-3 block font-bold text-orange-700">Ver ranking de 13 kg →</span>
-    </a>
-    <a href="/melhores-bikes-spinning-20kg" class="glass block border-orange-300 p-6 hover:border-orange-500">
-      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Disponível · 5 modelos</span>
-      <h3 class="mt-4 font-display text-xl font-extrabold">Bikes de spinning de 20 kg</h3>
-      <p class="mt-2 leading-relaxed text-brand-muted">Compare MBX, Winnek Enduro, Fitnes Robusta, WCT e uma magnética para até 160 kg. Veja fotos, vídeos e 17 comentários.</p>
-      <span class="mt-3 block font-bold text-orange-700">Ver ranking de 20 kg →</span>
-    </a>
-    <div class="glass p-6" data-planned-url="/melhores-bikes-spinning-magneticas">
-      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-brand-muted">Em breve</span>
-      <h3 class="mt-4 font-display text-xl font-extrabold">Bikes de spinning magnéticas</h3>
-      <p class="mt-2 leading-relaxed text-brand-muted">Para quem divide o ambiente ou treina cedo. O freio sem contato pode reduzir o ruído de atrito em diferentes faixas de peso.</p>
-    </div>
-  </div>
-</section>
+    <figure><div class="samples"><div><img src="assets/produtos/bikes-spinning/gallant-start/capa.webp" width="150" height="180" alt="Gallant Start" class="object-contain">6 kg</div><div><img src="assets/produtos/bikes-spinning/winnek-smart-ride/capa.webp" width="150" height="180" alt="Winnek Smart Ride" class="object-contain">10 kg</div><div><img src="assets/produtos/bikes-spinning/odin-fit-sprint/capa.webp" width="150" height="180" alt="Odin Fit Sprint" class="object-contain">13 kg</div></div>
+      <figcaption>Rodas de 6 a 20 kg · Freio magnético ou por atrito</figcaption>
+    </figure>
+  </section>
 
-<section id="matriz" class="mb-10 scroll-mt-24 space-y-4">
-  <h2 class="font-display text-2xl font-black text-ink md:text-3xl">Qual peso de roda de inércia escolher?</h2>
-  <p class="leading-relaxed text-brand-muted">Em rodas de desenho e transmissão semelhantes, um volante mais pesado tende a conservar o giro por mais tempo. O diâmetro e a distribuição da massa também influenciam o embalo. Por isso, use as faixas abaixo como ponto de partida.</p>
-  <p class="text-sm font-semibold text-brand-muted md:hidden">Deslize a tabela para comparar os dois tipos de freio →</p>
+  <section id="rankings">
+    <small>01 / Rankings</small>
+    <h2>Qual ranking combina com seu treino?</h2>
+    <p>O destaque geral vale para cada faixa. Podemos receber comissão pelas compras nos links, sem custo extra para você.</p>
+    <div class="profile" hidden>
+      <form id="perfil">
+        <label>Tenho <input type="number" name="peso" min="1" step="any" inputmode="decimal" placeholder="Ex. 80"> kg</label>
+        <label><input type="checkbox" name="ape"> Moro em apê</label>
+        <label><input type="checkbox" name="app"> Quero app</label>
+        <button class="action primary">Sugerir ranking</button>
+        <button type="reset" class="action">Limpar</button>
+      </form>
+      <p role="status" id="suggestion"></p>
+    </div>
+    <div class="tools">
+      <div class="pills" role="group" aria-label="Filtrar rankings" hidden>
+        <button data-filter="all" aria-pressed="true">Todos</button>
+        <button data-filter="wheel" aria-pressed="false">Por roda (6–20 kg)</button>
+        <button data-filter="spec" aria-pressed="false">Especificações</button>
+        <button data-filter="brand" aria-pressed="false">Marcas</button>
+        <button data-filter="magnetic" aria-pressed="false">Magnéticas</button>
+      </div>
+      <nav class="jumps" aria-label="Ir para uma faixa de roda"><a href="#roda-6kg">6 kg</a><a href="#roda-8kg">8 kg</a><a href="#roda-10kg">10 kg</a><a href="#roda-13kg">13 kg</a><a href="#roda-20kg">20 kg</a><a href="#matriz">Matriz ↓</a></nav>
+      <span id="count" class="sr-only" role="status"></span>
+    </div>
+    <div class="tiles" id="cards">
+      <article id="roda-6kg" class="tile" data-kind="wheel" tabindex="-1">
+        <div class="tile-top">
+          <div><small>6 modelos</small><h3 class="font-extrabold text-slate-900">Roda de 6 kg</h3></div>
+          <img src="assets/produtos/bikes-spinning/gallant-start/capa.webp" alt="Gallant Start" loading="lazy" width="96" height="100">
+        </div>
+        <p>Compare o freio magnético da Start com o mecânico da SF1. Ambas indicam até 120 kg.</p>
+        <dl>
+          <div><dt class="bg-amber-100 text-amber-950 border border-amber-300">Melhor no geral</dt><dd>Gallant Start</dd></div>
+          <div><dt class="bg-orange-100 text-orange-950 border border-orange-300">Custo-benefício</dt><dd>Vollo SF1</dd></div>
+          <div><dt class="bg-sky-100 text-sky-950 border border-sky-300">Destaque</dt><dd>SF1 para até 1,90 m</dd></div>
+        </dl>
+        <a class="action primary" href="/melhores-bikes-spinning-6kg">Ver ranking de 6 kg →</a>
+        <a class="action buy" href="https://meli.la/1fWkQyN" data-aff="ml" data-produto="gallant-start" data-posicao="hub-6kg" target="_blank" rel="sponsored noopener" aria-label="Ver no Mercado Livre — Gallant Start (nova aba)">Ver no Mercado Livre</a>
+        <span class="caption">Oferta de Gallant Start</span>
+      </article>
+      <article id="roda-8kg" class="tile" data-kind="wheel" tabindex="-1">
+        <div class="tile-top">
+          <div><small>5 modelos</small><h3 class="font-extrabold text-slate-900">Roda de 8 kg</h3></div>
+          <img src="assets/produtos/bikes-spinning/odin-fit-8kg/capa.webp" alt="Odin Fit" loading="lazy" width="96" height="100">
+        </div>
+        <p>A Odin Fit indica até 120 kg. A ITS custa menos na cotação com cupom, mas tem limite de 100 kg.</p>
+        <dl>
+          <div><dt class="bg-amber-100 text-amber-950 border border-amber-300">Melhor no geral</dt><dd>Odin Fit</dd></div>
+          <div><dt class="bg-orange-100 text-orange-950 border border-orange-300">Custo-benefício</dt><dd>ITS Profissional</dd></div>
+          <div><dt class="bg-sky-100 text-sky-950 border border-sky-300">Destaque</dt><dd>Odin Fit com 50 níveis</dd></div>
+        </dl>
+        <a class="action primary" href="/melhores-bikes-spinning-8kg">Ver ranking de 8 kg →</a>
+        <a class="action buy" href="https://meli.la/1xsHDtj" data-aff="ml" data-produto="odin-fit-8kg" data-posicao="hub-8kg" target="_blank" rel="sponsored noopener" aria-label="Ver no Mercado Livre — Odin Fit (nova aba)">Ver no Mercado Livre</a>
+        <span class="caption">Oferta de Odin Fit</span>
+      </article>
+      <article id="roda-10kg" class="tile" data-kind="wheel" tabindex="-1">
+        <div class="tile-top">
+          <div><small>5 modelos</small><h3 class="font-extrabold text-slate-900">Roda de 10 kg</h3></div>
+          <img src="assets/produtos/bikes-spinning/winnek-smart-ride/capa.webp" alt="Winnek Smart Ride" loading="lazy" width="96" height="100">
+        </div>
+        <p>A Smart Ride tem 32 níveis magnéticos e suporta até 150 kg. Sem precisar de app, compare a Acte de até 120 kg.</p>
+        <dl>
+          <div><dt class="bg-amber-100 text-amber-950 border border-amber-300">Melhor no geral</dt><dd>Winnek Smart Ride</dd></div>
+          <div><dt class="bg-orange-100 text-orange-950 border border-orange-300">Custo-benefício</dt><dd>Acte BSP10</dd></div>
+          <div><dt class="bg-sky-100 text-sky-950 border border-sky-300">Destaque</dt><dd>FitShow na Smart Ride</dd></div>
+        </dl>
+        <a class="action primary" href="/melhores-bikes-spinning-10kg">Ver ranking de 10 kg →</a>
+        <a class="action buy" href="https://meli.la/267h9nQ" data-aff="ml" data-produto="winnek-smart-ride" data-posicao="hub-10kg" target="_blank" rel="sponsored noopener" aria-label="Ver no Mercado Livre — Winnek Smart Ride (nova aba)">Ver no Mercado Livre</a>
+        <span class="caption">Oferta de Winnek Smart Ride</span>
+      </article>
+      <article id="roda-13kg" class="tile" data-kind="wheel" tabindex="-1">
+        <div class="tile-top">
+          <div><small>6 modelos</small><h3 class="font-extrabold text-slate-900">Roda de 13 kg</h3></div>
+          <img src="assets/produtos/bikes-spinning/odin-fit-sprint/capa.webp" alt="Odin Fit Sprint" loading="lazy" width="96" height="100">
+        </div>
+        <p>A Sprint combina freio de segurança e limite de 140 kg. Confira a capacidade da WCT antes de contar com o desconto.</p>
+        <dl>
+          <div><dt class="bg-amber-100 text-amber-950 border border-amber-300">Melhor no geral</dt><dd>Odin Fit Sprint</dd></div>
+          <div><dt class="bg-orange-100 text-orange-950 border border-orange-300">Custo-benefício</dt><dd>WCT Fitness</dd></div>
+          <div><dt class="bg-sky-100 text-sky-950 border border-sky-300">Destaque</dt><dd>Winnek SYNC com FitShow</dd></div>
+        </dl>
+        <a class="action primary" href="/melhores-bikes-spinning-13kg">Ver ranking de 13 kg →</a>
+        <a class="action buy" href="https://meli.la/15aPtcx" data-aff="ml" data-produto="odin-fit-sprint" data-posicao="hub-13kg" target="_blank" rel="sponsored noopener" aria-label="Ver no Mercado Livre — Odin Fit Sprint (nova aba)">Ver no Mercado Livre</a>
+        <span class="caption">Oferta de Odin Fit Sprint</span>
+      </article>
+      <article id="roda-20kg" class="tile" data-kind="wheel" tabindex="-1">
+        <div class="tile-top">
+          <div><small>5 modelos</small><h3 class="font-extrabold text-slate-900">Roda de 20 kg</h3></div>
+          <img src="assets/produtos/bikes-spinning/mbx-20kg/midia-1.webp" alt="MBX 20 kg" loading="lazy" width="96" height="100">
+        </div>
+        <p>Compare os ajustes da MBX com o alcance do selim da Robusta. Para usar o FitShow, veja a Winnek Enduro.</p>
+        <dl>
+          <div><dt class="bg-amber-100 text-amber-950 border border-amber-300">Melhor no geral</dt><dd>MBX 20 kg</dd></div>
+          <div><dt class="bg-orange-100 text-orange-950 border border-orange-300">Custo-benefício</dt><dd>Fitnes Robusta</dd></div>
+          <div><dt class="bg-sky-100 text-sky-950 border border-sky-300">Destaque</dt><dd>Ajustes da MBX</dd></div>
+        </dl>
+        <a class="action primary" href="/melhores-bikes-spinning-20kg">Ver ranking de 20 kg →</a>
+        <a class="action buy" href="https://meli.la/2xX5z6G" data-aff="ml" data-produto="mbx-20kg" data-posicao="hub-20kg" target="_blank" rel="sponsored noopener" aria-label="Ver no Mercado Livre — MBX 20 kg (nova aba)">Ver no Mercado Livre</a>
+        <span class="caption">Oferta de MBX 20 kg</span>
+      </article>
+      <article class="tile" data-kind="spec magnetic">
+        <small>5 magnéticas · 1 mecânica para comparar</small>
+        <h3 class="font-extrabold text-slate-900">Bikes de spinning magnéticas</h3>
+        <p>Compare Winnek SYNC, Sprint Mag, MegaGym, Vollo VS2 e Flow Mag por ruído, ajustes e capacidade.</p>
+        <a class="action primary" href="/melhores-bikes-spinning-magneticas">Ver ranking de magnéticas →</a>
+        <a class="action" href="/melhores-bikes-spinning-6kg#comparativo">6 kg · Gallant Start</a>
+        <a class="action" href="/melhores-bikes-spinning-10kg#comparativo">10 kg · Smart Ride e Acte</a>
+      </article>
+      <article class="tile directory" data-kind="spec">
+        <small>Especificações</small><h3>Conexão com FitShow</h3>
+        <p>Compare os modelos com aplicativo e confira o tipo de freio em cada ficha.</p>
+        <a href="/melhores-bikes-spinning-10kg#comparativo">Smart Ride · 10 kg</a>
+        <a href="/melhores-bikes-spinning-13kg#comparativo">SYNC · 13 kg</a>
+        <a href="/melhores-bikes-spinning-20kg#comparativo">Enduro · 20 kg</a>
+      </article>
+      <article class="tile directory" data-kind="brand">
+        <small>Marcas</small><h3>Compare por fabricante</h3>
+        <p>Gallant · <a href="/melhores-bikes-spinning-6kg#comparativo">Start e Trainer</a> ou <a href="/melhores-bikes-spinning-8kg#comparativo">Elite X</a></p>
+        <p>Odin Fit · <a href="/melhores-bikes-spinning-6kg#comparativo">Pace 2500</a>, <a href="/melhores-bikes-spinning-8kg#comparativo">Mecânica 8 kg</a> ou <a href="/melhores-bikes-spinning-13kg#comparativo">Sprint</a></p>
+        <p>Winnek · <a href="/melhores-bikes-spinning-10kg#comparativo">Smart Ride</a>, <a href="/melhores-bikes-spinning-13kg#comparativo">SYNC</a> ou <a href="/melhores-bikes-spinning-20kg#comparativo">Enduro</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="matriz">
+    <small>02 / Comparativo</small>
+    <h2>Matriz de rodas de 6 a 20 kg</h2>
+    <p><strong>Inércia.</strong> Em rodas de desenho semelhante, uma massa maior tende a conservar o embalo entre pedaladas. A distribuição da massa também conta. Uma roda com mais peso perto da borda resiste mais a mudanças de velocidade.</p>
+    <p><strong>Resistência.</strong> O freio determina a carga que você vence para manter a cadência. Uma roda leve com o freio apertado pode exigir mais esforço que uma pesada com pouca carga.</p>
+    <p><strong>Transmissão.</strong> A correia ou corrente leva o movimento dos pedais ao volante. A relação entre as polias ou engrenagens altera quantas voltas a roda dá a cada giro do pedal. Por isso, duas bikes de 10 kg podem ter respostas diferentes.</p>
+    <label hidden>Destacar faixa <select id="highlight"><option value="">Todas</option><option value="6">6 kg</option><option value="8">8 kg</option><option value="10">10 kg</option><option value="13">13 kg</option><option value="20">20 kg</option></select></label>
+<p class="text-sm font-semibold text-brand-muted md:hidden">Deslize a tabela para comparar os dois tipos de freio →</p>
   <div class="glass overflow-x-auto" role="region" aria-label="Comparação por roda e resistência" tabindex="0">
     <table class="w-full min-w-[720px] text-left text-sm leading-relaxed text-brand-muted">
       <caption class="sr-only">Indicação de uso, ruído e manutenção por faixa de roda de inércia</caption>
@@ -360,50 +556,58 @@
         <th scope="col" class="p-4">Magnética · ruído e ajuste</th><th scope="col" class="p-4">Atrito · ruído e desgaste</th>
       </tr></thead>
       <tbody>
-      <tr class="border-t border-slate-200 align-top">
-        <th scope="row" class="p-4 font-bold text-ink">6 kg</th>
+      <tr data-wheel="6" class="border-t border-slate-200 align-top">
+        <th scope="row" class="p-4 font-bold text-ink"><a href="/melhores-bikes-spinning-6kg#comparativo">6 kg</a></th>
         <td class="p-4">Começar em casa com orçamento limitado.</td><td class="p-4">A Start evita o contato da pastilha.</td><td class="p-4">A SF1 custa menos e pode produzir som de fricção.</td>
       </tr>
-      <tr class="border-t border-slate-200 align-top">
+      <tr data-wheel="8" class="border-t border-slate-200 align-top">
         <th scope="row" class="p-4 font-bold text-ink"><a href="/melhores-bikes-spinning-8kg#comparativo" class="font-bold text-orange-700 underline">8 kg</a></th>
         <td class="p-4">Alternar cadência sem perder tanto embalo entre pedaladas.</td><td class="p-4">Priorize se o barulho do freio incomoda.</td><td class="p-4">Confira se a pastilha é fácil de repor.</td>
       </tr>
-      <tr class="border-t border-slate-200 align-top">
+      <tr data-wheel="10" class="border-t border-slate-200 align-top">
         <th scope="row" class="p-4 font-bold text-ink"><a href="/melhores-bikes-spinning-10kg#comparativo" class="font-bold text-orange-700 underline">10 kg</a></th>
         <td class="p-4">Treinar com aplicativos ou comparar bikes para até 150 kg.</td><td class="p-4">Compare os 32 níveis da Winnek com o preço da Acte.</td><td class="p-4">Confira os ajustes da MegaGym e os nove níveis da Sevenfit amarela.</td>
       </tr>
-      <tr class="border-t border-slate-200 align-top">
+      <tr data-wheel="13" class="border-t border-slate-200 align-top">
         <th scope="row" class="p-4 font-bold text-ink"><a href="/melhores-bikes-spinning-13kg#comparativo" class="font-bold text-orange-700 underline">13 kg</a></th>
         <td class="p-4">Manter o ritmo em séries mais longas. Confira a estabilidade em pé.</td><td class="p-4">Compare a amplitude do ajuste de carga.</td><td class="p-4">Ouça a bike em carga alta antes de decidir.</td>
       </tr>
-      <tr class="border-t border-slate-200 align-top">
+      <tr data-wheel="20" class="border-t border-slate-200 align-top">
         <th scope="row" class="p-4 font-bold text-ink"><a href="/melhores-bikes-spinning-20kg#comparativo" class="font-bold text-orange-700 underline">20 kg</a></th>
         <td class="p-4">Preferir um giro com mais embalo e ter lugar fixo para treinar.</td><td class="p-4">O freio evita o atrito, mas a transmissão ainda pode ser audível.</td><td class="p-4">Confira ruído, desgaste e acesso ao freio para manutenção.</td>
       </tr>
       </tbody>
     </table>
-  </div>
-  <p class="text-sm text-brand-muted">Compare os rankings de <a href="/melhores-bikes-spinning-6kg" class="font-bold text-orange-700 underline">6 kg</a>, <a href="/melhores-bikes-spinning-8kg" class="font-bold text-orange-700 underline">8 kg</a>, <a href="/melhores-bikes-spinning-10kg" class="font-bold text-orange-700 underline">10 kg</a>, <a href="/melhores-bikes-spinning-13kg" class="font-bold text-orange-700 underline">13 kg</a> e <a href="/melhores-bikes-spinning-20kg" class="font-bold text-orange-700 underline">20 kg</a>.</p>
-</section>
-
-<section id="resistencia" class="mb-10 scroll-mt-24">
-  <h2 class="font-display text-2xl font-black text-ink md:text-3xl">Resistência magnética ou por atrito?</h2>
-  <div class="mt-4 grid gap-4 md:grid-cols-2">
-    <div class="glass p-6">
-      <h3 class="font-display text-xl font-bold">Para pedalar cedo ou em apartamento</h3>
-      <p class="mt-3 leading-relaxed text-brand-muted">Na magnética, os ímãs regulam a carga sem raspar no volante. Isso elimina o som da pastilha. Para avaliar o restante do ruído, ouça a transmissão e observe se a base balança quando o ciclista aumenta a cadência.</p>
     </div>
-    <div class="glass p-6">
-      <h3 class="font-display text-xl font-bold">Para controlar o custo de compra</h3>
-      <p class="mt-3 leading-relaxed text-brand-muted">No freio por atrito, a pastilha pressiona a roda e se desgasta com o uso. Antes de escolher pelo preço, confira o valor da peça e onde encontrá-la. A transmissão por correia pode aparecer nos dois tipos de bike.</p>
+    <p>Leia as colunas de freio como critérios de comparação. A disponibilidade de cada sistema varia por modelo. Abra o link do peso para conferir a ficha.</p>
+  </section>
+  <section id="cenarios">
+    <small>03 / Guia prático</small>
+    <h2>O que conferir antes de comprar</h2>
+    <div class="scenes">
+      <article class="scene scroll-mt-24" id="resistencia">
+        <h3>Apartamento e ruído</h3>
+        <p>O freio magnético regula a carga sem encostar na roda. Isso elimina o som de raspagem da pastilha, mas pedais, transmissão e vibrações no piso ainda podem ser ouvidos.</p>
+        <p>Confira o nivelamento da base e procure relatos sobre ruído ao pedalar em pé. Compare a <a href="/melhores-bikes-spinning-10kg">Acte e a Smart Ride</a>.</p>
+      </article>
+      <article class="scene">
+        <h3>Altura e ergonomia</h3>
+        <p>Meça a distância do chão à virilha e confira a faixa de ajuste do selim usando os mesmos pontos de referência do manual. Verifique também o recuo do banco e o alcance do guidão.</p>
+        <p>Com 1,85 m, por exemplo, você já passa da faixa indicada para a Start. Veja a <a href="/melhores-bikes-spinning-6kg#comparativo">Vollo SF1</a>, indicada até 1,90 m.</p>
+      </article>
+      <article class="scene">
+        <h3>Aplicativos e conectividade</h3>
+        <p>Um suporte para celular serve para assistir à aula. Para registrar o treino, confirme qual aplicativo recebe os dados e se ele mostra as métricas que você acompanha.</p>
+        <p>A <a href="/melhores-bikes-spinning-20kg">Winnek Enduro</a> anuncia Bluetooth com FitShow. Confira a compatibilidade com seu celular e se a mudança de carga é manual.</p>
+      </article>
+      <article class="scene">
+        <h3>Manutenção e peças</h3>
+        <p>No freio por atrito, a pastilha pressiona a roda e se desgasta. Antes de fechar a compra, peça o código da peça, o preço e o prazo de reposição.</p>
+        <p>Para qualquer sistema, consulte o manual sobre inspeção da transmissão e aperto dos pedais. Some frete e montagem ao preço da oferta.</p>
+      </article>
     </div>
-  </div>
-</section>
-<section class="mb-10 space-y-4 rounded-2xl bg-ink p-6 text-white md:p-8">
-  <h2 class="font-display text-2xl font-bold">Quando a altura muda a escolha</h2>
-  <p>Se você mede 1,85 m e procura uma bike de 6 kg, a Gallant Start fica fora da faixa recomendada pela marca. A Vollo SF1 e a Odin Fit Pace 2500 admitem até 1,90 m. Entre as duas, compare a distância do banco ao pedal e o alcance do guidão.</p>
-  <a href="/melhores-bikes-spinning-6kg#comparativo" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gradient px-5 py-3 font-extrabold text-ink shadow-cta">Comparar ajustes e preços de 6 kg →</a>
-</section>
+  </section>
+</div>
 <section id="fontes" class="mb-10 space-y-3 text-sm">
  <h2 class="font-display text-xl font-bold">Fontes e Referências Técnicas</h2>
  <p>As fichas abaixo permitem comparar o peso do volante, a transmissão, o freio e os limites de uso dos modelos citados.</p>
@@ -412,7 +616,11 @@
 <a href="https://www.gallantoficial.com.br/bicicleta-ergometrica-spinning-gallant-trainer-roda-de-6kg-gsb06hbta-pt" target="_blank" rel="noopener" class="font-bold text-orange-700 underline">Gallant Trainer</a>
 <a href="https://www.vollo.com.br/bicicleta-ergometrica-spinning-mecanica-sf1-vollo/p" target="_blank" rel="noopener" class="font-bold text-orange-700 underline">Vollo SF1</a>
 <a href="https://www.odinfit.com.br/bicicleta-ergometrica/bicicleta-ergometrica-spinning-mecanica-6kg-odin-fit-pace2500" target="_blank" rel="noopener" class="font-bold text-orange-700 underline">Odin Fit Pace 2500</a>
-</div></section>
+</div>
+  <p><strong>Datas de conferência de preços e fichas nos rankings</strong> · 6 kg em 22/12/2026, 8, 10 e 13 kg em 23/12/2026 e 20 kg em 24/12/2026. As referências oficiais acima cobrem a faixa de 6 kg. Para as demais, consulte os comparativos da matriz.</p>
+  <p>Preços, cupons e estoque podem mudar. A seleção é editorial e não garante a adequação do equipamento. Confirme a versão, a capacidade e as medidas com o fabricante antes da compra.</p>
+</section>
+
 <section id="faq" class="mb-10 space-y-3">
   <h2 class="font-display text-2xl font-black text-ink md:text-3xl">Dúvidas sobre a escolha da bike de spinning</h2>
 <details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Qual é a melhor bike de spinning para começar?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Se você quer testar uma rotina de pedal em casa, comece comparando os modelos de 6 kg. Verifique o peso máximo, a altura indicada e o ajuste do banco antes de pagar por uma roda mais pesada.</p></details>
@@ -420,6 +628,9 @@
 <details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Uma bike magnética pode ter roda de 6 kg?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Sim. A Gallant Start combina os dois. O peso se refere ao volante e o termo magnética descreve como a bicicleta controla a resistência.</p></details>
 <details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Qual bike escolher para duas pessoas de alturas diferentes?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Confira se a pessoa mais baixa alcança os pedais com o banco na posição mínima e se a mais alta tem espaço na posição máxima. Compare também o alcance do guidão e o ajuste horizontal do selim.</p></details>
 <details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Sensação de inércia de 6 kg significa que a roda pesa 6 kg?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Não necessariamente. Procure a massa física do volante na ficha técnica. Se o anúncio informar apenas a sensação de inércia, peça a confirmação ao vendedor antes de comparar os pesos.</p></details>
+<details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Qual é a diferença entre este hub e um ranking por roda?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Aqui você compara cinco faixas e escolhe onde começar. Cada ranking detalha os modelos daquela faixa, com preços de referência, limites de uso e opiniões de compradores. O primeiro lugar vale dentro do grupo.</p></details>
+<details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">Quando preciso trocar a pastilha do freio?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Não há um prazo único. Consulte o limite de desgaste no manual. Se o ajuste perder efeito ou aparecer um ruído diferente, interrompa o uso e peça uma avaliação à assistência da marca. O freio magnético dispensa a pastilha para regular a carga.</p></details>
+<details class="glass p-5" data-faq><summary class="flex cursor-pointer items-center justify-between gap-3 font-bold">E se o peso anunciado da roda for diferente da ficha?<svg class="details-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><p class="mt-3 text-brand-muted">Confira o código da versão e peça ao vendedor a massa do volante por escrito. No comparativo de 13 kg, por exemplo, a Romantic Crown trazia 13 kg no título e 10 kg na ficha. A massa ficou pendente de confirmação.</p></details>
 </section>
       <!-- AUTOR -->
       <section class="mb-10" aria-label="Autor">
@@ -477,5 +688,104 @@
   </footer>
 
   <script src="assets/js/site.js" defer></script>
+
+<script>
+(() => {
+  const hub = document.querySelector('.hub');
+  const form = hub.querySelector('#perfil');
+  const result = hub.querySelector('#suggestion');
+  const filters = hub.querySelectorAll('[data-filter]');
+  const cards = [...hub.querySelectorAll('[data-kind]')];
+  const select = hub.querySelector('#highlight');
+  hub.querySelector('.pills').hidden = form.parentElement.hidden = select.parentElement.hidden = false;
+
+  function filter(type) {
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === type));
+    cards.forEach(card => {
+      card.hidden = type !== 'all' && !card.dataset.kind.split(' ').includes(type);
+    });
+    hub.querySelector('#count').textContent = 'Resultados exibidos: ' + cards.filter(card => !card.hidden).length;
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    filter(button.dataset.filter);
+    const tools = button.closest('.tools');
+    if (tools.getBoundingClientRect().top <= 78) {
+      window.scrollTo({top: window.scrollY + hub.querySelector('.profile').getBoundingClientRect().bottom - 65});
+    }
+  }));
+
+  function highlight(value) {
+    select.value = value;
+    hub.querySelectorAll('[data-wheel]').forEach(row => row.classList.toggle('active', row.dataset.wheel === value));
+  }
+  select.addEventListener('change', () => highlight(select.value));
+  function reveal(hash) {
+    const card = cards.find(item => item.id && '#' + item.id === hash);
+    if (!card) return;
+    if (card.hidden) filter('wheel');
+    highlight(card.id.match(/\d+/)[0]);
+    return card;
+  }
+  hub.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#roda-"]');
+    if (link) reveal(link.hash);
+  });
+  window.addEventListener('hashchange', () => {
+    const card = reveal(location.hash);
+    if (card) card.scrollIntoView();
+  });
+  reveal(location.hash);
+
+  function clearProfile() {
+    cards.forEach(card => card.classList.remove('pick'));
+    result.replaceChildren();
+    highlight('');
+  }
+  form.addEventListener('reset', clearProfile);
+  form.addEventListener('input', clearProfile);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearProfile();
+    const weight = form.elements.peso.valueAsNumber;
+    const app = form.elements.app.checked;
+    const quiet = form.elements.ape.checked;
+    if (!weight && !app && !quiet) {
+      result.textContent = 'Informe seu peso ou marque uma preferência.';
+      return;
+    }
+    if (weight > 165) {
+      result.textContent = 'Não encontramos um modelo com capacidade confirmada para esse perfil' +
+        (app ? ' e conexão com app.' : '.') + ' Consulte a ficha do fabricante.';
+      return;
+    }
+    if (weight > 160 || (app && weight > 150)) {
+      filter('magnetic');
+      const model = document.createElement('a');
+      model.href = '/melhores-bikes-spinning-magneticas#megagym-magnetica-13kg';
+      model.textContent = 'Ver MegaGym de 13 kg →';
+      result.append('A MegaGym magnética anuncia até 165 kg. Confira os ajustes e a compatibilidade com seu aplicativo. ', model);
+      return;
+    }
+    let wheel = 6;
+    let reason = 'A Gallant Start tem freio magnético sem contato e limite de 120 kg.';
+    if (weight > 150) {
+      wheel = 20;
+      reason = 'Veja a magnética de até 160 kg, quarta colocada. A MBX tem limite de 150 kg.';
+    } else if (app || (quiet && weight > 120) || weight > 140) {
+      wheel = 10;
+      reason = 'A Winnek Smart Ride combina FitShow, freio magnético e limite de 150 kg.';
+    } else if (weight > 120) {
+      wheel = 13;
+      reason = 'A Odin Fit Sprint suporta até 140 kg e tem freio de segurança.';
+    }
+    filter('wheel');
+    const link = document.createElement('a');
+    link.href = '#roda-' + wheel + 'kg';
+    link.textContent = 'Ver sugestão de ' + wheel + ' kg →';
+    reveal(link.hash).classList.add('pick');
+    result.append(reason + ' Confira também os ajustes de altura. ', link);
+  });
+})();
+</script>
 </body>
 </html>
